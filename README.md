@@ -2,7 +2,7 @@
 
 Recetas del repositorio APT [OpenTepache](https://apt.opentepache.org): herramientas de
 desarrollo recientes empaquetadas como `.deb` firmados para Debian (`bookworm`, `trixie`, `sid`)
-y Ubuntu (`noble`, `resolute`), en `amd64` y `arm64`.
+y Ubuntu (`noble`, `resolute`, `stonking`), en `amd64` y `arm64`.
 
 **¿Quieres instalar los paquetes?** Sigue la [guía del usuario](docs/usuario.md).
 
