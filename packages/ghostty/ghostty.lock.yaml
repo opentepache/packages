@@ -1,0 +1,138 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  1.4.0:
+    source_date_epoch: 1793116308
+    license_sha256: 386211873e5b7a02f663ae4d7adf96285999f91608f8f9f31fecfd0f4095e6f1
+    source_sha256: cb188ac6c3a8278d5fd7bfef15d8c017104c87f638b5560eb38024a71ae0f005
+    tag_archive_sha256: 2e2a2516f9bea89a4991ad7c9401b77682eed366387a5b1d7c629472b5d11a43
+    extra_files:
+      VERSION: 74b860b3270666137a4d543c3e3d1e4e473d54636f7593d1c17bf693e6540bbe
+      src/apprt/gtk/ghostty_resources.c: 9f95b4c3dc46f62109661522d763f17161458b9cb3d0cced3ecdb64c0a58ced9
+      src/apprt/gtk/ghostty_resources.h: 2dc280a552a0f5de35698164f3d4b028bb100f18158bb708b6f7da5a2b65cec2
+      src/build/framegen/framedata.compressed: cda4389141fa7a180dd78b7c8f6742c118273ef7bd3e449ef322a9e85e3dc8c6
+    toolchain:
+      amd64: 1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026
+      arm64: 9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8
+    deps:
+      - name: glslang
+        url: https://deps.files.ghostty.org/glslang-12201278a1a05c0ce0b6eb6026c65cd3e9247aa041b1c260324bf29cee559dd23ba1.tar.gz
+        hash: N-V-__8AABzkUgISeKGgXAzgtutgJsZc0-kkeqBBscJgMkvy
+        sha256: 1908d17e8e8fbaa765c90dc240a5da1a8791c6a9218dbb015e1aae8abf57cecc
+      - name: pixels
+        url: https://deps.files.ghostty.org/pixels-12207ff340169c7d40c570b4b6a97db614fe47e0d83b5801a932dcd44917424c8806.tar.gz
+        hash: N-V-__8AADYiAAB_80AWnH1AxXC0tql9thT-R-DYO1gBqTLc
+        sha256: f6d39ec43283f2423ed1d38acffacf2613c085751b93567fbcd9da9ebc3dbf02
+      - name: imgui
+        url: https://deps.files.ghostty.org/N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI.tar.gz
+        hash: N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI
+        sha256: 0b3635fcc6ebe4a0cb319d56ad8efcfe8ffdd5f68cddd11b886f0833706b4e68
+      - name: wayland_protocols
+        url: https://deps.files.ghostty.org/N-V-__8AAFdWDwA0ktbNUi9pFBHCRN4weXIgIfCrVjfGxqgA.tar.gz
+        hash: N-V-__8AAFdWDwA0ktbNUi9pFBHCRN4weXIgIfCrVjfGxqgA
+        sha256: 3d628ca2bc717bb962fcf193d65158991834ec2a2f43ec6d98c08f645b0a1117
+      - name: harfbuzz
+        url: https://deps.files.ghostty.org/harfbuzz-11.0.0.tar.xz
+        hash: N-V-__8AAG02ugUcWec-Ndp-i7JTsJ0dgF8nnJRUInkGLG7G
+        sha256: 05c0c97b80c67d9994419d3a1865b25e1dd8c24224c36bb3817ffe67ac27cde8
+      - name: highway
+        url: https://deps.files.ghostty.org/highway-66486a10623fa0d72fe91260f96c892e41aceb06.tar.gz
+        hash: N-V-__8AAGmZhABbsPJLfbqrh6JTHsXhY6qCaLAQyx25e0XE
+        sha256: c20e45fc66b21be47e540fccfa43507d6cd700ca2ccfe55ffd601bf6aef0d21d
+      - name: oniguruma
+        url: https://deps.files.ghostty.org/oniguruma-1220c15e72eadd0d9085a8af134904d9a0f5dfcbed5f606ad60edc60ebeccd9706bb.tar.gz
+        hash: N-V-__8AAHjwMQDBXnLq3Q2QhaivE0kE2aD138vtX2Bq1g7c
+        sha256: 6d5a9c072d954e1938485df7086ab13cb9baafff5d46ae47f42becbc46c6be6b
+      - name: jetbrains_mono
+        url: https://deps.files.ghostty.org/JetBrainsMono-2.304.tar.gz
+        hash: N-V-__8AAIC5lwAVPJJzxnCAahSvZTIlG-HhtOvnM1uh-66x
+        sha256: 5f857df3db7d4b1bbcef3b9bca696e2b0e7177cc6d8fcae65fccd8c4a9bad080
+      - name: iterm2_themes
+        url: https://deps.files.ghostty.org/ghostty-themes-release-20261019-151001-86a776d.tgz
+        hash: N-V-__8AAJ3vBQAq1fLMh5J8uWLkeDLS6WAdR2x5KcrmEyz6
+        sha256: 49428ff4446417c24817ed7b5fe71069ece1afe9c9e9ba5d4b08995578f16b0b
+      - name: freetype
+        url: https://deps.files.ghostty.org/freetype-1220b81f6ecfb3fd222f76cf9106fecfa6554ab07ec7fdc4124b9bb063ae2adf969d.tar.gz
+        hash: N-V-__8AAKLKpwC4H27Ps_0iL3bPkQb-z6ZVSrB-x_3EEkub
+        sha256: 86c08567435c5bc79085967573d80eca70bfe3ea7693805ccc8182ddfc34c456
+      - name: plasma_wayland_protocols
+        url: https://deps.files.ghostty.org/plasma_wayland_protocols-12207e0851c12acdeee0991e893e0132fc87bb763969a585dc16ecca33e88334c566.tar.gz
+        hash: N-V-__8AAKYZBAB-CFHBKs3u4JkeiT4BMvyHu3Y5aaWF3Bbs
+        sha256: 89dd1ebe836a93d6739b48f0f650ceb36775bc631a078e798e70ad3e1eb8a09a
+      - name: wayland
+        url: https://deps.files.ghostty.org/wayland-9cb3d7aa9dc995ffafdbdef7ab86a949d0fb0e7d.tar.gz
+        hash: N-V-__8AAKrHGAAs2shYq8UkE6bGcR1QJtLTyOE_lcosMn6t
+        sha256: 814550c67f47afb44dd206a7fcfc61884876a2f554b5296357dd9265eb745eab
+      - name: wayland_protocols
+        url: https://deps.files.ghostty.org/wayland-protocols-258d8f88f2c8c25a830c6316f87d23ce1a0f12d9.tar.gz
+        hash: N-V-__8AAKw-DAAaV8bOAAGqA0-oD7o-HNIlPFYKRXSPT03S
+        sha256: 9c350a1df1b61e77835dce1bd4ce867f2f540edb5d4c2dbd8cd2086df7fa6ada
+      - name: gtk4_layer_shell
+        url: https://deps.files.ghostty.org/gtk4-layer-shell-1.1.0.tar.gz
+        hash: N-V-__8AALiNBAA-_0gprYr92CjrMj1I5bqNu0TSJOnjFNSr
+        sha256: 287e4cd6bda640e04a0a488a1e8313434093f641566acd3caa716b56b0431123
+      - name: nerd_fonts_symbols_only
+        url: https://deps.files.ghostty.org/NerdFontsSymbolsOnly-3.4.0.tar.gz
+        hash: N-V-__8AAMVLTABmYkLqhZPLXnMl-KyN38R8UVYqGrxqO26s
+        sha256: a8a94720708d82ab04dc0b82f6af6fcd0a0ecf2c6a7a3d72bb9a5588f79a31e8
+      - name: bindings
+        url: https://deps.files.ghostty.org/DearBindings_v0.17_ImGui_v1.92.5-docking.tar.gz
+        hash: N-V-__8AANT61wB--nJ95Gj_ctmzAtcjloZ__hRqNw5lC1Kr
+        sha256: 338fc1b2d93876ecadb1945138173166b4eeae44b5445890203f0e180ad6ed7b
+      - name: spirv_cross
+        url: https://deps.files.ghostty.org/spirv_cross-1220fb3b5586e8be67bc3feb34cbe749cf42a60d628d2953632c2f8141302748c8da.tar.gz
+        hash: N-V-__8AANb6pwD7O1WG6L5nvD_rNMvnSc9Cpg1ijSlTYywv
+        sha256: eef76f4adb55c8e343d1cd647133aa42e68d76d170ae3d8e413782d3fb577388
+      - name: fontconfig
+        url: https://deps.files.ghostty.org/N-V-__8AAOgqbADacob-q2_DMQlmgaG4xKHRuW-6PJ4oJzMZ.tar.xz
+        hash: N-V-__8AAOgqbADacob-q2_DMQlmgaG4xKHRuW-6PJ4oJzMZ
+        sha256: edcac4db6f34b58c215c5dcd508ec95f0926a22074a4be9871aeb7d30ed6193c
+      - name: wuffs
+        url: https://deps.files.ghostty.org/wuffs-7411f488fe2e2c205c3d3b3d28638b7356522930.tar.gz
+        hash: N-V-__8AAP5JWgCGP_AD0teWpa4krRvE9VPZzvviGdbmN4jI
+        sha256: 05efa5a8e013134a52bc1d3c33249dc9e91c57533e05d87c10759c02ab1fff35
+      - name: aro
+        url: git+https://codeberg.org/ziglang/arocc#d0c8c4d9c55daa7ef6e40cf0f630a5b5e900989b
+        hash: aro-0.0.0-JSD1QtuBNwCASyBtNF3pqTl_W3oAJQGEVyFAtrBSE_Pa
+        sha256: f50cfe8d09a69b6beb540983a3ca657fa8cc4c90e1ecc935a80c221168a4dd1c
+      - name: gobject
+        url: https://deps.files.ghostty.org/gobject-2026-10-02-38-1.tar.zst
+        hash: gobject-0.3.2-Skun7LuIogBbEh-6WrLeEzMaRCnOMB3eOf__RaPYSMCZ
+        sha256: 7ab22a47a8b4703f9070ec0b102ce3fc56fe387fd7fd1c7326d1b16e5ec461f4
+      - name: libxev
+        url: https://deps.files.ghostty.org/libxev-819ffa180ca20e31c7eded74e2e1aceb1eab557f.tar.gz
+        hash: libxev-0.0.0-86vtc8QQFACz0sVc7U-VDiDIgH-XfBuEY5JpABLjHNpn
+        sha256: 4fb0f2554205b64960ef26095b7a7d5cc82db5a80323e292e842ba1a2c507ede
+      - name: translate_c
+        url: https://deps.files.ghostty.org/translate_c-02ff0c523fb92a38939b04d0145c4a9602a74d56.tar.gz
+        hash: translate_c-2.0.0-Q_BUWltOBwBYABF84EUL208pIFeUIwbBs29FmVBaafN5
+        sha256: e8bf5581b521ea2ebf150cb1e7b1fa2bd9a0179a103377dc03276562d6a45540
+      - name: uucode
+        url: https://deps.files.ghostty.org/uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz
+        hash: uucode-0.2.0-ZZjBPoGFVgCiflJNFc6Io8xzC67B6PA5bUkk4LT0kCxg
+        sha256: 034bd11360adcbcbec6a3067dbd21645cb66e670eb15e4cfc3da415479f79d7e
+      - name: vaxis
+        url: https://deps.files.ghostty.org/vaxis-6fd944a27fb3d6f596e981076381a3131f2448b4.tar.gz
+        hash: vaxis-0.6.0-BWNV_MafDAAEzkVUvrW9NFUqnnMUoeHqrs2mecnD6D7w
+        sha256: 2337d58b3b8a5f4664abec2f94feb2428c4ed6fbff551bdc40e7e659bb16563d
+      - name: zig_wayland
+        url: https://deps.files.ghostty.org/zig_wayland-27dda01712ddf3cb46ebd93380d88b01a7c828f8.tar.gz
+        hash: wayland-0.7.0-dev-lQa1klz9AQB87V0pMKMdm8JvyOx32XR9FxcWnw9wh6XZ
+        sha256: 57d1dda29430ee529e5202c552cb3c6849278db177b427d78164e812c63b3e15
+      - name: z2d
+        url: https://deps.files.ghostty.org/z2d-40af3e84a4e15a9f31d126b3f281f23ce6a3dae5.tar.gz
+        hash: z2d-0.13.0-j5P_HgsRFABzZDH54gI35P0OSrg7HFyJwS2bXX5uBdU4
+        sha256: c34038602cfb48b29f68c68721950d8fc1643f4ff52fc1efd4242b4fb752f874
+      - name: zf
+        url: https://deps.files.ghostty.org/zf-87153bb86b75d21fbac897b738f316d449f5d0c9.tar.gz
+        hash: zf-0.11.0-OIRy8XCRAAB6FiMwIrtD6FqlagnFwpI6YyOu7bXeYH5J
+        sha256: 6327fd1e7b1eea23a30c7d7927efeb47b4fa0de7f3f0ff5c02f4b19867a39ac9
+      - name: zigimg
+        url: git+https://github.com/sergot/zigimg#c701c9f99779d7ddf594dcc6da8f858fd277d61f
+        hash: zigimg-0.1.0-8_eo2ri_FwBqF5UYiggLz4IGjHJO_n9-B6gT9Ayqg8G4
+        sha256: c1b57900cecaeeb95e4a6f44c56abbcb439089af9196e628f4771f6260e4cfbf
+    zigdeps_sha256: 6f26cc4273743a34837583042705e2874b84349430e4a2be7eb8613400897d99
+    signatures:
+      https://release.files.ghostty.org/1.4.0/ghostty-1.4.0.tar.gz.minisig: 064e28862c7dc50720251bca2636d6e34156082f52a05b8d96940e4e881782ab
+      https://ziglang.org/download/0.17.0/zig-aarch64-linux-0.17.0.tar.xz.minisig: 28a2d3400b746eabfdeeee6185804100b7d3eb08ca214d2ae1a459d73751e6cd
+      https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz.minisig: b3bddb10f84e8ab5aa095761700f8bb482377e4adb9064b338cfda92900c00ca
