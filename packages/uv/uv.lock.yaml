@@ -1,0 +1,13 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.13.10:
+    source_date_epoch: 1795554944
+    license_sha256: 860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c
+    checksums_sha256: 598bba2ef7d3da5b09dbf824720ac59ad95d8ccb3e683e31cb2eb3c0eba3c7f2
+    artifacts:
+      amd64: bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c
+      arm64: 14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2
+    provenance:
+      https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz: verified
+      https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz: verified

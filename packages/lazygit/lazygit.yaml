@@ -1,0 +1,27 @@
+schema: 1
+name: lazygit
+version: 0.66.3
+revision: 1
+level: 1
+summary: simple terminal UI for git commands
+description: |
+  lazygit is a terminal user interface for git: staging hunks, interactive
+  rebase, cherry-picking, branches and stashes from the keyboard.
+homepage: https://github.com/jesseduffield/lazygit
+upstream: jesseduffield/lazygit
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Debian 13 ships 0.50 and Debian 14 and Ubuntu 26.04/26.10 ship 0.57 (upstream is 0.66); author has no APT repository (the lazygit-team PPA stopped at Ubuntu 21.04); no free community APT repository ships the current release.
+arch_map: {amd64: x86_64, arm64: arm64}
+artifact:
+  url: https://github.com/jesseduffield/lazygit/releases/download/{{tag}}/lazygit_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/jesseduffield/lazygit/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+# lazygit no firma sus releases ni publica atestaciones (como fnm y bob).
+install:
+  - {src: lazygit, dst: /usr/bin/}
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

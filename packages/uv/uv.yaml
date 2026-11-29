@@ -1,0 +1,38 @@
+schema: 1
+name: uv
+version: 0.13.10
+revision: 1
+level: 1
+tag: "{{version}}"
+summary: fast Python package and project manager
+description: |
+  uv installs Python packages and Python versions, manages project
+  environments and lockfiles, and runs tools with uvx. A single replacement
+  for pip, pip-tools, pipx, poetry, pyenv and virtualenv.
+homepage: https://docs.astral.sh/uv/
+upstream: astral-sh/uv
+license:
+  spdx: MIT OR Apache-2.0
+  # El tarball no trae licencia; las dos están en el repositorio en el tag.
+  file: {repo: LICENSE-MIT}
+value: Not in Debian; Ubuntu 26.10 ships 0.11 (upstream is 0.13); author has no APT repository; no free community APT repository ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  # Compilación glibc de upstream (manylinux 2.17): funciona en todas las suites.
+  url: https://github.com/astral-sh/uv/releases/download/{{tag}}/uv-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/astral-sh/uv/releases/download/{{tag}}/sha256.sum
+  format: sha256sum
+# uv publica atestaciones SLSA de GitHub, pero las firma su workflow de release
+# lanzado a mano desde main (cargo-dist), no desde el tag: se fija esa identidad.
+provenance:
+  workflow: .github/workflows/release.yml
+  ref: refs/heads/main
+install:
+  - {src: "uv-{{arch}}-unknown-linux-gnu/uv", dst: /usr/bin/}
+  - {src: "uv-{{arch}}-unknown-linux-gnu/uvx", dst: /usr/bin/}
+completions:
+  bash: {generate: uv generate-shell-completion bash}
+  zsh: {generate: uv generate-shell-completion zsh}
+  fish: {generate: uv generate-shell-completion fish}
