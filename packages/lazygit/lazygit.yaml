@@ -12,7 +12,7 @@ upstream: jesseduffield/lazygit
 license:
   spdx: MIT
   file: {archive: LICENSE}
-value: Debian 13 ships 0.50 and Debian 14 and Ubuntu 26.04/26.10 ship 0.57 (upstream is 0.66); author has no APT repository (the lazygit-team PPA stopped at Ubuntu 21.04); not in griffo.
+value: Debian 13 ships 0.50 and Debian 14 and Ubuntu 26.04/26.10 ship 0.57 (upstream is 0.66); author has no APT repository (the lazygit-team PPA stopped at Ubuntu 21.04); no free community APT repository ships the current release.
 arch_map: {amd64: x86_64, arm64: arm64}
 artifact:
   url: https://github.com/jesseduffield/lazygit/releases/download/{{tag}}/lazygit_{{version}}_linux_{{arch}}.tar.gz

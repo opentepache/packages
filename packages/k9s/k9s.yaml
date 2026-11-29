@@ -12,7 +12,7 @@ upstream: derailed/k9s
 license:
   spdx: Apache-2.0
   file: {archive: LICENSE}
-value: Not in Debian or Ubuntu; author has no APT repository (only a loose .deb per release); not in griffo.
+value: Not in Debian or Ubuntu; author has no APT repository (only a loose .deb per release); no free community APT repository ships the current release.
 arch_map: {amd64: amd64, arm64: arm64}
 artifact:
   url: https://github.com/derailed/k9s/releases/download/{{tag}}/k9s_Linux_{{arch}}.tar.gz

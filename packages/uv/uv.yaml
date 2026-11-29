@@ -15,7 +15,7 @@ license:
   spdx: MIT OR Apache-2.0
   # El tarball no trae licencia; las dos están en el repositorio en el tag.
   file: {repo: LICENSE-MIT}
-value: Not in Debian; Ubuntu 26.10 ships 0.11 (upstream is 0.13); author has no APT repository; not in griffo.
+value: Not in Debian; Ubuntu 26.10 ships 0.11 (upstream is 0.13); author has no APT repository; no free community APT repository ships the current release.
 arch_map: {amd64: x86_64, arm64: aarch64}
 artifact:
   # Compilación glibc de upstream (manylinux 2.17): funciona en todas las suites.
