@@ -34,6 +34,7 @@ codename de testing (`forky`): puedes usar `forky` (los paquetes son los mismos)
 | Debian sid (inestable) | `sid` |
 | Ubuntu 24.04 LTS | `noble` |
 | Ubuntu 26.04 LTS | `resolute` |
+| Ubuntu 26.10 | `stonking` |
 
 ## Agregar el repositorio
 

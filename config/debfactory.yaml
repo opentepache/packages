@@ -11,6 +11,7 @@ suites:            # orden = orden del informe y del sitio (debfactory specs/007
   sid:      {image: "debian:sid",      level2_suffix: debsid, distro: debian, label: "Debian sid",          version: "sid", catchall: true}
   noble:    {image: "ubuntu:noble",    level2_suffix: u2404,  distro: ubuntu, label: "Ubuntu 24.04",        version: "24.04"}
   resolute: {image: "ubuntu:resolute", level2_suffix: u2604,  distro: ubuntu, label: "Ubuntu 26.04",        version: "26.04"}
+  stonking: {image: "ubuntu:stonking", level2_suffix: u2610,  distro: ubuntu, label: "Ubuntu 26.10",        version: "26.10"}
 
 lintian:
   image: "debian:trixie"
