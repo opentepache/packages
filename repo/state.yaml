@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 4
+serial: 5
 packages:
   aqua:
     - version: 2.66.1-0~tepache1
@@ -88,4 +88,18 @@ packages:
       debs:
         amd64: 613f7f7b96f646bd8aeabddef90db107c4f1293a777cd33eb25722a5f7612158
         arm64: dde20e406f82252e36693d5b13f3852946a3e2028bc2ddbaa35dbf17b84a6b0f
+  lazygit:
+    - version: 0.66.3-0~tepache1
+      published: 2026-11-29T16:00:46Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 07e2951f1cf083c77c2a810cb2478bdff306bae31e65d6ee5f2826ed87b55252
+        arm64: b7d9c5b7359ec2692103b8d58f1a8d162d8978190298e402332f713799801345
+  uv:
+    - version: 0.13.10-0~tepache1
+      published: 2026-11-29T16:00:46Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: b6659525326c16e06dfd3aac8457106103cb6934d2b97fda0e0ae9877906cbc3
+        arm64: 57575fd232c95fa7577e88d40fecdd0185c3949bc386b0672b4fd0cb24a0cc82
 retired: []
