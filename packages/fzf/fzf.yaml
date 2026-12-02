@@ -1,0 +1,30 @@
+schema: 1
+name: fzf
+version: 0.75.0
+revision: 1
+level: 1
+summary: general-purpose command-line fuzzy finder
+description: |
+  fzf is an interactive filter for the command line that works with any list:
+  files, command history, processes, hostnames and more. Shell key bindings
+  and fuzzy completion are enabled with eval "$(fzf --bash)" (or --zsh,
+  --fish). Single static binary written in Go.
+homepage: https://junegunn.github.io/fzf/
+upstream: junegunn/fzf
+license:
+  spdx: MIT
+  file: {repo: LICENSE}
+value: Debian 13 ships 0.60 and Ubuntu 24.04 ships 0.44 (upstream is 0.75); author has no APT repository; no free community APT repository ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/junegunn/fzf/releases/download/{{tag}}/fzf-{{version}}-linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/junegunn/fzf/releases/download/{{tag}}/fzf_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: fzf, dst: /usr/bin/}
+test:
+  command: fzf --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
