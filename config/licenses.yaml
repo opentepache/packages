@@ -25,6 +25,7 @@ allowed:
   - MIT-Modern-Variant
   - curl
   - MIT-CMU
+  - Vim
 # Libres (OSI, FSF o Debian main) pero solo con una excepción en el manifiesto del paquete.
 exception_only:
   - BSD-4-Clause-UC
