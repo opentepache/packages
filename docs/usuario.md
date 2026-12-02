@@ -1,7 +1,8 @@
 # Repositorio APT de debfactory
 
-debfactory publica versiones recientes de herramientas de desarrollo que no están al día en
-Debian ni en Ubuntu, empaquetadas como `.deb` firmados para amd64 y arm64. Cada paquete pasó
+debfactory publica versiones recientes de software libre (herramientas de línea de órdenes y de
+desarrollo, editores, terminales y otras aplicaciones) que no está al día en Debian ni en Ubuntu,
+empaquetado en `.deb` firmados para amd64 y arm64. Cada paquete pasó
 lintian y una prueba de instalación real en cada distribución antes de publicarse.
 
 La referencia pública, en inglés y en español, es la portada del repositorio:
@@ -18,6 +19,9 @@ por paquete. Esta guía documenta los mismos pasos.
 | `k9s` | interfaz de terminal para administrar clústeres de Kubernetes | — |
 | `lazygit` | interfaz de terminal para git | — |
 | `uv` | gestor rápido de paquetes y proyectos de Python | — |
+| `fzf` | buscador difuso de propósito general para la línea de órdenes | — |
+| `neovim` | editor de texto basado en Vim, extensible | — |
+| `atuin` | historial de la shell en una base de datos con búsqueda | — |
 
 **Llave del repositorio** (llave maestra; compruébala antes de confiar en el repositorio):
 
@@ -130,5 +134,13 @@ sudo apt-get update
 Los paquetes instalados se conservan. Para desinstalarlos también:
 
 ```sh
-sudo apt-get purge fnm bob buf aqua k9s lazygit uv ghostty
+sudo apt-get purge fnm bob buf aqua k9s lazygit uv ghostty fzf neovim atuin
 ```
+
+## Pedir un paquete
+
+¿Falta algún programa? Pídelo abriendo un issue con la plantilla
+[Solicitar un paquete](https://github.com/opentepache/packages/issues/new?template=solicitar-paquete.yml).
+Se acepta cualquier software libre con versiones estables, siempre que Debian y Ubuntu no tengan su
+versión actual y su autor no mantenga un repositorio APT o PPA al día. Si el repositorio te es
+útil, [dale una estrella en GitHub](https://github.com/opentepache/packages).

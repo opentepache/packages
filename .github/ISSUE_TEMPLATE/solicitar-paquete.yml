@@ -1,0 +1,50 @@
+name: Request a package / Solicitar un paquete
+description: Ask for a program to be packaged in the APT repository. / Pide que se empaquete un programa en el repositorio APT.
+title: "Package request / Solicitud: <name>"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Any free software is welcome, not only developer tools, as long as Debian and Ubuntu do not ship its current release and its author does not maintain an up-to-date APT repository or PPA.
+        Se acepta cualquier software libre, no solo herramientas de desarrollo, siempre que Debian y Ubuntu no tengan su versión actual y su autor no mantenga un repositorio APT o PPA al día.
+  - type: input
+    id: name
+    attributes:
+      label: Name / Nombre
+      placeholder: atuin
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Project URL / Sitio del proyecto
+      description: Repository or homepage with its releases. / Repositorio o sitio con sus versiones.
+      placeholder: https://github.com/atuinsh/atuin
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it? / ¿Qué es?
+      description: One or two lines. / Una o dos líneas.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why here? / ¿Por qué aquí?
+      description: |
+        Which version Debian and Ubuntu ship (or that they do not ship it), and anything else you know about how it is distributed.
+        Qué versión tienen Debian y Ubuntu (o que no lo tienen) y lo que sepas de cómo se distribuye.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks / Comprobaciones
+      options:
+        - label: It has a free software license. / Tiene una licencia de software libre.
+          required: true
+        - label: It publishes stable releases (not only nightly builds or betas). / Publica versiones estables (no solo nightly o betas).
+          required: true
