@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 5
+serial: 6
 packages:
   aqua:
     - version: 2.66.1-0~tepache1
@@ -30,6 +30,13 @@ packages:
       debs:
         amd64: 7c7ff9f643fa51b18331d27dcd95288053ff080b1ac08b65f8b026d8f81284f4
         arm64: ad5a7b738e8c5f71a2a13b6fc2761fcca3c22ebf4bc42d6a4060a87fd63510b8
+  fzf:
+    - version: 0.75.0-0~tepache1
+      published: 2026-12-02T15:27:46Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 1cfc218b9e3735d01e0f0700b667759d389433f733d8b041fe7f9340e2d803d9
+        arm64: fdb41822c871375c667c6c3bfb38c59a168a991086e92cf09873bb3f930fa696
   ghostty:
     - version: 1.4.0-0~tepache1
       published: 2026-11-29T05:35:42Z
@@ -95,6 +102,13 @@ packages:
       debs:
         amd64: 07e2951f1cf083c77c2a810cb2478bdff306bae31e65d6ee5f2826ed87b55252
         arm64: b7d9c5b7359ec2692103b8d58f1a8d162d8978190298e402332f713799801345
+  neovim:
+    - version: 0.12.7-0~tepache1
+      published: 2026-12-02T15:27:46Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 2877b0a4105e329288cd8d30dd3d57cc04038e0c2d53b2425392d3b8469975ac
+        arm64: 880189dd875a7b1aef695d3496f93ae177c740fcd15056d18e0b6e8a2e45471c
   uv:
     - version: 0.13.10-0~tepache1
       published: 2026-11-29T16:00:46Z
