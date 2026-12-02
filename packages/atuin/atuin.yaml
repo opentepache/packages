@@ -1,0 +1,40 @@
+schema: 1
+name: atuin
+version: 18.25.1
+revision: 1
+level: 1
+summary: shell history in a searchable database with optional sync
+description: |
+  Atuin replaces the shell history with a SQLite database that records the
+  directory, exit status and duration of each command, with a full-screen
+  search and optional end-to-end encrypted sync between machines. Enable it
+  with eval "$(atuin init bash)" (or zsh, fish).
+homepage: https://atuin.sh
+upstream: atuinsh/atuin
+license:
+  spdx: MIT
+  file: {archive: "atuin-{{arch}}-unknown-linux-musl/LICENSE"}
+value: Debian 13 ships 18.6 and Ubuntu 24.04 does not ship it (upstream is 18.25); author has no APT repository; no free community APT repository ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream publica un .sha256 por asset (no un archivo común) y una atestación
+# de GitHub por asset: la verificación es la procedencia, que lock deja exigida.
+artifact:
+  url: https://github.com/atuinsh/atuin/releases/download/{{tag}}/atuin-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: "atuin-{{arch}}-unknown-linux-musl/atuin", dst: /usr/bin/}
+completions:
+  bash: {generate: atuin gen-completions --shell bash}
+  zsh: {generate: atuin gen-completions --shell zsh}
+  fish: {generate: atuin gen-completions --shell fish}
+test:
+  command: atuin --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
+# Falso positivo verificado (constitución VII, 1.13.0).
+lintian_false_positives:
+  - tag: embedded-library
+    path: /usr/bin/atuin
+    context: libyaml
+    reason: lintian matches the libyaml error messages, but atuin has no copy of the C libyaml.
+    evidence: Cargo.lock of v18.25.1 parses YAML with yaml-rust2 (a pure Rust reimplementation that reuses the libyaml messages) and has no libyaml, libyaml-sys or unsafe-libyaml crate.
