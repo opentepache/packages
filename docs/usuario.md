@@ -14,6 +14,10 @@ por paquete. Esta guía documenta los mismos pasos.
 | `bob` | gestor de versiones de Neovim | bookworm (requiere glibc ≥ 2.39; bookworm tiene 2.36) |
 | `buf` | herramientas para Protocol Buffers | — |
 | `aqua` | gestor declarativo de herramientas CLI | — |
+| `ghostty` | emulador de terminal rápido y nativo | bookworm y noble (GTK y libadwaita demasiado viejos); sid (usa `forky`) |
+| `k9s` | interfaz de terminal para administrar clústeres de Kubernetes | — |
+| `lazygit` | interfaz de terminal para git | — |
+| `uv` | gestor rápido de paquetes y proyectos de Python | — |
 
 **Llave del repositorio** (llave maestra; compruébala antes de confiar en el repositorio):
 
@@ -71,10 +75,11 @@ quita el repositorio y no instales nada.
 ## Instalar
 
 ```sh debfactory:install
-sudo apt-get install -y fnm buf aqua bob
+sudo apt-get install -y fnm buf aqua bob k9s lazygit uv ghostty
 ```
 
-En bookworm, sin `bob`.
+Instala solo los que quieras. En bookworm, sin `bob` ni `ghostty`; en noble y en sid, sin
+`ghostty`.
 
 ## Actualizar
 
@@ -125,5 +130,5 @@ sudo apt-get update
 Los paquetes instalados se conservan. Para desinstalarlos también:
 
 ```sh
-sudo apt-get purge fnm bob buf aqua
+sudo apt-get purge fnm bob buf aqua k9s lazygit uv ghostty
 ```
