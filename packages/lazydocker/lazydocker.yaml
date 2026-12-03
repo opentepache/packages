@@ -1,0 +1,31 @@
+schema: 1
+name: lazydocker
+version: 0.25.2
+revision: 1
+level: 1
+summary: simple terminal UI for docker and docker-compose
+description: |
+  lazydocker is a terminal user interface for Docker and Docker Compose:
+  containers, services, images and volumes with their logs, stats and
+  config in one view, and common actions (restart, remove, rebuild,
+  prune) from the keyboard.
+homepage: https://github.com/jesseduffield/lazydocker
+upstream: jesseduffield/lazydocker
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: arm64}
+artifact:
+  url: https://github.com/jesseduffield/lazydocker/releases/download/{{tag}}/lazydocker_{{version}}_Linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/jesseduffield/lazydocker/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+# lazydocker no firma sus releases ni publica atestaciones (como lazygit).
+install:
+  - {src: lazydocker, dst: /usr/bin/}
+test:
+  command: lazydocker --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
