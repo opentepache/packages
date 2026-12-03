@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.17.0:
+    source_date_epoch: 1792450855
+    license_sha256: e0ef11f84a052c6a36c838a920dd0d852222b78e34c95bfc45ac7867de1a13ee
+    artifacts:
+      amd64: dfa4514e1868803fdf2ae56832c88b9d400094d70ea6bb136b57bcc91af10258
+      arm64: 0d314f3cab30da770328e1b8c84ab89bb308e56dbc26a85ac82429ff02b44873
+    signatures:
+      https://github.com/zigtools/zls/releases/download/0.17.0/zls-aarch64-linux.tar.xz.minisig: c54b8d284a08b0ca3c10c7c4c9ed8a2e727bd9d59118e2a83b50d679ff38cc1e
+      https://github.com/zigtools/zls/releases/download/0.17.0/zls-x86_64-linux.tar.xz.minisig: c6231506521ee9ec782cb41a1a8280c14a626a04bfec9e98c6d1fa38c905b0e8
