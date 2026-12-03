@@ -1,0 +1,35 @@
+schema: 1
+name: superfile
+version: 1.6.1
+revision: 1
+level: 1
+summary: modern terminal file manager
+description: |
+  superfile is a terminal file manager with multiple panels, a file
+  preview, a sidebar with pinned and well-known directories, a clipboard
+  and process panel, themes and hotkeys that can be customized. It is
+  started with the spf command.
+homepage: https://superfile.dev
+upstream: yorukot/superfile
+license:
+  spdx: MIT
+  file:
+    repo: LICENSE
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/yorukot/superfile/releases/download/{{tag}}/superfile-linux-{{tag}}-{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/yorukot/superfile/releases/download/{{tag}}/superfile-{{tag}}-checksums.txt
+  format: sha256sum
+# superfile no firma sus releases ni publica atestaciones.
+install:
+  - src: dist/superfile-linux-{{tag}}-{{arch}}/spf
+    dst: /usr/bin/
+test:
+  command: spf --version
+  expect: "1.6.1"
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}
