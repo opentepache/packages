@@ -1,0 +1,33 @@
+schema: 1
+name: difftastic
+version: 0.72.0
+revision: 1
+level: 1
+summary: structural diff that understands syntax
+description: |
+  difftastic compares files based on their syntax instead of line by
+  line: it parses more than 50 programming and configuration languages
+  with tree-sitter, ignores formatting changes and highlights the
+  expressions that actually changed. It is started with the difft
+  command and can be used as an external diff tool for git.
+homepage: https://difftastic.wilfred.me.uk
+upstream: Wilfred/difftastic
+tag: "{{version}}"
+license:
+  spdx: MIT
+  file:
+    repo: LICENSE
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/Wilfred/difftastic/releases/download/{{tag}}/difft-{{version}}-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+# difftastic no publica checksums, firmas ni atestaciones: el sha256 queda fijado en el lockfile.
+# Se usa el binario gnu en las dos arquitecturas (upstream no publica musl para arm64); pide glibc 2.34.
+install:
+  - {src: difft, dst: /usr/bin/}
+test:
+  command: difft --version
+  expect: "0.72.0"
+lintian_overrides:
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}
