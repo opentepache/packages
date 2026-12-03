@@ -1,0 +1,36 @@
+schema: 1
+name: zls
+version: 0.17.0
+revision: 1
+level: 1
+tag: "{{version}}"
+summary: language server for the Zig programming language
+description: |
+  ZLS is a Language Server Protocol implementation for Zig, with
+  completion, go to definition, references, rename, hover, diagnostics
+  and formatting in any LSP-capable editor. Each ZLS release targets the
+  Zig release with the same major and minor version.
+homepage: https://zigtools.org/zls/
+upstream: zigtools/zls
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository ships it.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/zigtools/zls/releases/download/{{tag}}/zls-{{arch}}-linux.tar.xz
+  format: tar.xz
+# Upstream firma cada asset con minisign; la llave es la que publica su guía de
+# instalación oficial (zigtools.org/zls/install).
+signing:
+  minisign:
+    key: RWR+9B91GBZ0zOjh6Lr17+zKf5BoSuFvrx2xSeDE57uIYvnKBGmMjOex
+    file: https://github.com/zigtools/zls/releases/download/{{tag}}/zls-{{arch}}-linux.tar.xz.minisig
+install:
+  - {src: zls, dst: /usr/bin/}
+test:
+  command: zls --version
+  expect: "0.17.0"
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships zls with debug symbols; stripping would alter the official signed binary.}

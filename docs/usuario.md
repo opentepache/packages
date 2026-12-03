@@ -23,6 +23,7 @@ por paquete. Esta guía documenta los mismos pasos.
 | `neovim` | editor de texto basado en Vim, extensible | — |
 | `atuin` | historial de la shell en una base de datos con búsqueda | — |
 | `lazydocker` | interfaz de terminal para Docker y Docker Compose | — |
+| `zls` | servidor de lenguaje (LSP) para Zig | — |
 
 **Llave del repositorio** (llave maestra; compruébala antes de confiar en el repositorio):
 
@@ -135,7 +136,7 @@ sudo apt-get update
 Los paquetes instalados se conservan. Para desinstalarlos también:
 
 ```sh
-sudo apt-get purge fnm bob buf aqua k9s lazygit uv ghostty fzf neovim atuin lazydocker
+sudo apt-get purge fnm bob buf aqua k9s lazygit uv ghostty fzf neovim atuin lazydocker zls
 ```
 
 ## Pedir un paquete
