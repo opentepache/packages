@@ -4,10 +4,12 @@
 # debfactory-watch.timer desde la PC; el ciclo completo solo corre cuando vence
 # watch.interval (config/debfactory.yaml). A mano: Actions → watch → Run workflow.
 #
-# Corre en el runner no confiable (dfci): sin <data> ni la llave de firma
-# (FR-012). Es el único workflow con secretos: la llave de la GitHub App, en el
-# environment watch, limitado a main. Los PR que abre la App disparan pr.yml
-# (verify) sin aprobación y su merge dispara main.yml (research D1).
+# Corre en un runner de GitHub, sin <data> ni la llave de firma (FR-012), con
+# el binario publicado de la herramienta tras verificar su atestación (como los
+# demás jobs hospedados). Es el único workflow con secretos: la llave de la
+# GitHub App, en el environment watch, limitado a main. Los PR que abre la App
+# disparan pr.yml (verify) sin aprobación y su merge dispara main.yml
+# (research D1).
 name: watch
 
 on:
@@ -32,7 +34,7 @@ concurrency:
 
 jobs:
   watch:
-    runs-on: [self-hosted, debfactory-pr]
+    runs-on: ubuntu-24.04
     environment: watch
     timeout-minutes: 30
     steps:
@@ -41,6 +43,28 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
+      - name: herramienta (debfactory.version)
+        run: |
+          sha=$(cat debfactory.version)
+          echo "$sha" | grep -Eqx '[0-9a-f]{40}' || { echo "debfactory.version no es un commit: $sha" >&2; exit 1; }
+          echo "TOOL_SHA=$sha" >> "$GITHUB_ENV"
+      # Binario del release tool-<sha> de debfactory (workflow tool.yml); antes
+      # de usarlo se verifica su atestación: ese workflow, en main, desde el
+      # commit exacto de debfactory.version y en un runner de GitHub.
+      - name: debfactory publicado y verificado
+        env:
+          GH_TOKEN: ${{ github.token }} # solo lectura: release y atestación públicos
+        run: |
+          case "$RUNNER_ARCH" in X64) arch=amd64 ;; ARM64) arch=arm64 ;; *) echo "arquitectura no soportada: $RUNNER_ARCH" >&2; exit 1 ;; esac
+          f="$RUNNER_TEMP/debfactory-linux-$arch"
+          gh release download "tool-$TOOL_SHA" --repo opentepache/debfactory --pattern "debfactory-linux-$arch" --dir "$RUNNER_TEMP" ||
+            { echo "::error::no hay release tool-$TOOL_SHA en opentepache/debfactory (lo publica su workflow tool.yml al llegar el commit a main)"; exit 1; }
+          gh attestation verify "$f" --repo opentepache/debfactory \
+            --signer-workflow opentepache/debfactory/.github/workflows/tool.yml \
+            --source-digest "$TOOL_SHA" --source-ref refs/heads/main --deny-self-hosted-runners
+          install -D -m 755 "$f" "$RUNNER_TEMP/bin/debfactory"
+          test "$("$RUNNER_TEMP/bin/debfactory" version)" = "$TOOL_SHA"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - id: app
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
