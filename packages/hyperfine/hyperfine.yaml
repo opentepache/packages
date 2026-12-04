@@ -1,0 +1,34 @@
+schema: 1
+name: hyperfine
+version: 2.0.0
+revision: 1
+level: 1
+summary: command-line benchmarking tool
+description: |
+  hyperfine runs commands many times and reports their mean run time with
+  statistical analysis: standard deviation, min and max, and outlier
+  detection. It supports warmup runs, cache clearing between runs,
+  parameterized benchmarks and export to Markdown, JSON and CSV.
+homepage: https://github.com/sharkdp/hyperfine
+upstream: sharkdp/hyperfine
+license:
+  spdx: MIT OR Apache-2.0
+  file: {archive: "hyperfine-v{{version}}-{{arch}}-unknown-linux-musl/LICENSE-MIT"}
+value: Debian 13 ships 1.19 and Ubuntu 24.04 ships 1.18 (upstream is 2.0); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# hyperfine no publica checksums, firmas ni atestaciones: el sha256 queda fijado en el lockfile.
+# Se usa el binario musl (estático) en las dos arquitecturas: no depende de la glibc de la suite.
+artifact:
+  url: https://github.com/sharkdp/hyperfine/releases/download/{{tag}}/hyperfine-{{tag}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: "hyperfine-v{{version}}-{{arch}}-unknown-linux-musl/hyperfine", dst: /usr/bin/}
+completions:
+  bash: {file: "hyperfine-v{{version}}-{{arch}}-unknown-linux-musl/autocomplete/hyperfine.bash"}
+  zsh: {file: "hyperfine-v{{version}}-{{arch}}-unknown-linux-musl/autocomplete/_hyperfine"}
+  fish: {file: "hyperfine-v{{version}}-{{arch}}-unknown-linux-musl/autocomplete/hyperfine.fish"}
+man: ["hyperfine-v{{version}}-{{arch}}-unknown-linux-musl/hyperfine.1"]
+test:
+  command: hyperfine --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}

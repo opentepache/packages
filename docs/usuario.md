@@ -26,6 +26,12 @@ por paquete. Esta guía documenta los mismos pasos.
 | `zls` | servidor de lenguaje (LSP) para Zig | — |
 | `superfile` | gestor de archivos para la terminal (orden `spf`) | — |
 | `difftastic` | diff estructural que entiende la sintaxis (orden `difft`) | — |
+| `hyperfine` | herramienta para medir el tiempo de órdenes (benchmarks) | — |
+| `du-dust` | `du` más intuitivo: qué directorios ocupan más (orden `dust`) | — |
+| `xh` | cliente HTTP amigable y rápido para la terminal | — |
+| `ripgrep` | búsqueda recursiva que respeta `.gitignore` (orden `rg`) | — |
+| `starship` | prompt mínimo, rápido y configurable para cualquier shell | — |
+| `fresh-editor` | editor de texto para la terminal, fácil y rápido (orden `fresh`) | — |
 
 **Llave del repositorio** (llave maestra; compruébala antes de confiar en el repositorio):
 
@@ -91,7 +97,7 @@ Instala solo los que quieras. En bookworm, sin `bob` ni `ghostty`; en noble y en
 
 Como backports, el repositorio tiene prioridad baja (`NotAutomatic` y `ButAutomaticUpgrades`):
 si tu distribución también tiene un paquete, `apt` instala el suyo, y lo que instales de aquí se
-sigue actualizando desde aquí. Hoy pasa con atuin, fzf, lazygit, neovim y uv en algunas
+sigue actualizando desde aquí. Hoy pasa con atuin, du-dust, fzf, hyperfine, lazygit, neovim, ripgrep, starship, uv y xh en algunas
 versiones de Debian y Ubuntu. Para instalar el de este repositorio, usa la orden de tu versión
 (con neovim de ejemplo):
 
@@ -158,7 +164,7 @@ sudo apt-get update
 Los paquetes instalados se conservan. Para desinstalarlos también:
 
 ```sh
-sudo apt-get purge fnm bob buf aqua k9s lazygit uv ghostty fzf neovim atuin lazydocker zls superfile difftastic
+sudo apt-get purge fnm bob buf aqua k9s lazygit uv ghostty fzf neovim atuin lazydocker zls superfile difftastic hyperfine du-dust xh ripgrep starship fresh-editor
 ```
 
 ## Pedir un paquete

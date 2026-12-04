@@ -1,0 +1,37 @@
+schema: 1
+name: ripgrep
+version: 16.0.0
+revision: 1
+level: 1
+tag: "{{version}}"
+summary: recursive search tool that respects gitignore rules
+description: |
+  ripgrep searches directories recursively for a regex pattern. By default
+  it respects .gitignore rules and skips hidden and binary files, and it is
+  usually faster than grep and similar tools. It is started with the rg
+  command.
+homepage: https://github.com/BurntSushi/ripgrep
+upstream: BurntSushi/ripgrep
+license:
+  # ripgrep se ofrece con doble licencia (Unlicense o MIT); se toma la MIT.
+  spdx: MIT
+  file: {archive: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/LICENSE-MIT"}
+value: Debian 13 ships 14.1 and Ubuntu 24.04 ships 14.1 (upstream is 16.0); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# ripgrep publica un .sha256 por asset (no un archivo de checksums único) y
+# atestaciones SLSA de GitHub, que se verifican contra el repositorio y el tag.
+# Se usa el binario musl (estático) en las dos arquitecturas.
+artifact:
+  url: https://github.com/BurntSushi/ripgrep/releases/download/{{tag}}/ripgrep-{{version}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/rg", dst: /usr/bin/}
+completions:
+  bash: {file: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/complete/rg.bash"}
+  zsh: {file: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/complete/_rg"}
+  fish: {file: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/complete/rg.fish"}
+man: ["ripgrep-{{version}}-{{arch}}-unknown-linux-musl/doc/rg.1"]
+test:
+  command: rg --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}
