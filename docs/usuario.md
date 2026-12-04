@@ -89,6 +89,17 @@ sudo apt-get install -y fnm buf aqua bob k9s lazygit uv ghostty
 Instala solo los que quieras. En bookworm, sin `bob` ni `ghostty`; en noble y en sid, sin
 `ghostty`.
 
+Como backports, el repositorio tiene prioridad baja (`NotAutomatic` y `ButAutomaticUpgrades`):
+si tu distribución también tiene un paquete, `apt` instala el suyo, y lo que instales de aquí se
+sigue actualizando desde aquí. Hoy pasa con atuin, fzf, lazygit, neovim y uv en algunas
+versiones de Debian y Ubuntu. Para instalar el de este repositorio, pide su suite,
+`<suite>-opentepache` (en trixie, `trixie-opentepache`); esta orden la toma de tu archivo
+`.sources`:
+
+```sh
+sudo apt-get install -t "$(sed -n 's/^Suites: //p' /etc/apt/sources.list.d/debfactory.sources)-opentepache" neovim
+```
+
 ## Actualizar
 
 ```sh debfactory:upgrade
