@@ -92,13 +92,22 @@ Instala solo los que quieras. En bookworm, sin `bob` ni `ghostty`; en noble y en
 Como backports, el repositorio tiene prioridad baja (`NotAutomatic` y `ButAutomaticUpgrades`):
 si tu distribución también tiene un paquete, `apt` instala el suyo, y lo que instales de aquí se
 sigue actualizando desde aquí. Hoy pasa con atuin, fzf, lazygit, neovim y uv en algunas
-versiones de Debian y Ubuntu. Para instalar el de este repositorio, pide su suite,
-`<suite>-opentepache` (en trixie, `trixie-opentepache`); esta orden la toma de tu archivo
-`.sources`:
+versiones de Debian y Ubuntu. Para instalar el de este repositorio, usa la orden de tu versión
+(con neovim de ejemplo):
 
-```sh
-sudo apt-get install -t "$(sed -n 's/^Suites: //p' /etc/apt/sources.list.d/debfactory.sources)-opentepache" neovim
-```
+| Distribución | Orden |
+|---|---|
+| Debian 12 | `sudo apt-get install -t bookworm-opentepache neovim` |
+| Debian 13 | `sudo apt-get install -t trixie-opentepache neovim` |
+| Debian 14 (testing) | `sudo apt-get install -t forky-opentepache neovim` |
+| Debian sid (inestable) | `sudo apt-get install -t sid-opentepache neovim` |
+| Ubuntu 24.04 LTS | `sudo apt-get install -t noble-opentepache neovim` |
+| Ubuntu 26.04 LTS | `sudo apt-get install -t resolute-opentepache neovim` |
+| Ubuntu 26.10 | `sudo apt-get install -t stonking-opentepache neovim` |
+
+Tu versión es la de la línea `Suites:` de `/etc/apt/sources.list.d/debfactory.sources`. En
+Debian sid, si agregaste el repositorio con la detección automática, es la de testing (`forky`);
+en las derivadas (Linux Mint, Pop!_OS…), la de la versión de la que parten.
 
 ## Actualizar
 
