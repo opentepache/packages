@@ -1,6 +1,6 @@
 schema: 1
 name: uv
-version: 0.13.10
+version: 0.13.12
 revision: 1
 level: 1
 tag: "{{version}}"

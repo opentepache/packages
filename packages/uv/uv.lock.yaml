@@ -11,3 +11,13 @@ versions:
     provenance:
       https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz: verified
       https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz: verified
+  0.13.12:
+    source_date_epoch: 1796163948
+    license_sha256: 860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c
+    checksums_sha256: 3bb3e7cd8eed547e4c2452a71a7edb10d77321e5250099e48ca628a97af2516a
+    artifacts:
+      amd64: 0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee
+      arm64: 33566e9a9736a658745e843cae59e9d749c46b370ec1a96394a1bbae4cfc64bc
+    provenance:
+      https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-unknown-linux-gnu.tar.gz: verified
+      https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-gnu.tar.gz: verified
