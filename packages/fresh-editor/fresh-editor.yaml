@@ -1,0 +1,42 @@
+schema: 1
+# Upstream publica el crate y su .deb como fresh-editor; la orden es fresh.
+name: fresh-editor
+version: 0.5.10
+revision: 1
+level: 1
+summary: terminal text editor that is easy to use and fast
+description: |
+  Fresh is a text editor for the terminal with familiar keybindings, mouse
+  support, a command palette, multiple cursors, split views, a file
+  explorer and LSP integration, and it opens very large files quickly. It
+  is extended with TypeScript plugins and started with the fresh command.
+homepage: https://github.com/sinelaw/fresh
+upstream: sinelaw/fresh
+license:
+  spdx: GPL-3.0-or-later
+  file: {archive: "fresh-editor-{{arch}}-unknown-linux-musl/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# fresh publica un .sha256 por asset (no un archivo de checksums único) y solo la
+# atestación de release inmutable de GitHub, no procedencia SLSA: el sha256 queda
+# fijado en el lockfile (comparado con el .sha256 de upstream al hacer lock).
+# Se usa el binario musl (estático), el que upstream recomienda para Linux. No se
+# instala install-receipt.toml: el paquete se actualiza con apt.
+artifact:
+  url: https://github.com/sinelaw/fresh/releases/download/{{tag}}/fresh-editor-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: "fresh-editor-{{arch}}-unknown-linux-musl/fresh", dst: /usr/bin/}
+  - {src: "fresh-editor-{{arch}}-unknown-linux-musl/fresh.desktop", dst: /usr/share/applications/}
+  - {src: "fresh-editor-{{arch}}-unknown-linux-musl/icons/", dst: /usr/share/icons/hicolor/}
+test:
+  command: fresh --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}
+lintian_false_positives:
+  - tag: embedded-library
+    path: /usr/bin/fresh
+    context: libyaml
+    reason: lintian matches the libyaml error messages, but fresh has no copy of the C libyaml.
+    evidence: Cargo.lock of v0.5.10 parses YAML with yaml-rust (a pure Rust parser that reuses the libyaml messages) and has no libyaml, libyaml-sys or unsafe-libyaml crate.

@@ -1,0 +1,31 @@
+schema: 1
+# Debian y Ubuntu llaman du-dust al paquete que instala /usr/bin/dust (y upstream
+# publica su .deb con ese nombre): se usa el mismo para no chocar con él.
+name: du-dust
+version: 1.2.8
+revision: 1
+level: 1
+summary: more intuitive version of du
+description: |
+  dust shows which directories use the most disk space: it walks a tree
+  and draws the largest entries as bars, with their percentage of the
+  total, so the biggest directories are visible at a glance. It is
+  started with the dust command.
+homepage: https://github.com/bootandy/dust
+upstream: bootandy/dust
+license:
+  spdx: Apache-2.0
+  file: {archive: "dust-v{{version}}-{{arch}}-unknown-linux-musl/LICENSE"}
+value: Debian 13 ships 1.2.0 and Ubuntu 24.04 does not ship it (upstream is 1.2.8); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# dust no publica checksums, firmas ni atestaciones: el sha256 queda fijado en el lockfile.
+# Se usa el binario musl (estático) en las dos arquitecturas.
+artifact:
+  url: https://github.com/bootandy/dust/releases/download/{{tag}}/dust-{{tag}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: "dust-v{{version}}-{{arch}}-unknown-linux-musl/dust", dst: /usr/bin/}
+test:
+  command: dust --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}

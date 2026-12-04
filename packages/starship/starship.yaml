@@ -1,0 +1,42 @@
+schema: 1
+name: starship
+version: 1.27.0
+revision: 1
+level: 1
+summary: minimal, fast and customizable prompt for any shell
+description: |
+  Starship is a cross-shell prompt that shows the context of the current
+  directory: Git status, language and tool versions, cloud and container
+  contexts, command duration and more. It is configured with a single
+  TOML file and enabled with eval "$(starship init bash)" (or zsh, fish).
+homepage: https://starship.rs
+upstream: starship/starship
+license:
+  spdx: ISC
+  # El tarball solo trae el binario; la licencia está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Debian 13 ships 1.22 and Ubuntu 24.04 does not ship it (upstream is 1.27); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# starship publica un .sha256 por asset con solo el hash (sin nombre de archivo),
+# que el formato sha256sum no admite: el sha256 queda fijado en el lockfile
+# (comparado con ese .sha256 al hacer lock).
+# Se usa el binario musl (estático) en las dos arquitecturas (para arm64 solo hay musl).
+artifact:
+  url: https://github.com/starship/starship/releases/download/{{tag}}/starship-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: starship, dst: /usr/bin/}
+completions:
+  bash: {generate: starship completions bash}
+  zsh: {generate: starship completions zsh}
+  fish: {generate: starship completions fish}
+test:
+  command: starship --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}
+lintian_false_positives:
+  - tag: embedded-library
+    path: /usr/bin/starship
+    context: libyaml
+    reason: lintian matches the libyaml error messages, but starship has no copy of the C libyaml.
+    evidence: Cargo.lock of v1.27.0 parses YAML with yaml-rust2 (a pure Rust reimplementation that reuses the libyaml messages) and has no libyaml, libyaml-sys or unsafe-libyaml crate.

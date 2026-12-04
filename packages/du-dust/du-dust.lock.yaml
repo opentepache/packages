@@ -1,0 +1,9 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  1.2.8:
+    source_date_epoch: 1795603282
+    license_sha256: aee6e2d13d3a55c7881630c09b41ca7b3b44bb1437b5d36695d22decc3655160
+    artifacts:
+      amd64: 4480bb9a3936f23cd9a1d5681618821f7f431ae47af0794be99f2baa5a88a60f
+      arm64: 02140655d64a490e1b1486ae4b55ff797c2e69666e1993cc3c42a2885e169d3c
