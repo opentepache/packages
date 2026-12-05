@@ -31,3 +31,12 @@ exception_only:
   - BSD-4-Clause-UC
   - APSL-2.0
   - CC-BY-4.0 # solo para archivos que no son código (documentación, datos)
+  # 2026-12-05: cabeceras y libc para compilación cruzada que redistribuye zig en lib/
+  # (mingw-w64 para Windows; FreeBSD, NetBSD y OpenBSD). Libres según la OSI, la FSF o
+  # Debian main, sin restricciones de uso ni de redistribución.
+  - ZPL-2.1
+  - BSD-4-Clause
+  - BSD-1-Clause
+  - Beerware
+  - RSA-MD
+  - CDDL-1.0
