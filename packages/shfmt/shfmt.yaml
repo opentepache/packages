@@ -1,0 +1,35 @@
+schema: 1
+name: shfmt
+version: 3.15.0
+revision: 1
+level: 1
+summary: shell script formatter for POSIX sh, Bash and mksh
+description: |
+  shfmt formats shell programs written for POSIX sh, Bash and mksh, with
+  options for indentation, binary operators and case statements. It can
+  also simplify code, list shell files in a directory tree and print the
+  syntax tree. Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: formateador de scripts de shell para POSIX sh, Bash y mksh
+homepage: https://github.com/mvdan/sh
+upstream: mvdan/sh
+license:
+  spdx: BSD-3-Clause
+  # El release es un binario suelto; la licencia está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Debian 13 ships 3.8 and Ubuntu 24.04 ships 3.8 (upstream is 3.15); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  # Upstream no publica checksums; cada archivo lo cubre la atestación de
+  # release que GitHub firma (release inmutable), y el sha256 queda fijado en
+  # el lockfile.
+  url: https://github.com/mvdan/sh/releases/download/{{tag}}/shfmt_{{tag}}_linux_{{arch}}
+  format: binary
+install:
+  - {src: '{{name}}', dst: /usr/bin/shfmt}
+test:
+  command: shfmt --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

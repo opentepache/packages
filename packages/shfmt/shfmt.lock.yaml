@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  3.15.0:
+    source_date_epoch: 1796135160
+    license_sha256: ce63850f77649f00d1394045e2794ffb09a5596beabac51c9548edd958845d7c
+    artifacts:
+      amd64: f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41
+      arm64: 80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a
+    provenance:
+      https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64: verified
+      https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_arm64: verified

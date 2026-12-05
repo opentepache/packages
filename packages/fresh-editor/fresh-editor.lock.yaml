@@ -7,3 +7,6 @@ versions:
     artifacts:
       amd64: 06fb5399e0f9cf3e7591dd1610eb3edc2543d5adbdc383f5195de2658a438838
       arm64: 17cd2ea0ab91156c162ef0c87876da659737d0049e1fdb5c0b0629544375ed96
+    provenance:
+      https://github.com/sinelaw/fresh/releases/download/v0.5.10/fresh-editor-aarch64-unknown-linux-musl.tar.gz: verified
+      https://github.com/sinelaw/fresh/releases/download/v0.5.10/fresh-editor-x86_64-unknown-linux-musl.tar.gz: verified
