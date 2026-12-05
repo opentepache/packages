@@ -1,0 +1,39 @@
+schema: 1
+name: sops
+version: 3.13.3
+revision: 1
+level: 1
+summary: editor of encrypted files for YAML, JSON, ENV, INI and binary formats
+description: |
+  SOPS encrypts the values of YAML, JSON, ENV and INI files (and whole
+  binary files) while leaving keys readable, so encrypted files can be
+  reviewed and diffed in version control. It supports age, PGP, AWS KMS,
+  GCP KMS, Azure Key Vault and HashiCorp Vault. Single static binary
+  written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: editor de archivos cifrados en YAML, JSON, ENV, INI y binarios
+homepage: https://getsops.io
+upstream: getsops/sops
+license:
+  spdx: MPL-2.0
+  # El release es un binario suelto; la licencia está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Not in Debian (3.13 is waiting in the NEW queue) or Ubuntu (upstream is 3.13); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/getsops/sops/releases/download/{{tag}}/sops-{{tag}}.linux.{{arch}}
+  format: binary
+checksums:
+  url: https://github.com/getsops/sops/releases/download/{{tag}}/sops-{{tag}}.checksums.txt
+  format: sha256sum
+# Upstream firma los checksums sin llave (sops-<tag>.checksums.sigstore.json),
+# pero el bundle no se llama como el archivo firmado (checksums.txt) y la
+# herramienta empareja bundle y archivo por nombre; por ahora solo checksums.
+install:
+  - {src: '{{name}}', dst: /usr/bin/sops}
+test:
+  command: sops --version --disable-version-check
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

@@ -1,0 +1,43 @@
+schema: 1
+name: chezmoi
+version: 2.74.2
+revision: 1
+level: 1
+summary: manage your dotfiles across multiple machines, securely
+description: |
+  chezmoi keeps a single source of truth for your dotfiles in a git
+  repository and applies it to each machine, with templates for per-machine
+  differences, encrypted files and integration with password managers.
+  Single static binary written in Go. Updates come through apt; the
+  built-in "chezmoi upgrade" command is not needed.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestiona tus dotfiles en varias máquinas de forma segura
+homepage: https://www.chezmoi.io
+upstream: twpayne/chezmoi
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Not in Debian 13 (only in testing and sid) and not in Ubuntu (upstream is 2.74); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  # linux_<arch> son binarios estáticos (CGO desactivado) en las dos arquitecturas.
+  url: https://github.com/twpayne/chezmoi/releases/download/{{tag}}/chezmoi_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  # La firma de upstream (cosign con llave propia, chezmoi_cosign.pub) no es
+  # sin llave; la herramienta solo verifica sigstore sin llave. Se usan los
+  # checksums y la atestación de GitHub del release.
+  url: https://github.com/twpayne/chezmoi/releases/download/{{tag}}/chezmoi_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: chezmoi, dst: /usr/bin/}
+completions:
+  bash: {file: completions/chezmoi-completion.bash}
+  zsh: {file: completions/chezmoi.zsh}
+  fish: {file: completions/chezmoi.fish}
+test:
+  command: chezmoi --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

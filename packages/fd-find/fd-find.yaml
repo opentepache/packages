@@ -1,0 +1,43 @@
+schema: 1
+name: fd-find
+version: 10.5.2
+revision: 1
+level: 1
+summary: simple, fast and user-friendly alternative to find
+description: |
+  fd finds entries in the filesystem by regex or glob pattern. By default
+  it respects .gitignore rules, skips hidden files and directories, and
+  uses smart case; it can run a command on each result in parallel.
+  As in Debian and Ubuntu, the command is installed as fdfind, because
+  /usr/bin/fd belongs to the fdclone package; alias fd=fdfind restores
+  the upstream name.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: alternativa simple, rápida y fácil de usar a find
+homepage: https://github.com/sharkdp/fd
+upstream: sharkdp/fd
+license:
+  # fd se ofrece con doble licencia (MIT o Apache-2.0).
+  spdx: MIT OR Apache-2.0
+  file: {archive: "fd-v{{version}}-{{arch}}-unknown-linux-musl/LICENSE-MIT"}
+value: Debian 13 ships 10.2 and Ubuntu 24.04 ships 9.0 (upstream is 10.5); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/sharkdp/fd/releases/download/{{tag}}/fd-v{{version}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  # Mismo nombre que en Debian: /usr/bin/fd es de fdclone (política de Debian §10.1).
+  - {src: "fd-v{{version}}-{{arch}}-unknown-linux-musl/fd", dst: /usr/bin/fdfind}
+completions:
+  # fd toma el nombre de argv[0]: las completions se generan para fdfind.
+  command: fdfind
+  bash: {generate: fdfind --gen-completions bash}
+  zsh: {generate: fdfind --gen-completions zsh}
+  fish: {generate: fdfind --gen-completions fish}
+man:
+  - {file: "fd-v{{version}}-{{arch}}-unknown-linux-musl/fd.1", name: fdfind.1}
+test:
+  command: fdfind --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}
