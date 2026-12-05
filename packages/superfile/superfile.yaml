@@ -9,6 +9,10 @@ description: |
   preview, a sidebar with pinned and well-known directories, a clipboard
   and process panel, themes and hotkeys that can be customized. It is
   started with the spf command.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestor de archivos moderno para la terminal
 homepage: https://superfile.dev
 upstream: yorukot/superfile
 license:

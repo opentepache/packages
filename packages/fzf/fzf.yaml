@@ -9,6 +9,10 @@ description: |
   files, command history, processes, hostnames and more. Shell key bindings
   and fuzzy completion are enabled with eval "$(fzf --bash)" (or --zsh,
   --fish). Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: buscador difuso de propósito general para la línea de órdenes
 homepage: https://junegunn.github.io/fzf/
 upstream: junegunn/fzf
 license:

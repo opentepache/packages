@@ -9,6 +9,10 @@ description: |
   directory, exit status and duration of each command, with a full-screen
   search and optional end-to-end encrypted sync between machines. Enable it
   with eval "$(atuin init bash)" (or zsh, fish).
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: historial de la shell con búsqueda y sincronización opcional
 homepage: https://atuin.sh
 upstream: atuinsh/atuin
 license:

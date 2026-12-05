@@ -7,6 +7,10 @@ summary: simple terminal UI for git commands
 description: |
   lazygit is a terminal user interface for git: staging hunks, interactive
   rebase, cherry-picking, branches and stashes from the keyboard.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: interfaz de terminal sencilla para las órdenes de git
 homepage: https://github.com/jesseduffield/lazygit
 upstream: jesseduffield/lazygit
 license:

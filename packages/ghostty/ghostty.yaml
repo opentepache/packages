@@ -9,6 +9,10 @@ justification: |
 summary: fast, native, feature-rich terminal emulator
 description: |
   Ghostty is a terminal emulator that uses platform-native UI and GPU acceleration.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: emulador de terminal rápido, nativo y con muchas funciones
 homepage: https://ghostty.org
 section: x11
 upstream: ghostty-org/ghostty

@@ -7,6 +7,10 @@ summary: version manager for Neovim
 description: |
   bob installs, switches and removes Neovim versions (stable, nightly or a
   specific release) without touching the system Neovim.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestor de versiones de Neovim
 homepage: https://github.com/MordechaiHadad/bob
 upstream: MordechaiHadad/bob
 license:

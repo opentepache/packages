@@ -10,6 +10,10 @@ description: |
   support, a command palette, multiple cursors, split views, a file
   explorer and LSP integration, and it opens very large files quickly. It
   is extended with TypeScript plugins and started with the fresh command.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: editor de texto para la terminal, fácil de usar y rápido
 homepage: https://github.com/sinelaw/fresh
 upstream: sinelaw/fresh
 license:

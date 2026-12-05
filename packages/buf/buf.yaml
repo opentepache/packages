@@ -8,6 +8,10 @@ description: |
   buf lints and formats Protocol Buffers, detects breaking changes and
   generates code. Includes the protoc-gen-buf-lint and
   protoc-gen-buf-breaking protoc plugins.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: herramientas para Protocol Buffers con lint, cambios incompatibles y codegen
 homepage: https://buf.build
 upstream: bufbuild/buf
 license:
