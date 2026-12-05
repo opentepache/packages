@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.17.1:
+    source_date_epoch: 1793638251
+    license_sha256: 5c537d6853e005298a285d508cff9ac7192cea23576c840d485b2b586a7ff177
+    artifacts:
+      amd64: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+      arm64: a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795
+    signatures:
+      https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz.minisig: 641ff64d6896a9743373361737777900c74f66b991f9050415455267a1c5194b
+      https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz.minisig: 87338551e85dde5cdff6a776ef0998c05e33f8213701c4062b6410205a4eb6e5

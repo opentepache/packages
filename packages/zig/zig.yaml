@@ -1,0 +1,58 @@
+schema: 1
+name: zig
+version: 0.17.1
+revision: 1
+level: 1
+tag: "{{version}}"
+summary: general-purpose programming language and toolchain
+description: |
+  Zig is a general-purpose programming language and toolchain for
+  maintaining robust, optimal and reusable software. The package includes
+  the compiler, the build system, the standard library and the C/C++
+  toolchain (zig cc, zig c++) with cross-compilation for many targets.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: lenguaje de programación de propósito general y su toolchain
+homepage: https://ziglang.org
+# Upstream se mudó de GitHub a Codeberg; los binarios oficiales se publican
+# en ziglang.org/download, firmados con minisign.
+upstream: ziglang/zig
+forge: codeberg
+license:
+  spdx: MIT
+  file: {archive: "zig-{{arch}}-linux-{{version}}/LICENSE"}
+value: Not in Debian; Ubuntu only ships older versioned packages (zig0.15, zig0.16); upstream has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://ziglang.org/download/{{version}}/zig-{{arch}}-linux-{{version}}.tar.xz
+  format: tar.xz
+# Llave de minisign que publica la página oficial de descargas (ziglang.org/download).
+signing:
+  minisign:
+    key: RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U
+    file: https://ziglang.org/download/{{version}}/zig-{{arch}}-linux-{{version}}.tar.xz.minisig
+# zig busca su biblioteca subiendo desde el ejecutable (lib/zig): con
+# /usr/bin/zig encuentra /usr/lib/zig sin enlaces simbólicos.
+install:
+  - {src: "zig-{{arch}}-linux-{{version}}/zig", dst: /usr/bin/}
+  - src: "zig-{{arch}}-linux-{{version}}/lib/"
+    dst: /usr/lib/zig/
+    exclude:
+      - path: libc/include/generic-freebsd/netlink/netlink.h
+        reason: FreeBSD netlink header that also carries IETF RFC text forbidding modification (not free); only needed to cross-compile C code that uses netlink for FreeBSD.
+  - {src: "zig-{{arch}}-linux-{{version}}/doc/langref.html", dst: /usr/share/doc/zig/}
+test:
+  command: zig env
+# lib/ incluye las libc y cabeceras de otros sistemas para la compilación
+# cruzada; sus licencias libres fuera de la allowlist van como excepción.
+license_exceptions:
+  - licenses: [APSL-2.0, ZPL-2.1, BSD-4-Clause, BSD-1-Clause, Beerware, RSA-MD, CDDL-1.0]
+    reason: "lib/ bundles the libc headers and startup files zig uses to cross-compile: macOS headers (lib/libc/include/any-darwin-any, APSL-2.0), mingw-w64 for Windows (lib/libc/mingw, ZPL-2.1) and FreeBSD/NetBSD/OpenBSD headers and csu files (BSD-4-Clause, BSD-1-Clause, Beerware, RSA-MD, CDDL-1.0). Everything else is MIT, BSD-2/3-Clause, ISC, Apache-2.0 WITH LLVM-exception, GPL-2.0 WITH Linux-syscall-note or LGPL."
+embedded_libraries:
+  - library: zlib
+    version: 1.3.1
+    path: /usr/bin/zig
+    reason: The official binary links LLVM, Clang and LLD statically with zlib (zig-bootstrap); upstream publishes no build linked against the system zlib, and building from source needs exactly LLVM 22, which Debian 12 and Ubuntu 24.04 do not have.
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}
