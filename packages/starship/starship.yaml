@@ -9,6 +9,10 @@ description: |
   directory: Git status, language and tool versions, cloud and container
   contexts, command duration and more. It is configured with a single
   TOML file and enabled with eval "$(starship init bash)" (or zsh, fish).
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: prompt mínimo, rápido y configurable para cualquier shell
 homepage: https://starship.rs
 upstream: starship/starship
 license:

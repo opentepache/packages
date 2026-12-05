@@ -9,6 +9,10 @@ description: |
   statistical analysis: standard deviation, min and max, and outlier
   detection. It supports warmup runs, cache clearing between runs,
   parameterized benchmarks and export to Markdown, JSON and CSV.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: herramienta para medir el rendimiento de órdenes
 homepage: https://github.com/sharkdp/hyperfine
 upstream: sharkdp/hyperfine
 license:

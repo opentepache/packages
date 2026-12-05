@@ -11,6 +11,10 @@ description: |
   and draws the largest entries as bars, with their percentage of the
   total, so the biggest directories are visible at a glance. It is
   started with the dust command.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: versión más intuitiva de du
 homepage: https://github.com/bootandy/dust
 upstream: bootandy/dust
 license:

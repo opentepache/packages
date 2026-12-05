@@ -7,6 +7,10 @@ summary: declarative CLI version manager
 description: |
   aqua installs command line tools at the versions declared in a project
   configuration file, with checksum and policy verification.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestor declarativo de versiones de herramientas de línea de órdenes
 homepage: https://aquaproj.github.io
 upstream: aquaproj/aqua
 license:

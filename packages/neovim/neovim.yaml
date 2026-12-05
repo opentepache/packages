@@ -8,6 +8,10 @@ description: |
   Neovim is a Vim-based text editor with a built-in LSP client, Lua
   configuration and plugins, Tree-sitter syntax and an embedded terminal.
   The upstream build ships its runtime files and Tree-sitter parsers.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: editor de texto basado en Vim y extensible al máximo
 homepage: https://neovim.io
 upstream: neovim/neovim
 license:

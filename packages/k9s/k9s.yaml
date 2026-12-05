@@ -7,6 +7,10 @@ summary: terminal UI to manage Kubernetes clusters
 description: |
   K9s is a terminal user interface to navigate, observe and manage the
   resources of Kubernetes clusters. Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: interfaz de terminal para administrar clústeres de Kubernetes
 homepage: https://k9scli.io
 upstream: derailed/k9s
 license:

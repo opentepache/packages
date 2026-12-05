@@ -10,6 +10,10 @@ description: |
   it respects .gitignore rules and skips hidden and binary files, and it is
   usually faster than grep and similar tools. It is started with the rg
   command.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: búsqueda recursiva que respeta las reglas de gitignore
 homepage: https://github.com/BurntSushi/ripgrep
 upstream: BurntSushi/ripgrep
 license:
