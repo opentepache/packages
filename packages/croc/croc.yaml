@@ -1,0 +1,37 @@
+schema: 1
+name: croc
+version: 11.6.8
+revision: 1
+level: 1
+summary: send files and folders securely between any two computers
+description: |
+  croc transfers files and folders between two computers using a short code
+  phrase, with end-to-end encryption (PAKE), resumable transfers and relay
+  servers so neither side needs an open port. Single static binary written
+  in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: envía archivos y carpetas de forma segura entre dos computadoras
+homepage: https://github.com/schollz/croc
+upstream: schollz/croc
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Not in Debian or Ubuntu (upstream is 11.6); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: 64bit, arm64: ARM64}
+artifact:
+  url: https://github.com/schollz/croc/releases/download/{{tag}}/croc_{{tag}}_Linux-{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/schollz/croc/releases/download/{{tag}}/croc_{{tag}}_checksums.txt
+  format: sha256sum
+# Solo croc: croc-update (autoactualizador que baja binarios de GitHub) no se
+# instala; las actualizaciones llegan por apt.
+install:
+  - {src: croc, dst: /usr/bin/}
+  - {src: THIRD_PARTY_NOTICES.md, dst: /usr/share/doc/croc/}
+test:
+  command: croc --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

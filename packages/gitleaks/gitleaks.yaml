@@ -1,0 +1,38 @@
+schema: 1
+name: gitleaks
+version: 8.30.1
+revision: 1
+level: 1
+summary: detect secrets like passwords and API keys in git repositories
+description: |
+  Gitleaks scans git history, directories and standard input for hardcoded
+  secrets such as passwords, API keys and tokens, using a configurable set
+  of regular expressions and entropy rules. It can run as a pre-commit hook
+  or in CI. Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: detecta secretos como contraseñas y llaves de API en repositorios git
+homepage: https://gitleaks.io
+upstream: gitleaks/gitleaks
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Debian 13 ships 8.16 and Ubuntu 24.04 ships 8.16 (upstream is 8.30); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x64, arm64: arm64}
+artifact:
+  url: https://github.com/gitleaks/gitleaks/releases/download/{{tag}}/gitleaks_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/gitleaks/gitleaks/releases/download/{{tag}}/gitleaks_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: gitleaks, dst: /usr/bin/}
+completions:
+  bash: {generate: gitleaks completion bash}
+  zsh: {generate: gitleaks completion zsh}
+  fish: {generate: gitleaks completion fish}
+test:
+  command: gitleaks version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

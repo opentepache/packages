@@ -1,0 +1,41 @@
+schema: 1
+name: btop
+version: 1.4.8
+revision: 1
+level: 1
+summary: resource monitor for processor, memory, disks, network and processes
+description: |
+  btop++ shows usage and statistics for the processor, memory, disks,
+  network and processes in an interactive terminal interface with mouse
+  support, themes and process filtering, sorting and signalling. This is
+  the static release binary from upstream, which is built without GPU
+  monitoring (it needs dynamically loaded GPU libraries).
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: monitor de procesador, memoria, discos, red y procesos
+homepage: https://github.com/aristocratos/btop
+upstream: aristocratos/btop
+license:
+  spdx: Apache-2.0
+  file: {archive: btop/LICENSE}
+  # El LICENSE no trae línea de copyright; es la de las fuentes de upstream.
+  copyright: 2021 Aristocratos <jakob@qvantnet.com>
+value: Debian 13 ships 1.3 and Ubuntu 24.04 ships 1.3 (upstream is 1.4); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  # Upstream no publica checksums ni firma; el sha256 queda fijado en el lockfile.
+  url: https://github.com/aristocratos/btop/releases/download/{{tag}}/btop-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+# Lo mismo que instala el Makefile de upstream, sin setuid.sh (el bit SUID es
+# opcional y lo decide el administrador).
+install:
+  - {src: btop/bin/btop, dst: /usr/bin/}
+  - {src: btop/themes/, dst: /usr/share/btop/themes/}
+  - {src: btop/btop.desktop, dst: /usr/share/applications/}
+  - {src: btop/Img/icon.png, dst: /usr/share/icons/hicolor/48x48/apps/btop.png}
+  - {src: btop/Img/icon.svg, dst: /usr/share/icons/hicolor/scalable/apps/btop.svg}
+test:
+  command: btop --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}

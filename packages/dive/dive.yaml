@@ -1,0 +1,36 @@
+schema: 1
+name: dive
+version: 0.13.1
+revision: 1
+level: 1
+summary: explore the layers of a container image
+description: |
+  dive shows the contents of each layer of a Docker or OCI image, what
+  changed between layers and how much space is wasted, to help shrink
+  images. It reads images from a Docker or Podman engine or from an image
+  archive. Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: explora las capas de una imagen de contenedor
+homepage: https://github.com/wagoodman/dive
+upstream: wagoodman/dive
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Not in Debian or Ubuntu (upstream is 0.13); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/wagoodman/dive/releases/download/{{tag}}/dive_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/wagoodman/dive/releases/download/{{tag}}/dive_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: dive, dst: /usr/bin/}
+# Lee las imágenes de un motor de contenedores (o de un archivo con --source).
+recommends: ["docker.io | podman"]
+test:
+  command: dive --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
