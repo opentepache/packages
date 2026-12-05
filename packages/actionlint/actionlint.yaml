@@ -1,0 +1,37 @@
+schema: 1
+name: actionlint
+version: 1.7.12
+revision: 1
+level: 1
+summary: static checker for GitHub Actions workflow files
+description: |
+  actionlint checks GitHub Actions workflow files for syntax errors, type
+  errors in expressions, invalid action inputs, unsafe uses of untrusted
+  input and more. When shellcheck is installed it also checks the shell
+  scripts in run steps. Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: revisa los archivos de workflows de GitHub Actions
+homepage: https://github.com/rhysd/actionlint
+upstream: rhysd/actionlint
+license:
+  spdx: MIT
+  file: {archive: LICENSE.txt}
+value: Neither Debian nor Ubuntu ships actionlint; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+# Además de los checksums, upstream publica atestaciones SLSA de GitHub.
+artifact:
+  url: https://github.com/rhysd/actionlint/releases/download/{{tag}}/actionlint_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/rhysd/actionlint/releases/download/{{tag}}/actionlint_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: actionlint, dst: /usr/bin/}
+man: [man/actionlint.1]
+recommends: [shellcheck]
+test:
+  command: actionlint -version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

@@ -1,0 +1,13 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  2.15.0:
+    source_date_epoch: 1792150417
+    license_sha256: 8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b
+    checksums_sha256: 364f56cb7ef4555e42bb1754b432b0f40bd914477d962c5888c8a8b5378ce8b6
+    artifacts:
+      amd64: 9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea
+      arm64: b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998
+    provenance:
+      https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-amd64.tar.gz: verified
+      https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-arm64.tar.gz: verified
