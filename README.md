@@ -10,8 +10,9 @@ y Ubuntu (`noble`, `resolute`, `stonking`), en `amd64` y `arm64`.
 
 | Ruta | Qué es |
 |---|---|
-| `packages/<p>.yaml` | manifiesto de cada paquete: versión, artefactos de upstream, licencia, archivos |
-| `packages/<p>.lock.yaml` | sha256 verificados de cada artefacto (lockfile) |
+| `packages/<p>/<p>.yaml` | manifiesto de cada paquete: versión, artefactos de upstream, licencia, archivos |
+| `packages/<p>/<p>.lock.yaml` | sha256 verificados de cada artefacto (lockfile) |
+| `packages/<p>/debian/` | solo en paquetes compilados desde el código fuente (nivel 2) |
 | `config/debfactory.yaml` | configuración del repositorio: suites, arquitecturas, firma, repositorios comunitarios conocidos |
 | `config/licenses.yaml` | licencias aceptadas |
 | `repo/state.yaml`, `repo/audit.jsonl` | qué está publicado y el registro de cada publicación (los escribe el pipeline) |
@@ -32,10 +33,27 @@ contenedor limpio de cada suite y arquitectura, y solo entonces se firma y se pu
      no cuentan.
 2. **Solo versiones estables**: nada de alpha, beta, rc, preview, nightly, tip, canary, dev ni
    releases marcadas como pre-release por upstream.
-3. Abre un PR con el manifiesto (`packages/<p>.yaml`), explicando en `value` por qué aporta valor.
-4. **Lockfile**: la herramienta que lo genera todavía no es pública. El check del PR fallará en
-   la coherencia del lockfile; el mantenedor lo genera y lo sube a la rama de tu PR (deja
-   marcado *Allow edits by maintainers*).
+3. Abre un PR con el manifiesto (`packages/<p>/<p>.yaml`), explicando en `value` por qué aporta valor.
+4. **Lockfile** (`packages/<p>/<p>.lock.yaml`): lo genera
+   [`debfactory`](https://github.com/opentepache/debfactory), que descarga los artefactos de
+   upstream, los verifica contra sus checksums y pasa el filtro de licencias. Usa la versión que
+   fija `debfactory.version`; en la raíz del repositorio (Linux; cambia `amd64` por `arm64` si
+   hace falta):
+
+   ```sh
+   v=$(cat debfactory.version)
+   curl -fsSLO https://github.com/opentepache/debfactory/releases/download/tool-$v/debfactory-linux-amd64
+   curl -fsSLO https://github.com/opentepache/debfactory/releases/download/tool-$v/SHA256SUMS
+   sha256sum --ignore-missing -c SHA256SUMS
+   install -m 755 debfactory-linux-amd64 ~/.local/bin/debfactory
+   rm debfactory-linux-amd64 SHA256SUMS
+   debfactory lock <p>
+   ```
+
+   Sube el lockfile en el mismo PR. Para una versión nueva de un paquete que ya existe, cambia
+   la versión en el manifiesto y vuelve a correr `debfactory lock <p>`. Si no puedes generarlo,
+   el check del PR fallará en la coherencia del lockfile; el mantenedor lo genera y lo sube a la
+   rama de tu PR (deja marcado *Allow edits by maintainers*).
 5. El código de un PR de un fork se ejecuta solo cuando el mantenedor lo aprueba, sin acceso a
    la llave de firma ni a credenciales.
 
