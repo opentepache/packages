@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 12
+serial: 13
 packages:
   aqua:
     - version: 2.66.1-0~tepache1
@@ -23,6 +23,13 @@ packages:
       debs:
         amd64: d24468d9cb9441fb5aca4882d2860db4b921742f3a1dbfc768bd9d1a853fab85
         arm64: 32ee660b7043ee108281c2d79b7b8d3be3982cc32c91196ab614f8155f5b2e18
+  btop:
+    - version: 1.4.8-0~tepache1
+      published: 2026-12-05T16:31:59Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: db4a1b53b46793035f16a3918943cd3c6a0f92ce0ffa359360431f93f816ed6a
+        arm64: 9dfee06156dc47084a26bfda6d6dbdb86f4cc37387853e7ece8b8c213e6b169b
   buf:
     - version: 1.75.0-0~tepache1
       published: 2026-11-13T15:47:39Z
@@ -30,6 +37,20 @@ packages:
       debs:
         amd64: 36b4efbf819760c06ccfac1674455618e22f1b7b2bbeb4613233a12503f271ee
         arm64: 9b14d29bd3ebb80d95ab4d953f24564ae2f753e4d629818c0cab4bc89cda6135
+  chezmoi:
+    - version: 2.74.2-0~tepache1
+      published: 2026-12-05T16:31:59Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: f955b241bf70ace272c5e96a999ff203906b5e6e72277a0c987b1479b1b8cc06
+        arm64: 81449df7e25e9da1f9f5efe8b2ec916b6695170b1e10e6204050e4d21dfe73d4
+  croc:
+    - version: 11.6.8-0~tepache1
+      published: 2026-12-05T16:31:59Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: c196a94365722e501c1e3aa2d0b62a0f042ed3b7e33f11934f2c77b48361717f
+        arm64: 12ec14be9438e16ddcac6380f3637ad377c4125fbbfbea4ca16c55fbd606f876
   difftastic:
     - version: 0.72.0-0~tepache1
       published: 2026-12-03T23:53:45Z
@@ -37,6 +58,13 @@ packages:
       debs:
         amd64: 02a8550930e57b23d6aa0cbe25ce5dedda6006d90e6f2bcfb1242a8a9271e397
         arm64: 330470e4b26b737aca90602f6410a10ba637dc0bcb651bdbd09bc7017c271da8
+  dive:
+    - version: 0.13.1-0~tepache1
+      published: 2026-12-05T16:31:59Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: d52695aa98cf62f5f18274bc98f834a4d2c84982e0111d7056b4f28ecdadd1be
+        arm64: 1bf499a946cd15f2eb1975bd0b45e1eb70eb4a7ded7fb5316eeb6e9d8d6fb51a
   du-dust:
     - version: 1.2.8-0~tepache1
       published: 2026-12-05T00:04:21Z
@@ -44,6 +72,13 @@ packages:
       debs:
         amd64: 293817d4e93bfe840d6bf5a4efed685924b0944e7e63b405bda4e74ebf983b76
         arm64: 98c3cabc9919620f58984862aa43785fe30c75be03b2627719f6823d282f8a10
+  fd-find:
+    - version: 10.5.2-0~tepache1
+      published: 2026-12-05T16:31:59Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 234eb1ac2bf341f6e4c5deacca56b337eb12fee01246cd073d7d7e43599a6b1d
+        arm64: 6f529a5e3f34dd6a465e68bc9bc4870f5008168ef0e581ac3a960d60ec498d7e
   fnm:
     - version: 1.39.0-0~tepache1
       published: 2026-11-13T15:47:39Z
@@ -116,6 +151,13 @@ packages:
           buildinfo:
             amd64: f54a704e8f3a370e2f2f73796ef100f86410f28a051d21ac71d0e059c8fadb66
             arm64: e0c4ec797edf071e4fc3d14a0d5f14bf41d8b08946bf6fc5fd885f9462352d64
+  gitleaks:
+    - version: 8.30.1-0~tepache1
+      published: 2026-12-05T16:31:59Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: b1e774292c609f7242d7946ee8a4785a40fd80f8d8b2eeb21b6837778dbf1100
+        arm64: d38343f30d4a49edd95109e045506708c607b4e2471d7ea4a84dbc36296e3d1e
   hyperfine:
     - version: 2.0.0-0~tepache1
       published: 2026-12-05T00:04:21Z
@@ -164,6 +206,13 @@ packages:
       debs:
         amd64: 2a9728f0273405da7d55f4354d88de0f97bd1ba934537de2d53210b125c68d9f
         arm64: b4c0f0c2aa5f21c754f63565ad56e00212b96e088b4211fff3d13812ff412736
+  sops:
+    - version: 3.13.3-0~tepache1
+      published: 2026-12-05T16:31:59Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 504866d843ead8d52c999481a38a59ca62ceb54b79c9c5f9c3753f3bdf0c788b
+        arm64: fccb3c94937bdfc1dddcd2cf7cd4b5823c703955ed3eef9ecceb7efa11144af1
   starship:
     - version: 1.27.0-0~tepache1
       published: 2026-12-05T00:04:21Z
