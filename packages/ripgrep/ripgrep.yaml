@@ -1,7 +1,7 @@
 schema: 1
 name: ripgrep
 version: 16.0.0
-revision: 1
+revision: 2
 level: 1
 tag: "{{version}}"
 summary: recursive search tool that respects gitignore rules
@@ -30,7 +30,10 @@ artifact:
   format: tar.gz
 install:
   - {src: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/rg", dst: /usr/bin/}
+# Los archivos de upstream se instalan con el nombre del comando (rg), no el
+# del paquete; si no, bash y fish no los cargan al completar rg.
 completions:
+  command: rg
   bash: {file: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/complete/rg.bash"}
   zsh: {file: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/complete/_rg"}
   fish: {file: "ripgrep-{{version}}-{{arch}}-unknown-linux-musl/complete/rg.fish"}

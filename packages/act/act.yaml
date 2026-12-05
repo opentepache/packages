@@ -1,0 +1,43 @@
+schema: 1
+name: act
+version: 0.2.99
+revision: 1
+level: 1
+summary: run GitHub Actions workflows locally
+description: |
+  act runs the jobs of GitHub Actions workflows on the local machine, using
+  Docker (or a compatible engine) to provide the runner environment. It
+  gives fast feedback on workflow changes without pushing a commit. Single
+  static binary written in Go.
+  .
+  The command is installed as act-cli, because /usr/bin/act belongs to the
+  artemis package in Debian and Ubuntu. Users who do not have artemis
+  installed can add "alias act=act-cli" to their shell.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: ejecuta localmente los workflows de GitHub Actions
+homepage: https://nektosact.com
+upstream: nektos/act
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships act; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: arm64}
+artifact:
+  url: https://github.com/nektos/act/releases/download/{{tag}}/act_Linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/nektos/act/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+# /usr/bin/act es del paquete artemis de Debian y Ubuntu, así que el comando
+# se instala como act-cli (política de Debian §10.1).
+install:
+  - {src: act, dst: /usr/bin/act-cli}
+# Sin completions: las que genera act (cobra) registran el nombre "act" y
+# llaman a "act __complete", que con artemis instalado ejecutaría otro programa.
+recommends: ["docker.io | podman"]
+test:
+  command: act-cli --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

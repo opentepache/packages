@@ -1,0 +1,13 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.2.99:
+    source_date_epoch: 1795824224
+    license_sha256: da3ece2d2daf5c812c8606d2922094f51818258d4ce0e041b4ee8409ba3b381f
+    checksums_sha256: 79250f0b65de0255f1c0222db45f8a0983b362ab99f298b3ab13875d5277b00d
+    artifacts:
+      amd64: 244abf6b011257ae959be907d618a8243863991020190c9107e151b545e32cdd
+      arm64: e7544abd0d74a06fd63a158a45c0f935c54a3f8759bf4c615034b1eb66d3a950
+    provenance:
+      https://github.com/nektos/act/releases/download/v0.2.99/act_Linux_arm64.tar.gz: verified
+      https://github.com/nektos/act/releases/download/v0.2.99/act_Linux_x86_64.tar.gz: verified
