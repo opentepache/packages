@@ -8,3 +8,6 @@ versions:
     artifacts:
       amd64: 5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb
       arm64: bb1521dd02aff3967d61937213110e79ddd6e181e0856cf51e80dba01fda245f
+    provenance:
+      https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_amd64.tar.gz: verified
+      https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_arm64.tar.gz: verified
