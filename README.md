@@ -23,6 +23,16 @@ Cada cambio integrado en `main` se construye, pasa lintian, se prueba instalánd
 contenedor limpio de cada suite y arquitectura, y solo entonces se firma y se publica. Cada
 `.deb` publicado tiene una entrada en `repo/audit.jsonl` con el commit que lo produjo.
 
+## Gratis, para siempre
+
+OpenTepache es gratis: instalar y actualizar sus paquetes no cuesta nada y no pide registro ni
+cuenta. Busca seguir siéndolo para siempre.
+
+Mantenerlo sí cuesta: el almacenamiento y la transferencia de los paquetes, y el equipo que los
+construye, prueba y firma. Con el tiempo buscaremos cómo cubrir esos costos, con donaciones
+voluntarias o algún otro medio, justamente para que siga siendo gratis. Apoyar el proyecto nunca
+será un requisito para usarlo.
+
 ## Contribuir
 
 1. **Antes de proponer un paquete**, comprueba que aporta algo:
