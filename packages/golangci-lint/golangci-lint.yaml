@@ -1,0 +1,42 @@
+schema: 1
+name: golangci-lint
+version: 2.15.0
+revision: 1
+level: 1
+summary: fast linters runner for Go
+description: |
+  golangci-lint runs many Go linters in parallel, reuses the build cache
+  and reports the results in one place. It supports configuration files,
+  automatic fixes and formatters. A Go toolchain must be installed to lint
+  a project. Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: ejecuta en paralelo muchos linters de Go
+homepage: https://golangci-lint.run
+upstream: golangci/golangci-lint
+license:
+  # El repositorio trae el texto de la GPLv3 sin aviso de "o posterior".
+  spdx: GPL-3.0-only
+  file: {archive: "golangci-lint-{{version}}-linux-{{arch}}/LICENSE"}
+value: Neither Debian nor Ubuntu ships golangci-lint; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+# Además de los checksums, upstream publica atestaciones SLSA de GitHub.
+# No se recomienda golang-go: el Go de la distribución podría tapar en el PATH
+# un Go más nuevo instalado por el usuario.
+artifact:
+  url: https://github.com/golangci/golangci-lint/releases/download/{{tag}}/golangci-lint-{{version}}-linux-{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/golangci/golangci-lint/releases/download/{{tag}}/golangci-lint-{{version}}-checksums.txt
+  format: sha256sum
+install:
+  - {src: "golangci-lint-{{version}}-linux-{{arch}}/golangci-lint", dst: /usr/bin/}
+completions:
+  bash: {generate: golangci-lint completion bash}
+  zsh: {generate: golangci-lint completion zsh}
+  fish: {generate: golangci-lint completion fish}
+test:
+  command: golangci-lint version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

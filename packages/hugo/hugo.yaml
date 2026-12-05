@@ -1,0 +1,40 @@
+schema: 1
+name: hugo
+version: 0.171.0
+revision: 1
+level: 1
+summary: fast static site generator
+description: |
+  Hugo builds static websites from Markdown content and Go templates. It
+  renders large sites in seconds, has a live-reloading development server,
+  and includes asset pipelines for images, Sass and JavaScript. Single
+  static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: generador rápido de sitios estáticos
+homepage: https://gohugo.io
+upstream: gohugoio/hugo
+license:
+  spdx: Apache-2.0
+  file: {archive: LICENSE}
+value: Debian 13 ships 0.131 and Ubuntu 24.04 ships 0.123 (upstream is 0.171); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+# Se usa el tarball estándar: el "extended" contiene hoy el mismo binario
+# (mismo sha256) y "withdeploy" es otra compilación con los clientes de nube.
+artifact:
+  url: https://github.com/gohugoio/hugo/releases/download/{{tag}}/hugo_{{version}}_linux-{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/gohugoio/hugo/releases/download/{{tag}}/hugo_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: hugo, dst: /usr/bin/}
+completions:
+  bash: {generate: hugo completion bash}
+  zsh: {generate: hugo completion zsh}
+  fish: {generate: hugo completion fish}
+test:
+  command: hugo version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

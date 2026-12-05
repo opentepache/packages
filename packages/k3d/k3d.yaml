@@ -1,0 +1,39 @@
+schema: 1
+name: k3d
+version: 5.9.0
+revision: 1
+level: 1
+summary: run k3s Kubernetes clusters in Docker
+description: |
+  k3d creates and manages single- and multi-node k3s clusters inside Docker
+  containers, which makes it quick to start a local Kubernetes cluster for
+  development and testing. Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: clústeres de Kubernetes k3s dentro de Docker
+homepage: https://k3d.io
+upstream: k3d-io/k3d
+license:
+  spdx: MIT
+  # El release es un binario suelto; la licencia está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships k3d; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/k3d-io/k3d/releases/download/{{tag}}/k3d-linux-{{arch}}
+  format: binary
+checksums:
+  url: https://github.com/k3d-io/k3d/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+install:
+  - {src: k3d, dst: /usr/bin/}
+completions:
+  bash: {generate: k3d completion bash}
+  zsh: {generate: k3d completion zsh}
+  fish: {generate: k3d completion fish}
+recommends: ["docker.io | podman"]
+test:
+  command: k3d version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

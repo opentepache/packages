@@ -1,0 +1,38 @@
+schema: 1
+name: stern
+version: 1.35.0
+revision: 1
+level: 1
+summary: tail logs from multiple Kubernetes pods and containers
+description: |
+  stern follows the logs of many Kubernetes pods and containers at once,
+  selected by a regular expression or label, and colors the output by pod
+  and container. Pods are picked up and dropped as they come and go.
+  Single static binary written in Go.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: sigue los logs de varios pods y contenedores de Kubernetes
+homepage: https://github.com/stern/stern
+upstream: stern/stern
+license:
+  spdx: Apache-2.0
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships stern; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/stern/stern/releases/download/{{tag}}/stern_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/stern/stern/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+install:
+  - {src: stern, dst: /usr/bin/}
+completions:
+  bash: {generate: stern --completion bash}
+  zsh: {generate: stern --completion zsh}
+  fish: {generate: stern --completion fish}
+test:
+  command: stern --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
