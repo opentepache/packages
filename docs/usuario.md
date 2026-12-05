@@ -1,5 +1,7 @@
 # Repositorio APT de debfactory
 
+*Español · [English](user.md)*
+
 debfactory publica versiones recientes de software libre (herramientas de línea de órdenes y de
 desarrollo, editores, terminales y otras aplicaciones) que no está al día en Debian ni en Ubuntu,
 empaquetado en `.deb` firmados para amd64 y arm64. Cada paquete pasó
