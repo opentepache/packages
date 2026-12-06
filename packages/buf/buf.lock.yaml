@@ -10,3 +10,12 @@ versions:
       arm64: 0fe2cf43cff973e27a09219e611d98101cb22b0fee398f10f2be2256dd7f892e
     signatures:
       https://github.com/bufbuild/buf/releases/download/v1.75.0/sha256.txt.minisig: b7ca449ba27c6c82086fc510718bea5e240289ea5e5cbfba91ba930d76aca863
+  1.76.0:
+    source_date_epoch: 1796322852
+    license_sha256: 995b27237c0d8ef8c970d36da9e81f1472790ae18f3d7d5a966781b53d78f242
+    checksums_sha256: 48e212bf9472f6009a720b23b4d10d9ec08eb10e600cce724431aa91d501984f
+    artifacts:
+      amd64: 438d5cb18211b3109897eeb2b5665c4e34a649613cbec305f3088417a4e07f1d
+      arm64: bf15ce48679360f6294238e62d2414ae6144d95f73ccc76e2b48c2edc3c10595
+    signatures:
+      https://github.com/bufbuild/buf/releases/download/v1.76.0/sha256.txt.minisig: 11a2fc0e4d2f37e98706b9eda83890b60be29661f560caac56777a735338f6b4
