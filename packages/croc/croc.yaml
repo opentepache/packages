@@ -1,6 +1,6 @@
 schema: 1
 name: croc
-version: 11.6.8
+version: 11.6.9
 revision: 1
 level: 1
 summary: send files and folders securely between any two computers
