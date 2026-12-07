@@ -1,6 +1,6 @@
 schema: 1
 name: hugo
-version: 0.171.0
+version: 0.171.1
 revision: 1
 level: 1
 summary: fast static site generator
