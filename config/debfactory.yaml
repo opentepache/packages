@@ -99,3 +99,6 @@ watch:                     # detector de versiones (specs/005-upstream-release-w
 site:                      # sitio web del repositorio (specs/006-repo-website, contracts/config.md)
   enabled: true            # genera y sube el sitio al final de cada main, retire y refresh
   name: OpenTepache        # nombre que muestra el sitio
+  # opentepache-site instalado en la PC con `just site-install` (debfactory,
+  # specs/011-site-app): el paso site exporta <data>/site/site.json y la ejecuta.
+  app: /srv/debfactory/site/current/opentepache-site
