@@ -86,7 +86,7 @@ ci:                        # pipeline (specs/003-ci-pipeline/contracts/config.md
   labels:
     ci: debfactory-pr
     pub: debfactory-main
-  code_paths:              # un cambio en alguno reconstruye y compara todo (FR-010; 004 D6)
+  code_paths:              # un cambio en alguno valida todos los manifiestos y avisa; comparar todo solo con rebuild-all (debfactory specs/012)
     - config/
     - debfactory.version
 
