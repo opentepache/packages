@@ -1,6 +1,6 @@
 schema: 1
 name: neovim
-version: 0.12.7
+version: 0.13.0
 revision: 1
 level: 1
 summary: hyperextensible Vim-based text editor
