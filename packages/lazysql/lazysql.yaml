@@ -1,0 +1,50 @@
+schema: 1
+name: lazysql
+version: 0.7.0
+revision: 1
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial trae telemetría; compilado desde el fuente no la tiene.
+justification: |
+  Upstream release binaries are built with a telemetry endpoint (opt-out, with a consent prompt
+  on first run). Built from source without -X main.telemetryEndpoint, the endpoint is empty and
+  lazysql sends nothing and never asks (main.go: "Empty means no telemetry and no prompt").
+summary: cross-platform TUI database management tool
+description: |
+  lazysql is a terminal user interface to browse and edit databases:
+  PostgreSQL, MySQL, SQLite, MSSQL and ClickHouse, with keyboard-driven
+  table navigation, query editor and record editing.
+  .
+  This build has no telemetry.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: herramienta de terminal para administrar bases de datos
+section: database
+homepage: https://github.com/jorgerojas26/lazysql
+upstream: jorgerojas26/lazysql
+license:
+  spdx: MIT
+  file: {archive: "lazysql-{{version}}/LICENSE.txt"}
+value: Not in Debian or Ubuntu; upstream has no APT repository and its release binaries carry opt-out telemetry; this build from source has none.
+source:
+  url: https://github.com/jorgerojas26/lazysql/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# lazysql no firma sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
+test:
+  command: lazysql -version
+  expect: "0.7.0"
