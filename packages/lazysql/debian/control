@@ -1,0 +1,19 @@
+Source: lazysql
+Section: database
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/jorgerojas26/lazysql
+
+Package: lazysql
+Architecture: any
+Depends: ${misc:Depends}
+Description: cross-platform TUI database management tool
+ lazysql is a terminal user interface to browse and edit databases:
+ PostgreSQL, MySQL, SQLite, MSSQL and ClickHouse, with keyboard-driven
+ table navigation, query editor and record editing.
+ .
+ This build is compiled from source without a telemetry endpoint, so it
+ sends no usage data and never asks for telemetry consent.
