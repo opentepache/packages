@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 28
+serial: 29
 packages:
   act:
     - version: 0.2.99-0~tepache1
@@ -357,6 +357,12 @@ packages:
             amd64: fa24d4d5cd5ac5876eecfa32382d4721d5971afd622bed46b62e189ffed41e21
             arm64: 8ce9a747063f39f19ba8e3c60d81755be5b2b6bae60d22552f172cd4692a505a
   neovim:
+    - version: 0.13.0-0~tepache1
+      published: 2026-12-12T03:27:06Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 73060582022038fd9e036d3468bbd4a3ead75549ffc46766be3945d646858e61
+        arm64: 68f31227445aaf91a893ee6137bef714f1bc08c0c64d454194ff2197fe7bfd93
     - version: 0.12.7-0~tepache1
       published: 2026-12-02T15:27:46Z
       suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
