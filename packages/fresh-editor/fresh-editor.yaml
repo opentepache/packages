@@ -1,7 +1,7 @@
 schema: 1
 # Upstream publica el crate y su .deb como fresh-editor; la orden es fresh.
 name: fresh-editor
-version: 0.5.10
+version: 0.5.11
 revision: 1
 level: 1
 summary: terminal text editor that is easy to use and fast
