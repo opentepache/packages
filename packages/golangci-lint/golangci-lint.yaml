@@ -1,6 +1,6 @@
 schema: 1
 name: golangci-lint
-version: 2.15.0
+version: 2.16.0
 revision: 1
 level: 1
 summary: fast linters runner for Go
