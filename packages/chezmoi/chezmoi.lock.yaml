@@ -11,3 +11,13 @@ versions:
     provenance:
       https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_amd64.tar.gz: verified
       https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_arm64.tar.gz: verified
+  2.75.0:
+    source_date_epoch: 1796775303
+    license_sha256: 6ce2375d89522ac7a1417320c8406886bc0ecb984baf41e3c27b8a07a81a30b2
+    checksums_sha256: 23ea8bd43f577f6ffa60930fb1279d9f6ba80523c8abb6ed5726baa854d91e72
+    artifacts:
+      amd64: b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84
+      arm64: e591b245c90a553ca7c5cdf124db4f91fecce93a7e1d8ebdb7bc9cca07143133
+    provenance:
+      https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_amd64.tar.gz: verified
+      https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_arm64.tar.gz: verified
