@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 31
+serial: 32
 packages:
   act:
     - version: 0.2.99-0~tepache1
@@ -215,6 +215,12 @@ packages:
         amd64: b1e774292c609f7242d7946ee8a4785a40fd80f8d8b2eeb21b6837778dbf1100
         arm64: d38343f30d4a49edd95109e045506708c607b4e2471d7ea4a84dbc36296e3d1e
   golangci-lint:
+    - version: 2.16.0-0~tepache1
+      published: 2026-12-12T05:58:03Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 15d5550a4b3cde108ffad1735e547506895dff074b0c6de30332f9d5f70cd625
+        arm64: bdc7cdb2067ab00a1e2b4a3acbcac1a4db16b4c297836e40dae740edc26f1863
     - version: 2.15.0-0~tepache1
       published: 2026-12-05T19:21:48Z
       suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
