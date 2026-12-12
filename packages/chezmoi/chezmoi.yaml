@@ -1,6 +1,6 @@
 schema: 1
 name: chezmoi
-version: 2.74.2
+version: 2.75.0
 revision: 1
 level: 1
 summary: manage your dotfiles across multiple machines, securely
