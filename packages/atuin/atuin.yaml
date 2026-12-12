@@ -1,6 +1,6 @@
 schema: 1
 name: atuin
-version: 18.26.0
+version: 18.27.0
 revision: 1
 level: 1
 summary: shell history in a searchable database with optional sync
