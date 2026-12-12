@@ -28,7 +28,7 @@ install:
   - {src: "nvim-linux-{{arch}}/bin/nvim", dst: /usr/bin/}
   - {src: "nvim-linux-{{arch}}/lib/nvim/", dst: /usr/lib/nvim/}
   - {src: "nvim-linux-{{arch}}/share/nvim/", dst: /usr/share/nvim/}
-  - {src: "nvim-linux-{{arch}}/share/applications/nvim.desktop", dst: /usr/share/applications/}
+  - {src: "nvim-linux-{{arch}}/share/applications/org.neovim.nvim.desktop", dst: /usr/share/applications/}
   - {src: "nvim-linux-{{arch}}/share/icons/", dst: /usr/share/icons/}
 man:
   - "nvim-linux-{{arch}}/share/man/man1/nvim.1"
