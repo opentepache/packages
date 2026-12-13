@@ -1,0 +1,42 @@
+schema: 1
+name: just
+version: 1.59.0
+revision: 1
+level: 1
+tag: "{{version}}"
+summary: handy way to save and run project-specific commands
+description: |
+  just runs commands (recipes) declared in a justfile, with arguments,
+  dependencies between recipes, variables and .env loading. It is a
+  command runner, not a build system: recipes always run when asked,
+  with clear error messages and the same syntax on every platform.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: forma práctica de guardar y ejecutar las órdenes de un proyecto
+homepage: https://just.systems
+upstream: casey/just
+license:
+  spdx: CC0-1.0
+  file: {archive: LICENSE}
+value: Debian 13 ships 1.40 and Ubuntu 24.04 ships 1.21 (upstream is 1.59); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/casey/just/releases/download/{{tag}}/just-{{version}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/casey/just/releases/download/{{tag}}/SHA256SUMS
+  format: sha256sum
+install:
+  - {src: just, dst: /usr/bin/}
+completions:
+  bash: {file: completions/just.bash}
+  zsh: {file: completions/just.zsh}
+  fish: {file: completions/just.fish}
+man: [just.1]
+test:
+  command: just --version
+  expect: "1.59.0"
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships just with symbols; level 1 repackaging does not modify upstream binaries.}

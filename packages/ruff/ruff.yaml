@@ -1,0 +1,45 @@
+schema: 1
+name: ruff
+version: 0.17.7
+revision: 1
+level: 1
+tag: "{{version}}"
+summary: fast Python linter and code formatter
+description: |
+  Ruff checks Python code with more than 800 rules (including those of
+  Flake8, isort, pyupgrade and many plugins), fixes many of them
+  automatically and formats code compatibly with Black. It reads its
+  settings from pyproject.toml or ruff.toml.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: linter y formateador de código Python muy rápido
+homepage: https://docs.astral.sh/ruff/
+upstream: astral-sh/ruff
+license:
+  spdx: MIT
+  # El tarball no trae licencia; está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Neither Debian 13 nor Ubuntu 24.04 ships it (Debian 14 testing ships 0.16; upstream is 0.17); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  # Compilación glibc de upstream (manylinux 2.17): funciona en todas las suites.
+  url: https://github.com/astral-sh/ruff/releases/download/{{tag}}/ruff-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/astral-sh/ruff/releases/download/{{tag}}/sha256.sum
+  format: sha256sum
+# Como uv, ruff firma sus atestaciones SLSA desde su workflow de release
+# lanzado a mano desde main (cargo-dist), no desde el tag: se fija esa identidad.
+provenance:
+  workflow: .github/workflows/release.yml
+  ref: refs/heads/main
+install:
+  - {src: "ruff-{{arch}}-unknown-linux-gnu/ruff", dst: /usr/bin/}
+completions:
+  bash: {generate: ruff generate-shell-completion bash}
+  zsh: {generate: ruff generate-shell-completion zsh}
+  fish: {generate: ruff generate-shell-completion fish}
+test:
+  command: ruff --version
+  expect: "0.17.7"
