@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.11.0:
+    source_date_epoch: 1796294025
+    license_sha256: 23aa3b08366e4ed6050f3d9950070201802aadbe5675fa1c19f24f4de91cf294
+    artifacts:
+      amd64: 566b8401ac2bf1bb8e3c7f823fc7061624b86ad330862ba99bcebd478dce19b0
+      arm64: e45793bd38b9ef8aedfda080180a8e34a34ff09a66b0c01f4c610d7ef0ee1bf5
+    provenance:
+      https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-aarch64-unknown-linux-musl.tar.gz: verified
+      https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-x86_64-unknown-linux-musl.tar.gz: verified

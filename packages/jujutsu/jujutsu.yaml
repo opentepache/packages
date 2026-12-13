@@ -1,0 +1,40 @@
+schema: 1
+name: jujutsu
+version: 0.48.0
+revision: 1
+level: 1
+summary: Git-compatible version control system that is easy to use
+description: |
+  Jujutsu (the jj command) is a version control system that stores its
+  history in Git repositories, so it works with any Git remote. The
+  working copy is always a commit, conflicts can be committed and
+  resolved later, and every operation can be undone.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: control de versiones compatible con Git y fácil de usar
+homepage: https://jj-vcs.github.io/jj/
+upstream: jj-vcs/jj
+license:
+  spdx: Apache-2.0
+  file: {archive: LICENSE}
+value: Neither Debian 13 nor Ubuntu 24.04 ships it (Debian 14 testing ships 0.47; upstream is 0.48); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/jj-vcs/jj/releases/download/{{tag}}/jj-{{tag}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+# jj no publica checksums, firmas ni atestaciones: el sha256 queda fijado en el lockfile.
+install:
+  - {src: jj, dst: /usr/bin/}
+completions:
+  command: jj
+  bash: {generate: jj util completion bash}
+  zsh: {generate: jj util completion zsh}
+  fish: {generate: jj util completion fish}
+recommends: [git]
+test:
+  command: jj --version
+  expect: "0.48.0"
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships jj with symbols; level 1 repackaging does not modify upstream binaries.}

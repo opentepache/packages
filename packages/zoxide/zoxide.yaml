@@ -1,0 +1,43 @@
+schema: 1
+name: zoxide
+version: 0.11.0
+revision: 1
+level: 1
+summary: smarter cd command that learns your most used directories
+description: |
+  zoxide remembers the directories you visit and ranks them by frequency
+  and recency, so z with a few letters of a name jumps to the best match
+  and zi picks one interactively with fzf. Enable it with
+  eval "$(zoxide init bash)" (or zsh, fish).
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: cd más inteligente que aprende los directorios que más usas
+homepage: https://github.com/ajeetdsouza/zoxide
+upstream: ajeetdsouza/zoxide
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Debian 13 ships 0.9.7 and Ubuntu 24.04 ships 0.9.3 (upstream is 0.11); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/ajeetdsouza/zoxide/releases/download/{{tag}}/zoxide-{{version}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+# zoxide no publica checksums; publica atestaciones SLSA de GitHub que firma su
+# workflow de release lanzado desde main, no desde el tag: se fija esa identidad.
+provenance:
+  workflow: .github/workflows/release.yml
+  ref: refs/heads/main
+install:
+  - {src: zoxide, dst: /usr/bin/}
+completions:
+  bash: {file: completions/zoxide.bash}
+  zsh: {file: completions/_zoxide}
+  fish: {file: completions/zoxide.fish}
+man: ["man/man1/*.1"]
+recommends: [fzf]
+test:
+  command: zoxide --version
+  expect: "0.11.0"
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}

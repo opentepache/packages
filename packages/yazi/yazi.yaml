@@ -1,0 +1,38 @@
+schema: 1
+name: yazi
+version: 26.9.1
+revision: 1
+level: 1
+summary: fast terminal file manager with asynchronous I/O and previews
+description: |
+  Yazi is a terminal file manager with asynchronous I/O, previews of
+  images, videos, PDFs, archives and code, bulk rename, tabs, search
+  with fd and ripgrep, and Lua plugins. The ya helper manages plugins
+  and flavors and sends commands to a running instance.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestor de archivos para la terminal, rápido y con vistas previas
+homepage: https://yazi-rs.github.io
+upstream: sxyazi/yazi
+license:
+  spdx: MIT
+  file: {archive: "yazi-{{arch}}-unknown-linux-musl/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  # Se usa la compilación musl: la gnu pide glibc 2.39 (no corre en Debian 12
+  # ni en Ubuntu 24.04). La zip musl no trae completions.
+  url: https://github.com/sxyazi/yazi/releases/download/{{tag}}/yazi-{{arch}}-unknown-linux-musl.zip
+  format: zip
+# Yazi no publica checksums, firmas ni atestaciones: el sha256 queda fijado en el lockfile.
+install:
+  - {src: "yazi-{{arch}}-unknown-linux-musl/yazi", dst: /usr/bin/}
+  - {src: "yazi-{{arch}}-unknown-linux-musl/ya", dst: /usr/bin/}
+# yazi detecta el tipo de archivo con file(1).
+depends: [file]
+test:
+  command: yazi --version
+  expect: "26.9.1"
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
