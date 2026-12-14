@@ -26,6 +26,10 @@ allowed:
   - curl
   - MIT-CMU
   - Vim
+  # 2026-12-14, decisión del mantenedor (Zellij 0.46.1): Unicode-3.0 (crates de ICU4X) y
+  # MIT-0 (aws-lc-sys); libres según la OSI y en Debian main.
+  - Unicode-3.0
+  - MIT-0
 # Libres (OSI, FSF o Debian main) pero solo con una excepción en el manifiesto del paquete.
 exception_only:
   - BSD-4-Clause-UC

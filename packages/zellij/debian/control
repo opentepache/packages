@@ -1,0 +1,25 @@
+Source: zellij
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13),
+               pkg-config,
+               libcurl4-openssl-dev,
+               libssl-dev,
+               libsqlite3-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://zellij.dev
+
+Package: zellij
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: terminal workspace and multiplexer
+ Zellij is a terminal workspace: a terminal multiplexer with panes, tabs,
+ floating panes, layouts and sessions that can be detached and resumed.
+ Its interface is built from WebAssembly plugins (status bar, file
+ picker, session manager, configuration screen), and it includes an
+ optional web client to reach sessions from a browser.
+ .
+ This build links the system libcurl and libsqlite3, and its bundled
+ plugins are compiled from source.

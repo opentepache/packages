@@ -1,0 +1,182 @@
+schema: 1
+name: zellij
+version: 0.46.1
+revision: 1
+level: 2
+# Nivel 2: el binario oficial trae curl, OpenSSL y SQLite dentro, y plugins
+# WebAssembly precompilados; desde el fuente se enlaza con las bibliotecas
+# del sistema y los plugins se compilan de su código (specs/014).
+justification: |
+  The official binary embeds curl, OpenSSL and SQLite. Built from source it
+  links the system libcurl and libsqlite3, and its WebAssembly plugins are
+  built from their sources instead of the prebuilt ones in the tarball.
+summary: terminal workspace and multiplexer
+description: |
+  Zellij is a terminal workspace: a terminal multiplexer with panes, tabs,
+  floating panes, layouts and sessions that can be detached and resumed.
+  Its interface is built from WebAssembly plugins (status bar, file
+  picker, session manager, configuration screen), and it includes an
+  optional web client to reach sessions from a browser.
+  .
+  This build links the system libcurl and libsqlite3, and its bundled
+  plugins are compiled from source.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: espacio de trabajo y multiplexor de terminal
+section: utils
+homepage: https://zellij.dev
+upstream: zellij-org/zellij
+license:
+  spdx: MIT
+  file: {archive: "zellij-{{version}}/LICENSE.md"}
+value: Not in Debian or Ubuntu; upstream has no APT repository and its release binary bundles curl, OpenSSL, SQLite and prebuilt plugins; this build from source uses the system libraries and builds the plugins from their sources.
+source:
+  url: https://github.com/zellij-org/zellij/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# Zellij no firma sus releases.
+toolchain:
+  name: rust
+  version: 1.99.1
+  url: https://static.rust-lang.org/dist/rust-{{version}}-{{arch}}-unknown-linux-gnu.tar.xz
+  arch_map: {amd64: x86_64, arm64: aarch64}
+  # Llave de firma de Rust (https://static.rust-lang.org/rust-key.gpg.ascii).
+  signing:
+    gpg:
+      fingerprint: 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE
+      key_file: rust-key.asc
+      file: https://static.rust-lang.org/dist/rust-{{version}}-{{arch}}-unknown-linux-gnu.tar.xz.asc
+  # Biblioteca estándar para compilar los plugins a WebAssembly.
+  components:
+    - url: https://static.rust-lang.org/dist/rust-std-{{version}}-wasm32-wasip1.tar.xz
+      signature: https://static.rust-lang.org/dist/rust-std-{{version}}-wasm32-wasip1.tar.xz.asc
+deps:
+  manager: cargo
+  builds:
+    # Los plugins que trae zellij-utils/assets/plugins/, desde su código.
+    - name: plugins
+      targets: [wasm32-wasip1]
+      packages: [about, bars, configuration, context-menu, layout-manager, multiple-select,
+                 plugin-manager, prompt, session-manager, share, strider]
+    # Sin vendored_curl: curl del sistema.
+    - name: zellij
+      packages: [zellij]
+      default_features: false
+      features: [plugins_from_target, web_server_capability, terminal]
+  remove:
+    - {path: aws-lc-sys/builder/prebuilt-nasm/, reason: Windows NASM objects; Linux builds the assembly sources}
+    - {path: libloading/tests/, reason: test fixtures (Windows DLLs); not used by the build}
+    - {path: vcpkg/test-data/, reason: test fixtures of vcpkg (Windows); not used by the build}
+    # Sus licencias (BSL-1.0 y CC-BY-3.0) no están en la allowlist y nada de
+    # esto se compila.
+    - {path: libz-sys/src/zlib/contrib/dotzlib/, reason: C# bindings of zlib (BSL-1.0); not used by the build}
+    - {path: crossbeam-channel/examples/matching.rs, reason: example adapted from a CC-BY-3.0 Go program; examples are not built}
+regenerated:
+  - path: zellij-utils/assets/plugins/
+    reason: prebuilt plugins; debian/rules builds them from default-plugins/
+# Licencias de los crates (specs/014, research D10).
+license_exceptions:
+  # Doble licencia: se usa la opción que está en la allowlist.
+  - dependency: aho-corasick
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: byteorder
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: memchr
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: same-file
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: walkdir
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: ryu
+    licenses: [Apache-2.0]
+    file: LICENSE-APACHE
+    reason: dual-licensed Apache-2.0 OR BSL-1.0; this package uses it under Apache-2.0
+  - dependency: crossbeam-channel
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: >-
+      MIT OR Apache-2.0; LICENSE-THIRD-PARTY covers examples/matching.rs (CC-BY-3.0,
+      removed with deps.remove), tests/golang.rs (BSD-3-Clause, tests are not built)
+      and code adapted from Rust (MIT OR Apache-2.0)
+  - dependency: isahc
+    licenses: [CC-BY-4.0]
+    reason: isahc is MIT; CC-BY-4.0 only covers its logo and media (LICENSE-CC-BY), not code
+  # Sin texto de licencia en el crate: el del repositorio de upstream en el
+  # tag de la versión usada (licenses/).
+  - dependency: backtrace-ext
+    licenses: [MIT]
+    repo_file: licenses/backtrace-ext-LICENSE-MIT
+    reason: MIT OR Apache-2.0; neither the crate nor its repository (tag v0.2.1) ships a license text
+  - dependency: gl_generator
+    licenses: [Apache-2.0]
+    repo_file: licenses/gl-rs-LICENSE
+    reason: the crate ships no license text; LICENSE of brendanzab/gl-rs at tag gl_generator-v0.14.0
+  - dependency: khronos_api
+    licenses: [Apache-2.0]
+    repo_file: licenses/gl-rs-LICENSE
+    reason: the crate ships no license text; LICENSE of brendanzab/gl-rs at tag khronos_api-v3.1.0
+  - dependency: highway
+    licenses: [MIT]
+    repo_file: licenses/highway-LICENSE.txt
+    reason: the crate ships no license text; LICENSE.txt of nickbabcock/highway-rs at tag v1.2.0
+  - dependency: include_dir
+    licenses: [MIT]
+    repo_file: licenses/include_dir-LICENSE
+    reason: the crate ships no license text; LICENSE of Michael-F-Bryan/include_dir at tag include_dir-v0.7.3
+  - dependency: include_dir_macros
+    licenses: [MIT]
+    repo_file: licenses/include_dir-LICENSE
+    reason: the crate ships no license text; LICENSE of Michael-F-Bryan/include_dir at tag include_dir_macros-v0.7.3
+  - dependency: prost
+    licenses: [Apache-2.0]
+    repo_file: licenses/prost-LICENSE
+    reason: the crate ships no license text; LICENSE of tokio-rs/prost at tag v0.12.6
+  - dependency: wasmi
+    licenses: [MIT]
+    repo_file: licenses/wasmi-LICENSE-MIT
+    reason: MIT OR Apache-2.0 and the crate ships no license text; LICENSE-MIT of wasmi-labs/wasmi at tag v1.1.0
+  - dependency: wasmi_collections
+    licenses: [MIT]
+    repo_file: licenses/wasmi-LICENSE-MIT
+    reason: MIT OR Apache-2.0 and the crate ships no license text; LICENSE-MIT of wasmi-labs/wasmi at tag v1.1.0
+  - dependency: wasmi_core
+    licenses: [MIT]
+    repo_file: licenses/wasmi-LICENSE-MIT
+    reason: MIT OR Apache-2.0 and the crate ships no license text; LICENSE-MIT of wasmi-labs/wasmi at tag v1.1.0
+  - dependency: wasmi_ir
+    licenses: [MIT]
+    repo_file: licenses/wasmi-LICENSE-MIT
+    reason: MIT OR Apache-2.0 and the crate ships no license text; LICENSE-MIT of wasmi-labs/wasmi at tag v1.1.0
+  - dependency: wasmi_wasi
+    licenses: [MIT]
+    repo_file: licenses/wasmi-LICENSE-MIT
+    reason: MIT OR Apache-2.0 and the crate ships no license text; LICENSE-MIT of wasmi-labs/wasmi at tag v1.1.0
+  - dependency: wasmparser
+    licenses: [MIT]
+    repo_file: licenses/wasmparser-LICENSE-MIT
+    reason: >-
+      Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT and the crate ships no license
+      text; LICENSE-MIT of bytecodealliance/wasm-tools at tag v1.239.0
+  # wast 35.0.2 (por witx) es Apache-2.0 WITH LLVM-exception; el esquema no
+  # admite expresiones WITH y la excepción de LLVM solo agrega permisos, así
+  # que se declara Apache-2.0 (a revisar por el mantenedor en el PR).
+  - dependency: wast
+    licenses: [Apache-2.0]
+    repo_file: licenses/wast-LICENSE
+    reason: >-
+      the crate ships no license text; LICENSE of bytecodealliance/wasm-tools at tag
+      wast-35.0.2: Apache-2.0 WITH LLVM-exception, whose exception only adds permissions
+      (wast 239.0.0 is also offered under Apache-2.0 OR MIT)
+test:
+  command: zellij --version
+  expect: "zellij 0.46.1"
