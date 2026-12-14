@@ -1,0 +1,18 @@
+Description: Drop the Windows cross linker from .cargo/config.toml
+ debfactory refuses a .cargo/config.toml that sets a linker, even for a
+ target it never builds. This one only applies to x86_64-pc-windows-gnu;
+ the Linux and wasm32-wasip1 builds of this package do not use it.
+Forwarded: not-needed
+
+--- a/.cargo/config.toml
++++ b/.cargo/config.toml
+@@ -6,9 +6,6 @@
+ q = "x run --quick-run"
+ make = "xtask deprecated"
+ 
+-[target.x86_64-pc-windows-gnu]
+-linker = "x86_64-w64-mingw32-gcc"
+-
+ [build]
+ target-dir = "target"
+ 

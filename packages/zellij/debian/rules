@@ -1,0 +1,45 @@
+#!/usr/bin/make -f
+# Builds with the official Rust toolchain that debfactory puts in PATH
+# (debian/upstream/toolchain) and the crates of the .orig-vendor component
+# (extracted into vendor/), without network access. debian/upstream/cargo.mk
+# and cargo-config.toml come from debfactory lock.
+include /usr/share/dpkg/pkg-info.mk
+include debian/upstream/cargo.mk
+
+export CARGO_HOME := $(CURDIR)/debian/.cargo-home
+export RUSTFLAGS := --remap-path-prefix=$(CURDIR)=/build
+# System SQLite; system curl because the vendored_curl feature is off.
+export LIBSQLITE3_SYS_USE_PKG_CONFIG := 1
+
+CARGO := cargo build --frozen --offline --release \
+  --config debian/upstream/cargo-config.toml --target-dir _build
+PLUGINS := about bars configuration context-menu layout-manager multiple-select \
+  plugin-manager prompt session-manager share strider
+
+%:
+	dh $@
+
+# The plugins go first: zellij embeds them from zellij-utils/assets/plugins/
+# (debfactory removes the prebuilt ones before the build).
+override_dh_auto_build:
+	$(CARGO) $(CARGO_BUILD_PLUGINS)
+	mkdir -p zellij-utils/assets/plugins
+	for p in $(PLUGINS); do \
+	  cp _build/wasm32-wasip1/release/$$p.wasm zellij-utils/assets/plugins/; done
+	$(CARGO) $(CARGO_BUILD_ZELLIJ)
+
+override_dh_auto_install:
+	install -D -m 0755 _build/release/zellij debian/zellij/usr/bin/zellij
+
+# Upstream tests need a terminal and the e2e harness.
+override_dh_auto_test:
+
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/.cargo-home _build
+
+# dh_clean removes *.orig files; cargo vendor leaves a Cargo.toml.orig in
+# each crate and its .cargo-checksum.json requires it.
+override_dh_clean:
+	dh_clean -Xvendor/
