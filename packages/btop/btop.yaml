@@ -4,6 +4,7 @@ version: 1.4.8
 revision: 1
 level: 1
 summary: resource monitor for processor, memory, disks, network and processes
+categories: [tui, system]
 description: |
   btop++ shows usage and statistics for the processor, memory, disks,
   network and processes in an interactive terminal interface with mouse

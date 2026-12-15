@@ -4,6 +4,7 @@ version: 3.15.0
 revision: 1
 level: 1
 summary: shell script formatter for POSIX sh, Bash and mksh
+categories: [shell, programming]
 description: |
   shfmt formats shell programs written for POSIX sh, Bash and mksh, with
   options for indentation, binary operators and case statements. It can

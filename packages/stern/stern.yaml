@@ -4,6 +4,7 @@ version: 1.35.0
 revision: 1
 level: 1
 summary: tail logs from multiple Kubernetes pods and containers
+categories: [containers]
 description: |
   stern follows the logs of many Kubernetes pods and containers at once,
   selected by a regular expression or label, and colors the output by pod

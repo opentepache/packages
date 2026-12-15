@@ -4,6 +4,7 @@ version: 0.13.0
 revision: 1
 level: 1
 summary: hyperextensible Vim-based text editor
+categories: [editors]
 description: |
   Neovim is a Vim-based text editor with a built-in LSP client, Lua
   configuration and plugins, Tree-sitter syntax and an embedded terminal.

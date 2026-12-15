@@ -4,6 +4,7 @@ version: 1.28.0
 revision: 1
 level: 1
 summary: minimal, fast and customizable prompt for any shell
+categories: [shell]
 description: |
   Starship is a cross-shell prompt that shows the context of the current
   directory: Git status, language and tool versions, cloud and container

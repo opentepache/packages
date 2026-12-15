@@ -4,6 +4,7 @@ version: 2.16.0
 revision: 1
 level: 1
 summary: fast linters runner for Go
+categories: [programming]
 description: |
   golangci-lint runs many Go linters in parallel, reuses the build cache
   and reports the results in one place. It supports configuration files,

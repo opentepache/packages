@@ -4,6 +4,7 @@ version: 1.6.1
 revision: 1
 level: 1
 summary: modern terminal file manager
+categories: [tui, files]
 description: |
   superfile is a terminal file manager with multiple panels, a file
   preview, a sidebar with pinned and well-known directories, a clipboard

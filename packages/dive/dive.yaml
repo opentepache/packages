@@ -4,6 +4,7 @@ version: 0.13.1
 revision: 1
 level: 1
 summary: explore the layers of a container image
+categories: [containers]
 description: |
   dive shows the contents of each layer of a Docker or OCI image, what
   changed between layers and how much space is wasted, to help shrink

@@ -11,6 +11,7 @@ justification: |
   links the system libcurl and libsqlite3, and its WebAssembly plugins are
   built from their sources instead of the prebuilt ones in the tarball.
 summary: terminal workspace and multiplexer
+categories: [terminal]
 description: |
   Zellij is a terminal workspace: a terminal multiplexer with panes, tabs,
   floating panes, layouts and sessions that can be detached and resumed.

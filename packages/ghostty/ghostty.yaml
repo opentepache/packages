@@ -7,6 +7,7 @@ justification: |
   Upstream publishes no Linux binaries; it is built from source with Zig against the GTK4 and
   libadwaita of each suite.
 summary: fast, native, feature-rich terminal emulator
+categories: [terminal]
 description: |
   Ghostty is a terminal emulator that uses platform-native UI and GPU acceleration.
 # Resumen en español para el sitio web; no entra en el .deb.

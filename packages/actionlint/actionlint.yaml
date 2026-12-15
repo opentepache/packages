@@ -4,6 +4,7 @@ version: 1.7.12
 revision: 1
 level: 1
 summary: static checker for GitHub Actions workflow files
+categories: [ci, programming]
 description: |
   actionlint checks GitHub Actions workflow files for syntax errors, type
   errors in expressions, invalid action inputs, unsafe uses of untrusted

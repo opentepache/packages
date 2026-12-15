@@ -4,6 +4,7 @@ version: 0.172.1
 revision: 1
 level: 1
 summary: fast static site generator
+categories: [web]
 description: |
   Hugo builds static websites from Markdown content and Go templates. It
   renders large sites in seconds, has a live-reloading development server,

@@ -5,6 +5,7 @@ revision: 2
 level: 1
 tag: "{{version}}"
 summary: recursive search tool that respects gitignore rules
+categories: [files]
 description: |
   ripgrep searches directories recursively for a regex pattern. By default
   it respects .gitignore rules and skips hidden and binary files, and it is

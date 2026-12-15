@@ -4,6 +4,7 @@ version: 0.26.3
 revision: 1
 level: 1
 summary: friendly and fast tool for sending HTTP requests
+categories: [web]
 description: |
   xh sends HTTP requests from the command line with a concise syntax for
   headers, query parameters and JSON bodies, and prints colored, formatted

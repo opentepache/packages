@@ -4,6 +4,7 @@ version: 0.48.0
 revision: 1
 level: 1
 summary: Git-compatible version control system that is easy to use
+categories: [git]
 description: |
   Jujutsu (the jj command) is a version control system that stores its
   history in Git repositories, so it works with any Git remote. The

@@ -4,6 +4,7 @@ version: 8.30.1
 revision: 1
 level: 1
 summary: detect secrets like passwords and API keys in git repositories
+categories: [git, security]
 description: |
   Gitleaks scans git history, directories and standard input for hardcoded
   secrets such as passwords, API keys and tokens, using a configurable set

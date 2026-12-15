@@ -5,6 +5,7 @@ revision: 1
 level: 1
 tag: "{{version}}"
 summary: language server for the Zig programming language
+categories: [editors, programming]
 description: |
   ZLS is a Language Server Protocol implementation for Zig, with
   completion, go to definition, references, rename, hover, diagnostics

@@ -4,6 +4,7 @@ version: 11.7.2
 revision: 1
 level: 1
 summary: send files and folders securely between any two computers
+categories: [files, web]
 description: |
   croc transfers files and folders between two computers using a short code
   phrase, with end-to-end encryption (PAKE), resumable transfers and relay

@@ -4,6 +4,7 @@ version: 0.67.0
 revision: 1
 level: 1
 summary: simple terminal UI for git commands
+categories: [tui, git]
 description: |
   lazygit is a terminal user interface for git: staging hunks, interactive
   rebase, cherry-picking, branches and stashes from the keyboard.

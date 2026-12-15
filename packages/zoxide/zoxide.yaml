@@ -4,6 +4,7 @@ version: 0.11.0
 revision: 1
 level: 1
 summary: smarter cd command that learns your most used directories
+categories: [shell]
 description: |
   zoxide remembers the directories you visit and ranks them by frequency
   and recency, so z with a few letters of a name jumps to the best match
