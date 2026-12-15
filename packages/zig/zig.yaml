@@ -5,6 +5,7 @@ revision: 1
 level: 1
 tag: "{{version}}"
 summary: general-purpose programming language and toolchain
+categories: [programming]
 description: |
   Zig is a general-purpose programming language and toolchain for
   maintaining robust, optimal and reusable software. The package includes

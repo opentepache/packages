@@ -4,6 +4,7 @@ version: 26.9.1
 revision: 1
 level: 1
 summary: fast terminal file manager with asynchronous I/O and previews
+categories: [tui, files]
 description: |
   Yazi is a terminal file manager with asynchronous I/O, previews of
   images, videos, PDFs, archives and code, bulk rename, tabs, search

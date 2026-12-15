@@ -5,6 +5,7 @@ revision: 1
 level: 1
 tag: "{{version}}"
 summary: fast Python linter and code formatter
+categories: [programming]
 description: |
   Ruff checks Python code with more than 800 rules (including those of
   Flake8, isort, pyupgrade and many plugins), fixes many of them

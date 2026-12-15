@@ -5,6 +5,7 @@ revision: 1
 level: 1
 tag: "{{version}}"
 summary: handy way to save and run project-specific commands
+categories: [shell, programming]
 description: |
   just runs commands (recipes) declared in a justfile, with arguments,
   dependencies between recipes, variables and .env loading. It is a

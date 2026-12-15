@@ -4,6 +4,7 @@ version: 2.75.0
 revision: 1
 level: 1
 summary: manage your dotfiles across multiple machines, securely
+categories: [shell]
 description: |
   chezmoi keeps a single source of truth for your dotfiles in a git
   repository and applies it to each machine, with templates for per-machine

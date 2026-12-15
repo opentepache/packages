@@ -4,6 +4,7 @@ version: 10.5.2
 revision: 1
 level: 1
 summary: simple, fast and user-friendly alternative to find
+categories: [files]
 description: |
   fd finds entries in the filesystem by regex or glob pattern. By default
   it respects .gitignore rules, skips hidden files and directories, and

@@ -4,6 +4,7 @@ version: 18.27.0
 revision: 1
 level: 1
 summary: shell history in a searchable database with optional sync
+categories: [shell]
 description: |
   Atuin replaces the shell history with a SQLite database that records the
   directory, exit status and duration of each command, with a full-screen

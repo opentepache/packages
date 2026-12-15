@@ -102,3 +102,12 @@ site:                      # sitio web del repositorio (specs/006-repo-website, 
   # opentepache-site instalado en la PC con `just site-install` (debfactory,
   # specs/011-site-app): el paso site exporta <data>/site/site.json y la ejecuta.
   app: /srv/debfactory/site/current/opentepache-site
+  # Derivadas que usan los paquetes de una suite soportada (debfactory,
+  # specs/015-site-catalog): se nombran en el sitio; no se compilan ni se
+  # prueban aparte. Kali queda fuera. El orden es el del sitio.
+  derivatives:
+    - {name: "Linux Mint", version: "22", suite: noble}
+    - {name: "LMDE", version: "6", suite: bookworm}
+    - {name: "LMDE", version: "7", suite: trixie}
+    - {name: "Pop!_OS", version: "24.04", suite: noble}
+    - {name: "Pop!_OS", version: "26.04", suite: resolute}

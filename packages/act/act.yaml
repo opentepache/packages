@@ -4,6 +4,7 @@ version: 0.2.99
 revision: 1
 level: 1
 summary: run GitHub Actions workflows locally
+categories: [git, ci]
 description: |
   act runs the jobs of GitHub Actions workflows on the local machine, using
   Docker (or a compatible engine) to provide the runner environment. It

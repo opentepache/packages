@@ -4,6 +4,7 @@ version: 0.72.0
 revision: 1
 level: 1
 summary: structural diff that understands syntax
+categories: [git, programming]
 description: |
   difftastic compares files based on their syntax instead of line by
   line: it parses more than 50 programming and configuration languages

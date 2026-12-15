@@ -4,6 +4,7 @@ version: 2.0.0
 revision: 1
 level: 1
 summary: command-line benchmarking tool
+categories: [programming, system]
 description: |
   hyperfine runs commands many times and reports their mean run time with
   statistical analysis: standard deviation, min and max, and outlier

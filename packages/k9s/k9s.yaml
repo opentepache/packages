@@ -4,6 +4,7 @@ version: 0.60.0
 revision: 1
 level: 1
 summary: terminal UI to manage Kubernetes clusters
+categories: [tui, containers]
 description: |
   K9s is a terminal user interface to navigate, observe and manage the
   resources of Kubernetes clusters. Single static binary written in Go.

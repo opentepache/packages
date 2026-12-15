@@ -4,6 +4,7 @@ version: 5.9.0
 revision: 1
 level: 1
 summary: run k3s Kubernetes clusters in Docker
+categories: [containers]
 description: |
   k3d creates and manages single- and multi-node k3s clusters inside Docker
   containers, which makes it quick to start a local Kubernetes cluster for

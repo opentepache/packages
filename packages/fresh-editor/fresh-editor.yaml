@@ -5,6 +5,7 @@ version: 0.5.11
 revision: 1
 level: 1
 summary: terminal text editor that is easy to use and fast
+categories: [editors]
 description: |
   Fresh is a text editor for the terminal with familiar keybindings, mouse
   support, a command palette, multiple cursors, split views, a file

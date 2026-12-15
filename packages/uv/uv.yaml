@@ -5,6 +5,7 @@ revision: 1
 level: 1
 tag: "{{version}}"
 summary: fast Python package and project manager
+categories: [programming]
 description: |
   uv installs Python packages and Python versions, manages project
   environments and lockfiles, and runs tools with uvx. A single replacement

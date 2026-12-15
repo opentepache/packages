@@ -10,6 +10,7 @@ justification: |
   on first run). Built from source without -X main.telemetryEndpoint, the endpoint is empty and
   lazysql sends nothing and never asks (main.go: "Empty means no telemetry and no prompt").
 summary: cross-platform TUI database management tool
+categories: [tui, programming]
 description: |
   lazysql is a terminal user interface to browse and edit databases:
   PostgreSQL, MySQL, SQLite, MSSQL and ClickHouse, with keyboard-driven

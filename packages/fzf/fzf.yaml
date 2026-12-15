@@ -4,6 +4,7 @@ version: 0.75.0
 revision: 1
 level: 1
 summary: general-purpose command-line fuzzy finder
+categories: [shell, files]
 description: |
   fzf is an interactive filter for the command line that works with any list:
   files, command history, processes, hostnames and more. Shell key bindings

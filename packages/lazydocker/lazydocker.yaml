@@ -4,6 +4,7 @@ version: 0.25.2
 revision: 1
 level: 1
 summary: simple terminal UI for docker and docker-compose
+categories: [tui, containers]
 description: |
   lazydocker is a terminal user interface for Docker and Docker Compose:
   containers, services, images and volumes with their logs, stats and

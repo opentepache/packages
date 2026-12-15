@@ -4,6 +4,7 @@ version: 3.13.3
 revision: 1
 level: 1
 summary: editor of encrypted files for YAML, JSON, ENV, INI and binary formats
+categories: [security]
 description: |
   SOPS encrypts the values of YAML, JSON, ENV and INI files (and whole
   binary files) while leaving keys readable, so encrypted files can be
