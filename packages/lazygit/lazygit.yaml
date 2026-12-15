@@ -1,6 +1,6 @@
 schema: 1
 name: lazygit
-version: 0.67.0
+version: 0.68.0
 revision: 1
 level: 1
 summary: simple terminal UI for git commands
