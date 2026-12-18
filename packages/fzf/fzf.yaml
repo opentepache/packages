@@ -1,6 +1,6 @@
 schema: 1
 name: fzf
-version: 0.75.0
+version: 0.76.0
 revision: 1
 level: 1
 summary: general-purpose command-line fuzzy finder
