@@ -10,3 +10,12 @@ versions:
     signatures:
       https://github.com/zigtools/zls/releases/download/0.17.0/zls-aarch64-linux.tar.xz.minisig: c54b8d284a08b0ca3c10c7c4c9ed8a2e727bd9d59118e2a83b50d679ff38cc1e
       https://github.com/zigtools/zls/releases/download/0.17.0/zls-x86_64-linux.tar.xz.minisig: c6231506521ee9ec782cb41a1a8280c14a626a04bfec9e98c6d1fa38c905b0e8
+  0.17.1:
+    source_date_epoch: 1797378427
+    license_sha256: e0ef11f84a052c6a36c838a920dd0d852222b78e34c95bfc45ac7867de1a13ee
+    artifacts:
+      amd64: ea33f60cf1dc01bffd8c3894ebbef1979268b4e3377851fa1beb5366d369c183
+      arm64: b3db1b59665c43843dd903c8212c325e140892cb61c474b36745e41129ed5ccc
+    signatures:
+      https://github.com/zigtools/zls/releases/download/0.17.1/zls-aarch64-linux.tar.xz.minisig: 81725e45e77490522be33d088ee0b6e0cdb61de8c4479e0df87bdbecb23d3c78
+      https://github.com/zigtools/zls/releases/download/0.17.1/zls-x86_64-linux.tar.xz.minisig: b9dd23d0c8bb1c9cb22881f468d7d9e4c2b202ad6e806ecc041a53b374c1bd48

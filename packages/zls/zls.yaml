@@ -1,6 +1,6 @@
 schema: 1
 name: zls
-version: 0.17.0
+version: 0.17.1
 revision: 1
 level: 1
 tag: "{{version}}"
