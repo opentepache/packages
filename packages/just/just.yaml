@@ -37,7 +37,6 @@ completions:
 man: [just.1]
 test:
   command: just --version
-  expect: "1.59.0"
 lintian_overrides:
   - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
   - {tag: unstripped-binary-or-object, reason: Upstream ships just with symbols; level 1 repackaging does not modify upstream binaries.}

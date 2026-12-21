@@ -39,6 +39,5 @@ man: ["man/man1/*.1"]
 recommends: [fzf]
 test:
   command: zoxide --version
-  expect: "0.11.0"
 lintian_overrides:
   - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}

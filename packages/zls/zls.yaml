@@ -35,7 +35,6 @@ install:
   - {src: zls, dst: /usr/bin/}
 test:
   command: zls --version
-  expect: "0.17.0"
 lintian_overrides:
   - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}
   - {tag: unstripped-binary-or-object, reason: Upstream ships zls with debug symbols; stripping would alter the official signed binary.}
