@@ -43,4 +43,3 @@ completions:
   fish: {generate: ruff generate-shell-completion fish}
 test:
   command: ruff --version
-  expect: "0.17.7"

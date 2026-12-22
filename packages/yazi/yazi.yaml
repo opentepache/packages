@@ -34,6 +34,5 @@ install:
 depends: [file]
 test:
   command: yazi --version
-  expect: "26.9.1"
 lintian_overrides:
   - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}

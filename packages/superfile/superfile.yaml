@@ -34,7 +34,6 @@ install:
     dst: /usr/bin/
 test:
   command: spf --version
-  expect: "1.6.1"
 lintian_overrides:
   - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
   - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

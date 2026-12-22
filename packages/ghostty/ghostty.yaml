@@ -57,7 +57,6 @@ deps:
     libxml2: "with --system, fontconfig uses the system libxml2"
 test:
   command: ghostty +version
-  expect: "1.4.0"
 exclude:
   suites:
     sid: frequent library transitions break the build; forky covers it

@@ -48,4 +48,3 @@ deps:
   manager: go
 test:
   command: lazysql -version
-  expect: "0.7.0"

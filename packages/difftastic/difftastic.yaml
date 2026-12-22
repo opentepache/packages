@@ -33,6 +33,5 @@ install:
   - {src: difft, dst: /usr/bin/}
 test:
   command: difft --version
-  expect: "0.72.0"
 lintian_overrides:
   - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

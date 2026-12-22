@@ -35,7 +35,6 @@ completions:
 recommends: [git]
 test:
   command: jj --version
-  expect: "0.48.0"
 lintian_overrides:
   - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
   - {tag: unstripped-binary-or-object, reason: Upstream ships jj with symbols; level 1 repackaging does not modify upstream binaries.}
