@@ -1,6 +1,6 @@
 schema: 1
 name: aqua
-version: 2.66.1
+version: 2.66.6
 revision: 1
 level: 1
 summary: declarative CLI version manager
