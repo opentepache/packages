@@ -11,3 +11,13 @@ versions:
     provenance:
       https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-gnu.tar.gz: verified
       https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-gnu.tar.gz: verified
+  0.17.8:
+    source_date_epoch: 1797527336
+    license_sha256: f8cefa12192e013795946d1156753043cf70aeaf21995c2e0679e6abb7bed54e
+    checksums_sha256: e0297474a0d9eb9cb9a51ae698904b2b0160f4bee7253dca261047dea1d9cb12
+    artifacts:
+      amd64: eb8f0373b712c82e328f85665d1db98ca3442c7e3a7bf6ba64bc9cbaaf94d5d5
+      arm64: 331d7d3e4a1c2f2faf54336f796c5b77f31befd57fab370b9eeec02b29c46e19
+    provenance:
+      https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-aarch64-unknown-linux-gnu.tar.gz: verified
+      https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-gnu.tar.gz: verified

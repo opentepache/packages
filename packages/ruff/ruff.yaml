@@ -1,6 +1,6 @@
 schema: 1
 name: ruff
-version: 0.17.7
+version: 0.17.8
 revision: 1
 level: 1
 tag: "{{version}}"
