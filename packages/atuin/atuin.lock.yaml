@@ -37,3 +37,12 @@ versions:
     provenance:
       https://github.com/atuinsh/atuin/releases/download/v18.28.0/atuin-aarch64-unknown-linux-musl.tar.gz: verified
       https://github.com/atuinsh/atuin/releases/download/v18.28.0/atuin-x86_64-unknown-linux-musl.tar.gz: verified
+  18.29.0:
+    source_date_epoch: 1797566718
+    license_sha256: 23ee4dd12c9fc8c59303caeb0f8ac300bf57e549d052f44f00d98c1edb11be91
+    artifacts:
+      amd64: 69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74
+      arm64: 1bd68ef35b39188d004664b5a66227f7fe2c73b599fdf5b4dfca0589fccd7b3c
+    provenance:
+      https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-unknown-linux-musl.tar.gz: verified
+      https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-musl.tar.gz: verified
