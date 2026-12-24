@@ -25,3 +25,15 @@ versions:
       https://github.com/aquaproj/aqua/releases/download/v2.66.6/aqua_linux_arm64.tar.gz: verified
     signatures:
       https://github.com/aquaproj/aqua/releases/download/v2.66.6/aqua_2.66.6_checksums.txt.sigstore.json: 11e0e82b6735c27fba975e4fa9dad4c10470475df0fe57fabcfd4b8a9c5cc9b2
+  2.66.7:
+    source_date_epoch: 1797981593
+    license_sha256: 07324044d63fc6c677264e273c5d3b193d0e849408dd93fa982db88bf948d353
+    checksums_sha256: 2ce1a75c420042ae422022caa549ea5afbc0684efde6fbf9fd74f8e2b1591c6b
+    artifacts:
+      amd64: 3b0b97bf537eb3d538687b9817af1c58bed8d7ccbf61bf97d5ab62884185aef4
+      arm64: cdc2dafc131a7166d900597116b93be5602a57772e87708fada24dace6682b61
+    provenance:
+      https://github.com/aquaproj/aqua/releases/download/v2.66.7/aqua_linux_amd64.tar.gz: verified
+      https://github.com/aquaproj/aqua/releases/download/v2.66.7/aqua_linux_arm64.tar.gz: verified
+    signatures:
+      https://github.com/aquaproj/aqua/releases/download/v2.66.7/aqua_2.66.7_checksums.txt.sigstore.json: 8ba06c2829cbb680f366e0c485ff622ef55cf76be104113ea63fed791a07f64a
