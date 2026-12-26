@@ -1,0 +1,17 @@
+Source: gitleaks
+Section: vcs
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://gitleaks.io
+
+Package: gitleaks
+Architecture: any
+Depends: ${misc:Depends}
+Description: detect secrets like passwords and API keys in git repositories
+ Gitleaks scans git history, directories and standard input for hardcoded
+ secrets such as passwords, API keys and tokens, using a configurable set
+ of regular expressions and entropy rules. It can run as a pre-commit hook
+ or in CI.

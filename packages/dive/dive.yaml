@@ -1,37 +1,59 @@
 schema: 1
 name: dive
 version: 0.13.1
-revision: 1
-level: 1
+revision: 2
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (March 2025) is built with Go 1.24.1, whose standard library has known
+  vulnerabilities reachable from dive (govulncheck). Upstream has no newer release; building the
+  same source with a current Go toolchain fixes them.
 summary: explore the layers of a container image
 categories: [containers]
 description: |
   dive shows the contents of each layer of a Docker or OCI image, what
   changed between layers and how much space is wasted, to help shrink
   images. It reads images from a Docker or Podman engine or from an image
-  archive. Single static binary written in Go.
+  archive.
 # Resumen en español para el sitio web; no entra en el .deb.
 i18n:
   es:
     summary: explora las capas de una imagen de contenedor
+section: utils
 homepage: https://github.com/wagoodman/dive
 upstream: wagoodman/dive
 license:
   spdx: MIT
-  file: {archive: LICENSE}
+  file: {archive: "dive-{{version}}/LICENSE"}
+license_exceptions:
+  - dependency: github.com/logrusorgru/aurora/v4
+    licenses: [Unlicense]
+    reason: public domain dedication with a permissive fallback license; approved by OSI and FSF
+  # La CC-BY-SA-4.0 (LICENSE.docs) solo cubre README.md y CONTRIBUTING.md, que
+  # go mod vendor no copia.
+  - dependency: github.com/opencontainers/go-digest
+    licenses: [Apache-2.0]
+    file: LICENSE
+    reason: code is Apache-2.0; LICENSE.docs (CC-BY-SA-4.0) covers only README.md and CONTRIBUTING.md, which are not in vendor/
 value: Not in Debian or Ubuntu (upstream is 0.13); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
-arch_map: {amd64: amd64, arm64: arm64}
-artifact:
-  url: https://github.com/wagoodman/dive/releases/download/{{tag}}/dive_{{version}}_linux_{{arch}}.tar.gz
+source:
+  url: https://github.com/wagoodman/dive/archive/refs/tags/{{tag}}.tar.gz
   format: tar.gz
-checksums:
-  url: https://github.com/wagoodman/dive/releases/download/{{tag}}/dive_{{version}}_checksums.txt
-  format: sha256sum
-install:
-  - {src: dive, dst: /usr/bin/}
-# Lee las imágenes de un motor de contenedores (o de un archivo con --source).
-recommends: ["docker.io | podman"]
+# dive no firma el fuente de sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
 test:
   command: dive --version
-lintian_overrides:
-  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

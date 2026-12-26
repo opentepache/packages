@@ -1,0 +1,235 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sops
+Source: https://github.com/getsops/sops
+
+Files: *
+Copyright: 2015-2026 the SOPS contributors (originally Mozilla)
+License: MPL-2.0
+
+Files: vendor/*
+Copyright: the authors of each Go module (see the license file inside each directory)
+License: Apache-2.0 and BSD-2-Clause and BSD-2-Clause-Views and BSD-3-Clause and ISC and MIT and MPL-2.0
+Comment: Go modules pinned by upstream go.sum and verified by debfactory
+ (vendor/modules.txt lists them). By license, as reported by debfactory lock
+ (a module with several licenses appears under each one):
+ .
+ Apache-2.0: cel.dev/expr, cloud.google.com/go, cloud.google.com/go/auth,
+ cloud.google.com/go/auth/oauth2adapt, cloud.google.com/go/compute/metadata,
+ cloud.google.com/go/iam, cloud.google.com/go/kms,
+ cloud.google.com/go/longrunning, cloud.google.com/go/monitoring,
+ cloud.google.com/go/storage,
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp,
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric,
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping,
+ github.com/aws/aws-sdk-go-v2,
+ github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream,
+ github.com/aws/aws-sdk-go-v2/config,
+ github.com/aws/aws-sdk-go-v2/credentials,
+ github.com/aws/aws-sdk-go-v2/feature/ec2/imds,
+ github.com/aws/aws-sdk-go-v2/feature/s3/manager,
+ github.com/aws/aws-sdk-go-v2/internal/configsources,
+ github.com/aws/aws-sdk-go-v2/internal/endpoints/v2,
+ github.com/aws/aws-sdk-go-v2/internal/v4a,
+ github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding,
+ github.com/aws/aws-sdk-go-v2/service/internal/checksum,
+ github.com/aws/aws-sdk-go-v2/service/internal/presigned-url,
+ github.com/aws/aws-sdk-go-v2/service/internal/s3shared,
+ github.com/aws/aws-sdk-go-v2/service/kms,
+ github.com/aws/aws-sdk-go-v2/service/s3,
+ github.com/aws/aws-sdk-go-v2/service/signin,
+ github.com/aws/aws-sdk-go-v2/service/sso,
+ github.com/aws/aws-sdk-go-v2/service/ssooidc,
+ github.com/aws/aws-sdk-go-v2/service/sts, github.com/aws/smithy-go,
+ github.com/cncf/xds/go, github.com/containerd/continuity,
+ github.com/containerd/errdefs, github.com/containerd/errdefs/pkg,
+ github.com/distribution/reference, github.com/docker/cli,
+ github.com/docker/go-connections, github.com/docker/go-units,
+ github.com/envoyproxy/go-control-plane/envoy,
+ github.com/envoyproxy/protoc-gen-validate, github.com/getsops/gopgagent,
+ github.com/go-jose/go-jose/v4, github.com/go-logr/logr,
+ github.com/go-logr/stdr, github.com/google/s2a-go, github.com/google/shlex,
+ github.com/googleapis/enterprise-certificate-proxy,
+ github.com/huaweicloud/huaweicloud-sdk-go-v3, github.com/kylelemons/godebug,
+ github.com/moby/docker-image-spec, github.com/moby/moby/api,
+ github.com/moby/moby/client, github.com/moby/sys/user, github.com/moby/term,
+ github.com/modern-go/concurrent, github.com/modern-go/reflect2,
+ github.com/opencontainers/go-digest, github.com/opencontainers/image-spec,
+ github.com/opencontainers/runc, github.com/ory/dockertest/v3,
+ github.com/spiffe/go-spiffe/v2, github.com/tjfoc/gmsm,
+ github.com/xeipuuv/gojsonpointer, github.com/xeipuuv/gojsonreference,
+ github.com/xeipuuv/gojsonschema, go.mongodb.org/mongo-driver,
+ go.opentelemetry.io/auto/sdk, go.opentelemetry.io/contrib/detectors/gcp,
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc,
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp,
+ go.opentelemetry.io/otel, go.opentelemetry.io/otel/metric,
+ go.opentelemetry.io/otel/sdk, go.opentelemetry.io/otel/sdk/metric,
+ go.opentelemetry.io/otel/trace, go.yaml.in/yaml/v3,
+ google.golang.org/genproto, google.golang.org/genproto/googleapis/api,
+ google.golang.org/genproto/googleapis/rpc, google.golang.org/grpc,
+ gopkg.in/ini.v1, gopkg.in/yaml.v3.
+ .
+ BSD-2-Clause: github.com/huaweicloud/huaweicloud-sdk-go-v3,
+ github.com/pkg/browser, github.com/pkg/errors,
+ github.com/russross/blackfriday/v2.
+ .
+ BSD-2-Clause-Views: github.com/Nvveen/Gotty.
+ .
+ BSD-3-Clause: dario.cat/mergo, filippo.io/age, filippo.io/edwards25519,
+ filippo.io/hpke, github.com/ProtonMail/go-crypto,
+ github.com/cloudflare/circl, github.com/google/go-cmp,
+ github.com/google/uuid, github.com/googleapis/gax-go/v2,
+ github.com/huaweicloud/huaweicloud-sdk-go-v3,
+ github.com/planetscale/vtprotobuf, github.com/pmezard/go-difflib,
+ go.opentelemetry.io/contrib/detectors/gcp,
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc,
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp,
+ go.opentelemetry.io/otel, go.opentelemetry.io/otel/metric,
+ go.opentelemetry.io/otel/sdk, go.opentelemetry.io/otel/sdk/metric,
+ go.opentelemetry.io/otel/trace, golang.org/x/crypto, golang.org/x/net,
+ golang.org/x/oauth2, golang.org/x/sync, golang.org/x/sys, golang.org/x/term,
+ golang.org/x/text, golang.org/x/time, google.golang.org/api,
+ google.golang.org/protobuf.
+ .
+ ISC: github.com/davecgh/go-spew.
+ .
+ MIT: github.com/Azure/azure-sdk-for-go/sdk/azcore,
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity,
+ github.com/Azure/azure-sdk-for-go/sdk/internal,
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys,
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal,
+ github.com/Azure/go-ansiterm,
+ github.com/AzureAD/microsoft-authentication-library-for-go,
+ github.com/Microsoft/go-winio, github.com/blang/semver,
+ github.com/cenkalti/backoff/v4, github.com/cespare/xxhash/v2,
+ github.com/cpuguy83/go-md2man/v2, github.com/fatih/color,
+ github.com/felixge/httpsnoop, github.com/go-viper/mapstructure/v2,
+ github.com/goccy/go-yaml, github.com/golang-jwt/jwt/v5,
+ github.com/goware/prefixer, github.com/json-iterator/go, github.com/lib/pq,
+ github.com/mattn/go-colorable, github.com/mattn/go-isatty,
+ github.com/mitchellh/go-homedir, github.com/mitchellh/go-wordwrap,
+ github.com/mitchellh/mapstructure, github.com/ryanuber/go-glob,
+ github.com/sirupsen/logrus, github.com/stretchr/testify,
+ github.com/urfave/cli, go.yaml.in/yaml/v3, gopkg.in/yaml.v3.
+ .
+ MPL-2.0: github.com/hashicorp/errwrap, github.com/hashicorp/go-cleanhttp,
+ github.com/hashicorp/go-multierror, github.com/hashicorp/go-retryablehttp,
+ github.com/hashicorp/go-rootcerts,
+ github.com/hashicorp/go-secure-stdlib/parseutil,
+ github.com/hashicorp/go-secure-stdlib/strutil,
+ github.com/hashicorp/go-sockaddr, github.com/hashicorp/hcl,
+ github.com/hashicorp/vault/api.
+
+License: Apache-2.0
+ On Debian systems, the full text of the Apache License, Version 2.0 can be
+ found in /usr/share/common-licenses/Apache-2.0.
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-2-Clause-Views
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ .
+ The views and conclusions contained in the software and documentation are those
+ of the authors and should not be interpreted as representing official policies,
+ either expressed or implied, of the FreeBSD Project.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ 3. Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from this
+    software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: ISC
+ Permission to use, copy, modify, and/or distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+License: MPL-2.0
+ On Debian systems, the full text of the Mozilla Public License, Version 2.0
+ can be found in /usr/share/common-licenses/MPL-2.0.

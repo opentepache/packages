@@ -1,0 +1,41 @@
+#!/usr/bin/make -f
+# Builds with the official Go toolchain that debfactory puts in PATH
+# (debian/upstream/toolchain) and the modules of the .orig-vendor component
+# (extracted into vendor/), without network access.
+include /usr/share/dpkg/pkg-info.mk
+
+export GOTOOLCHAIN := local
+export GOFLAGS := -mod=vendor -trimpath -buildvcs=false
+export GOPROXY := off
+export GOWORK := off
+export CGO_ENABLED := 0
+export GOCACHE := $(CURDIR)/debian/.gocache
+export GOPATH := $(CURDIR)/debian/.gopath
+
+# Default k3s image: the one the upstream release binary of this version uses
+# (its Makefile asks the k3s stable channel at build time).
+K3S_VERSION := v1.35.5-k3s1
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -ldflags '-s -w -X github.com/k3d-io/k3d/v5/version.Version=v$(DEB_VERSION_UPSTREAM) -X github.com/k3d-io/k3d/v5/version.K3sVersion=$(K3S_VERSION)' -o _build/k3d .
+	_build/k3d completion bash > _build/k3d.bash
+	_build/k3d completion zsh > _build/_k3d
+	_build/k3d completion fish > _build/k3d.fish
+
+override_dh_auto_install:
+	install -D -m 0755 _build/k3d debian/k3d/usr/bin/k3d
+	install -D -m 0644 _build/k3d.bash debian/k3d/usr/share/bash-completion/completions/k3d
+	install -D -m 0644 _build/_k3d debian/k3d/usr/share/zsh/vendor-completions/_k3d
+	install -D -m 0644 _build/k3d.fish debian/k3d/usr/share/fish/vendor_completions.d/k3d.fish
+
+# Upstream tests are not run: they need network access or a container engine.
+override_dh_auto_test:
+
+# dwz does not understand Go binaries.
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/.gocache debian/.gopath _build

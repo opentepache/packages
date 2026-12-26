@@ -1,0 +1,154 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: gitleaks
+Source: https://github.com/gitleaks/gitleaks
+
+Files: *
+Copyright: 2019 Zachary Rice
+License: MIT
+
+Files: vendor/*
+Copyright: the authors of each Go module (see the license file inside each directory)
+License: Apache-2.0 and BSD-2-Clause and BSD-3-Clause and CC0-1.0 and ISC and MIT and MPL-2.0
+Comment: Go modules pinned by upstream go.sum and verified by debfactory
+ (vendor/modules.txt lists them). By license, as reported by debfactory lock
+ (a module with several licenses appears under each one):
+ .
+ Apache-2.0: github.com/Masterminds/goutils,
+ github.com/inconshreveable/mousetrap, github.com/klauspost/compress,
+ github.com/minio/minlz, github.com/sorairolake/lzip-go,
+ github.com/spf13/afero, github.com/spf13/cobra,
+ github.com/tetratelabs/wazero, go4.org, gopkg.in/ini.v1, gopkg.in/yaml.v3.
+ .
+ BSD-2-Clause: github.com/magiconair/properties,
+ github.com/nwaples/rardecode/v2.
+ .
+ BSD-3-Clause: dario.cat/mergo, github.com/STARRY-S/zip,
+ github.com/bodgit/plumbing, github.com/bodgit/sevenzip,
+ github.com/bodgit/windows, github.com/dsnet/compress,
+ github.com/fatih/semgroup, github.com/fsnotify/fsnotify,
+ github.com/google/go-cmp, github.com/google/uuid,
+ github.com/klauspost/compress, github.com/pierrec/lz4/v4,
+ github.com/pmezard/go-difflib, github.com/sagikazarmark/slog-shim,
+ github.com/spf13/pflag, github.com/ulikunitz/xz, golang.org/x/crypto,
+ golang.org/x/exp, golang.org/x/sync, golang.org/x/sys, golang.org/x/text.
+ .
+ CC0-1.0: github.com/therootcompany/xz.
+ .
+ ISC: github.com/davecgh/go-spew.
+ .
+ MIT: github.com/BobuSumisu/aho-corasick, github.com/Masterminds/semver/v3,
+ github.com/Masterminds/sprig/v3, github.com/andybalholm/brotli,
+ github.com/aymanbagabas/go-osc52/v2, github.com/charmbracelet/lipgloss,
+ github.com/gitleaks/go-gitdiff, github.com/h2non/filetype,
+ github.com/huandu/xstrings, github.com/klauspost/compress,
+ github.com/klauspost/pgzip, github.com/lucasb-eyer/go-colorful,
+ github.com/lucasjones/reggen, github.com/mattn/go-colorable,
+ github.com/mattn/go-isatty, github.com/mattn/go-runewidth,
+ github.com/mholt/archives, github.com/mitchellh/copystructure,
+ github.com/mitchellh/mapstructure, github.com/mitchellh/reflectwalk,
+ github.com/muesli/reflow, github.com/muesli/termenv,
+ github.com/pelletier/go-toml/v2, github.com/rivo/uniseg,
+ github.com/rs/zerolog, github.com/sagikazarmark/locafero,
+ github.com/shopspring/decimal, github.com/sorairolake/lzip-go,
+ github.com/sourcegraph/conc, github.com/spf13/cast, github.com/spf13/viper,
+ github.com/stretchr/testify, github.com/subosito/gotenv,
+ github.com/wasilibs/go-re2, github.com/wasilibs/wazero-helpers,
+ go.uber.org/multierr, gopkg.in/yaml.v3.
+ .
+ MPL-2.0: github.com/hashicorp/errwrap, github.com/hashicorp/go-multierror,
+ github.com/hashicorp/go-version, github.com/hashicorp/golang-lru/v2,
+ github.com/hashicorp/hcl.
+
+License: Apache-2.0
+ On Debian systems, the full text of the Apache License, Version 2.0 can be
+ found in /usr/share/common-licenses/Apache-2.0.
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ 3. Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from this
+    software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: CC0-1.0
+ On Debian systems, the full text of the CC0 1.0 Universal license can be
+ found in /usr/share/common-licenses/CC0-1.0.
+
+License: ISC
+ Permission to use, copy, modify, and/or distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+License: MPL-2.0
+ On Debian systems, the full text of the Mozilla Public License, Version 2.0
+ can be found in /usr/share/common-licenses/MPL-2.0.

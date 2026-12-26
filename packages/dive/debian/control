@@ -1,0 +1,18 @@
+Source: dive
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/wagoodman/dive
+
+Package: dive
+Architecture: any
+Depends: ${misc:Depends}
+Recommends: docker.io | podman
+Description: explore the layers of a container image
+ dive shows the contents of each layer of a Docker or OCI image, what
+ changed between layers and how much space is wasted, to help shrink
+ images. It reads images from a Docker or Podman engine or from an image
+ archive.

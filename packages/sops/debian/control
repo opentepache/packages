@@ -1,0 +1,17 @@
+Source: sops
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://getsops.io
+
+Package: sops
+Architecture: any
+Depends: ${misc:Depends}
+Description: editor of encrypted files for YAML, JSON, ENV, INI and binary formats
+ SOPS encrypts the values of YAML, JSON, ENV and INI files (and whole
+ binary files) while leaving keys readable, so encrypted files can be
+ reviewed and diffed in version control. It supports age, PGP, AWS KMS,
+ GCP KMS, Azure Key Vault and HashiCorp Vault.
