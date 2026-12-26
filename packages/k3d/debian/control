@@ -1,0 +1,17 @@
+Source: k3d
+Section: admin
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://k3d.io
+
+Package: k3d
+Architecture: any
+Depends: ${misc:Depends}
+Recommends: docker.io | podman
+Description: run k3s Kubernetes clusters in Docker
+ k3d creates and manages single- and multi-node k3s clusters inside Docker
+ containers, which makes it quick to start a local Kubernetes cluster for
+ development and testing.

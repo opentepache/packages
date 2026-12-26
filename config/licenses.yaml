@@ -44,3 +44,8 @@ exception_only:
   - Beerware
   - RSA-MD
   - CDDL-1.0
+  # 2026-12-26: módulos de Go de dive y sops. Unlicense (dominio público con licencia de
+  # respaldo) la aprueban la OSI y la FSF; BSD-2-Clause-Views es la licencia de FreeBSD, libre
+  # según la FSF.
+  - Unlicense
+  - BSD-2-Clause-Views
