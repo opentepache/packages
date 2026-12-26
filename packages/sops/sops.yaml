@@ -1,40 +1,59 @@
 schema: 1
 name: sops
 version: 3.13.3
-revision: 1
-level: 1
+revision: 2
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (July 2026) is built with Go 1.26.5, whose standard library has known
+  vulnerabilities reachable from sops (govulncheck). Upstream has no newer release; building the
+  same source with a current Go toolchain fixes them.
 summary: editor of encrypted files for YAML, JSON, ENV, INI and binary formats
 categories: [security]
 description: |
   SOPS encrypts the values of YAML, JSON, ENV and INI files (and whole
   binary files) while leaving keys readable, so encrypted files can be
   reviewed and diffed in version control. It supports age, PGP, AWS KMS,
-  GCP KMS, Azure Key Vault and HashiCorp Vault. Single static binary
-  written in Go.
+  GCP KMS, Azure Key Vault and HashiCorp Vault.
 # Resumen en español para el sitio web; no entra en el .deb.
 i18n:
   es:
     summary: editor de archivos cifrados en YAML, JSON, ENV, INI y binarios
+section: utils
 homepage: https://getsops.io
 upstream: getsops/sops
 license:
   spdx: MPL-2.0
-  # El release es un binario suelto; la licencia está en el repositorio en el tag.
-  file: {repo: LICENSE}
+  file: {archive: "sops-{{version}}/LICENSE"}
+license_exceptions:
+  - dependency: github.com/Nvveen/Gotty
+    licenses: [BSD-2-Clause-Views]
+    reason: BSD-2-Clause plus a disclaimer about the views of the authors (the FreeBSD license); free according to the FSF
+  # La CC-BY-SA-4.0 (LICENSE.docs) solo cubre README.md y CONTRIBUTING.md, que
+  # go mod vendor no copia.
+  - dependency: github.com/opencontainers/go-digest
+    licenses: [Apache-2.0]
+    file: LICENSE
+    reason: code is Apache-2.0; LICENSE.docs (CC-BY-SA-4.0) covers only README.md and CONTRIBUTING.md, which are not in vendor/
 value: Not in Debian (3.13 is waiting in the NEW queue) or Ubuntu (upstream is 3.13); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
-arch_map: {amd64: amd64, arm64: arm64}
-artifact:
-  url: https://github.com/getsops/sops/releases/download/{{tag}}/sops-{{tag}}.linux.{{arch}}
-  format: binary
-checksums:
-  url: https://github.com/getsops/sops/releases/download/{{tag}}/sops-{{tag}}.checksums.txt
-  format: sha256sum
-# Upstream firma los checksums sin llave (sops-<tag>.checksums.sigstore.json),
-# pero el bundle no se llama como el archivo firmado (checksums.txt) y la
-# herramienta empareja bundle y archivo por nombre; por ahora solo checksums.
-install:
-  - {src: '{{name}}', dst: /usr/bin/sops}
+source:
+  url: https://github.com/getsops/sops/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# sops no firma el fuente de sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
 test:
   command: sops --version --disable-version-check
-lintian_overrides:
-  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

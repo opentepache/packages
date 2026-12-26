@@ -1,0 +1,37 @@
+#!/usr/bin/make -f
+# Builds with the official Go toolchain that debfactory puts in PATH
+# (debian/upstream/toolchain) and the modules of the .orig-vendor component
+# (extracted into vendor/), without network access.
+include /usr/share/dpkg/pkg-info.mk
+
+export GOTOOLCHAIN := local
+export GOFLAGS := -mod=vendor -trimpath -buildvcs=false
+export GOPROXY := off
+export GOWORK := off
+export CGO_ENABLED := 0
+export GOCACHE := $(CURDIR)/debian/.gocache
+export GOPATH := $(CURDIR)/debian/.gopath
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -tags gore2regex -ldflags '-s -w -X github.com/zricethezav/gitleaks/v8/version.Version=$(DEB_VERSION_UPSTREAM)' -o _build/gitleaks .
+	_build/gitleaks completion bash > _build/gitleaks.bash
+	_build/gitleaks completion zsh > _build/_gitleaks
+	_build/gitleaks completion fish > _build/gitleaks.fish
+
+override_dh_auto_install:
+	install -D -m 0755 _build/gitleaks debian/gitleaks/usr/bin/gitleaks
+	install -D -m 0644 _build/gitleaks.bash debian/gitleaks/usr/share/bash-completion/completions/gitleaks
+	install -D -m 0644 _build/_gitleaks debian/gitleaks/usr/share/zsh/vendor-completions/_gitleaks
+	install -D -m 0644 _build/gitleaks.fish debian/gitleaks/usr/share/fish/vendor_completions.d/gitleaks.fish
+
+# Upstream tests are not run: they need network access or a container engine.
+override_dh_auto_test:
+
+# dwz does not understand Go binaries.
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/.gocache debian/.gopath _build

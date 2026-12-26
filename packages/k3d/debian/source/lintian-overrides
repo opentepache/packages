@@ -1,0 +1,4 @@
+# The upstream tarball ships its own vendor/. debfactory does not trust it: it
+# regenerates the tree from go.mod and go.sum, verifies every module and ships
+# it as the vendor component, which replaces the upstream directory on purpose.
+k3d source: unpack-message-for-orig *removed existing vendor/*

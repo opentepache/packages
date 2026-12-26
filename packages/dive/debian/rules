@@ -1,0 +1,33 @@
+#!/usr/bin/make -f
+# Builds with the official Go toolchain that debfactory puts in PATH
+# (debian/upstream/toolchain) and the modules of the .orig-vendor component
+# (extracted into vendor/), without network access.
+include /usr/share/dpkg/pkg-info.mk
+
+export GOTOOLCHAIN := local
+export GOFLAGS := -mod=vendor -trimpath -buildvcs=false
+export GOPROXY := off
+export GOWORK := off
+export CGO_ENABLED := 0
+export GOCACHE := $(CURDIR)/debian/.gocache
+export GOPATH := $(CURDIR)/debian/.gopath
+
+BUILD_DATE := $(shell date -u -d '@$(SOURCE_DATE_EPOCH)' +%Y-%m-%dT%H:%M:%SZ)
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -ldflags '-s -w -X main.version=$(DEB_VERSION_UPSTREAM) -X main.commit=v$(DEB_VERSION_UPSTREAM) -X main.buildTime=$(BUILD_DATE)' -o _build/dive .
+
+override_dh_auto_install:
+	install -D -m 0755 _build/dive debian/dive/usr/bin/dive
+
+# Upstream tests are not run: they need network access or a container engine.
+override_dh_auto_test:
+
+# dwz does not understand Go binaries.
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/.gocache debian/.gopath _build
