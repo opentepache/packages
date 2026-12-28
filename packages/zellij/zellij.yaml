@@ -1,6 +1,6 @@
 schema: 1
 name: zellij
-version: 0.46.1
+version: 0.46.2
 revision: 1
 level: 2
 # Nivel 2: el binario oficial trae curl, OpenSSL y SQLite dentro, y plugins
