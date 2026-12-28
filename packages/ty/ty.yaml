@@ -1,0 +1,45 @@
+schema: 1
+name: ty
+version: 1.5.0
+revision: 1
+level: 1
+tag: "{{version}}"
+summary: fast Python type checker and language server
+categories: [programming]
+description: |
+  ty checks the types of Python code and explains each problem with its
+  context. It works on partially typed projects, rechecks only what
+  changed, and includes a language server with completion, navigation and
+  inlay hints for editors. It comes from the authors of uv and Ruff.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: comprobador de tipos y servidor de lenguaje para Python muy rápido
+homepage: https://docs.astral.sh/ty/
+upstream: astral-sh/ty
+license:
+  spdx: MIT
+  # El tarball no trae licencia; está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Neither Debian 13 nor Ubuntu 24.04 ships it (Debian testing ships 0.0.85; upstream is 1.5); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  # Compilación glibc de upstream (manylinux 2.17): funciona en todas las suites.
+  url: https://github.com/astral-sh/ty/releases/download/{{tag}}/ty-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/astral-sh/ty/releases/download/{{tag}}/sha256.sum
+  format: sha256sum
+# Como uv y ruff, ty firma sus atestaciones SLSA desde su workflow de release
+# lanzado a mano desde main (cargo-dist), no desde el tag: se fija esa identidad.
+provenance:
+  workflow: .github/workflows/release.yml
+  ref: refs/heads/main
+install:
+  - {src: "ty-{{arch}}-unknown-linux-gnu/ty", dst: /usr/bin/}
+completions:
+  bash: {generate: ty generate-shell-completion bash}
+  zsh: {generate: ty generate-shell-completion zsh}
+  fish: {generate: ty generate-shell-completion fish}
+test:
+  command: ty --version

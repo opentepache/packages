@@ -1,0 +1,44 @@
+schema: 1
+name: sesh
+version: 2.39.0
+revision: 1
+level: 1
+summary: smart session manager for tmux
+categories: [terminal]
+description: |
+  sesh lists, creates and switches tmux sessions from one command. It joins
+  running sessions, configured ones and the directories zoxide remembers,
+  names each session after its project, and works with pickers such as fzf.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestor inteligente de sesiones de tmux
+homepage: https://github.com/joshmedeski/sesh
+upstream: joshmedeski/sesh
+license:
+  spdx: MIT
+  # El tarball no trae licencia; está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: arm64}
+artifact:
+  url: https://github.com/joshmedeski/sesh/releases/download/{{tag}}/sesh_Linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/joshmedeski/sesh/releases/download/{{tag}}/sesh_{{version}}_checksums.txt
+  format: sha256sum
+# sesh no firma sus releases ni publica atestaciones (como lazygit).
+install:
+  - {src: sesh, dst: /usr/bin/}
+completions:
+  bash: {generate: sesh completion bash}
+  zsh: {generate: sesh completion zsh}
+  fish: {generate: sesh completion fish}
+man: ["share/man/man1/*.1"]
+depends: [tmux]
+recommends: [zoxide, fzf]
+test:
+  command: sesh --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

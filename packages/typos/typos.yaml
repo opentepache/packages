@@ -1,0 +1,36 @@
+schema: 1
+name: typos
+version: 1.53.0
+revision: 1
+level: 1
+summary: source code spell checker
+categories: [programming, ci]
+description: |
+  typos finds and corrects spelling mistakes in source code. It understands
+  identifiers in camelCase and snake_case, skips hashes and similar strings,
+  and reports few false positives, so it can run on whole repositories and
+  in continuous integration.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: corrector ortográfico para código fuente
+homepage: https://github.com/crate-ci/typos
+upstream: crate-ci/typos
+license:
+  spdx: MIT OR Apache-2.0
+  file: {archive: LICENSE-MIT}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  # Upstream no publica checksums; cada archivo lo cubre la atestación de
+  # release que GitHub firma (release inmutable), y el sha256 queda fijado en
+  # el lockfile. Para Linux solo hay binario musl (estático).
+  url: https://github.com/crate-ci/typos/releases/download/{{tag}}/typos-{{tag}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: typos, dst: /usr/bin/}
+test:
+  command: typos --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

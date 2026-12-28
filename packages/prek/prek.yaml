@@ -1,0 +1,43 @@
+schema: 1
+name: prek
+version: 0.6.2
+revision: 1
+level: 1
+summary: fast Git hook manager compatible with pre-commit
+categories: [git, programming]
+description: |
+  prek installs and runs the Git hooks declared in .pre-commit-config.yaml
+  or prek.toml. It is a reimplementation of pre-commit as a single binary
+  that needs no Python, runs hooks in parallel and shares toolchains
+  between them.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestor de hooks de Git compatible con pre-commit
+homepage: https://prek.j178.dev/
+upstream: j178/prek
+license:
+  spdx: MIT
+  file: {archive: "prek-{{arch}}-unknown-linux-gnu/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  # Compilación glibc de upstream (2.16 en amd64, 2.28 en arm64): funciona en todas las suites.
+  url: https://github.com/j178/prek/releases/download/{{tag}}/prek-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+# Upstream publica un .sha256 por archivo (el común solo trae el tarball de
+# fuentes): la verificación es la procedencia, que lock deja exigida.
+# Como uv y ruff, prek firma sus atestaciones SLSA desde su workflow de release
+# lanzado a mano desde main (cargo-dist), no desde el tag: se fija esa identidad.
+provenance:
+  workflow: .github/workflows/release.yml
+  ref: refs/heads/main
+install:
+  - {src: "prek-{{arch}}-unknown-linux-gnu/prek", dst: /usr/bin/}
+completions:
+  bash: {generate: prek util generate-shell-completion bash}
+  zsh: {generate: prek util generate-shell-completion zsh}
+  fish: {generate: prek util generate-shell-completion fish}
+depends: [git]
+test:
+  command: prek --version
