@@ -1,0 +1,13 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  3.33.2:
+    source_date_epoch: 1798297955
+    license_sha256: 29a16197c8d01cafcacbd9c1774b66b28d7c0f15a6aceed88e4e8068ea398470
+    checksums_sha256: 4be39c21f364cdfa7045774030688e031eda87e95804a32b4687669bff48c8a0
+    artifacts:
+      amd64: ef04b950da574cc8eda6bc51293e49efae84026a6a8df7928a7f8ca0333af706
+      arm64: d2f15f127f6d495267775ca8ae86911adedff5f55792d53711470132ed933e69
+    provenance:
+      https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_Linux_64-bit.tar.gz: verified
+      https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_Linux_arm64.tar.gz: verified

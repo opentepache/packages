@@ -1,0 +1,42 @@
+schema: 1
+name: vale
+version: 3.33.2
+revision: 1
+level: 1
+summary: style checker for prose with configurable rules
+categories: [editors, ci]
+description: |
+  Vale checks the style of written text against rules defined in YAML, such
+  as the Google or Microsoft writing guides or those of a team. It
+  understands Markdown, AsciiDoc, reStructuredText, HTML and comments in
+  source code, so it does not report code or markup as prose. It works
+  offline.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: revisor de estilo para textos con reglas configurables
+homepage: https://vale.sh/
+upstream: vale-cli/vale
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository of their own; no free community APT repository ships the current release for both Debian and Ubuntu.
+arch_map: {amd64: 64-bit, arm64: arm64}
+artifact:
+  url: https://github.com/vale-cli/vale/releases/download/{{tag}}/vale_{{version}}_Linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/vale-cli/vale/releases/download/{{tag}}/vale_{{version}}_checksums.txt
+  format: sha256sum
+# Además de los checksums, cubre cada archivo la atestación de release que
+# GitHub firma (release inmutable); lock la deja exigida.
+install:
+  - {src: vale, dst: /usr/bin/}
+completions:
+  bash: {generate: vale completion bash}
+  zsh: {generate: vale completion zsh}
+  fish: {generate: vale completion fish}
+test:
+  command: vale --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
