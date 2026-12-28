@@ -1,0 +1,40 @@
+schema: 1
+name: llmfit
+version: 1.1.28
+revision: 1
+level: 1
+summary: find which language models run well on this machine
+categories: [system, terminal]
+description: |
+  llmfit detects the RAM, CPU and GPU of the machine and ranks language
+  models by how well they would run on it, with an estimate of quality, speed
+  and memory use for each quantization. It has an interactive terminal
+  interface and a command line mode with JSON output.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: indica qué modelos de lenguaje funcionan bien en tu equipo
+homepage: https://github.com/AlexsJones/llmfit
+upstream: AlexsJones/llmfit
+license:
+  spdx: MIT
+  file: {archive: "llmfit-v{{version}}-{{arch}}-unknown-linux-musl/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream publica un .sha256 por archivo y no firma: el sha256 queda en el
+# lockfile la primera vez (constitución III).
+artifact:
+  url: https://github.com/AlexsJones/llmfit/releases/download/{{tag}}/llmfit-v{{version}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: "llmfit-v{{version}}-{{arch}}-unknown-linux-musl/llmfit", dst: /usr/bin/}
+test:
+  command: llmfit --version
+embedded_libraries:
+  - library: libyaml
+    version: 0.3.0
+    path: /usr/bin/llmfit
+    reason: The official binary links libyaml-rs 0.3.0, a translation of libyaml to Rust, through the yaml_serde crate; it has no option to use the system libyaml, so building from source would embed it too.
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

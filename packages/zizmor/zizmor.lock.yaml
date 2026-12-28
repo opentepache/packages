@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  1.33.1:
+    source_date_epoch: 1795387017
+    license_sha256: a6fd1bd18da7cec8284639d5b0d351b90934317be1b9f9ea94a077621c6f35af
+    artifacts:
+      amd64: 3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43
+      arm64: aa487c792a7cbbe86e4f8dccd3b66de33b3b51813c090aaa0842d7ea08a3fc35
+    provenance:
+      https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz: verified
+      https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz: verified
