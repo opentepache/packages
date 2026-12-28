@@ -1,8 +1,14 @@
 schema: 1
 name: atuin
-version: 18.28.0
+version: 18.29.0
 revision: 1
-level: 1
+level: 2
+# Nivel 2: el binario oficial trae zstd (1.5.7, CVE-2026-124851) y SQLite
+# dentro; desde el fuente se enlaza con las bibliotecas del sistema.
+justification: |
+  The official binary embeds zstd, SQLite and OpenSSL. Built from source it
+  links the system libzstd, libsqlite3 and libssl, which get the security
+  updates of each distribution.
 summary: shell history in a searchable database with optional sync
 categories: [shell]
 description: |
@@ -14,32 +20,180 @@ description: |
 i18n:
   es:
     summary: historial de la shell con búsqueda y sincronización opcional
+section: utils
 homepage: https://atuin.sh
 upstream: atuinsh/atuin
 license:
   spdx: MIT
-  file: {archive: "atuin-{{arch}}-unknown-linux-musl/LICENSE"}
+  file: {archive: "atuin-{{version}}/LICENSE"}
 value: Debian 13 ships 18.6 and Ubuntu 24.04 does not ship it (upstream is 18.25); author has no APT repository; no free community APT repository ships the current release.
-arch_map: {amd64: x86_64, arm64: aarch64}
-# Upstream publica un .sha256 por asset (no un archivo común) y una atestación
-# de GitHub por asset: la verificación es la procedencia, que lock deja exigida.
-artifact:
-  url: https://github.com/atuinsh/atuin/releases/download/{{tag}}/atuin-{{arch}}-unknown-linux-musl.tar.gz
+source:
+  url: https://github.com/atuinsh/atuin/archive/refs/tags/{{tag}}.tar.gz
   format: tar.gz
-install:
-  - {src: "atuin-{{arch}}-unknown-linux-musl/atuin", dst: /usr/bin/}
-completions:
-  bash: {generate: atuin gen-completions --shell bash}
-  zsh: {generate: atuin gen-completions --shell zsh}
-  fish: {generate: atuin gen-completions --shell fish}
-test:
-  command: atuin --version
-lintian_overrides:
-  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
-# Falso positivo verificado (constitución VII, 1.13.0).
+exclude:
+  suites:
+    bookworm: needs the C++20 <format> header (GCC 13); Debian 12 ships GCC 12
+toolchain:
+  name: rust
+  version: 1.98.0
+  url: https://static.rust-lang.org/dist/rust-{{version}}-{{arch}}-unknown-linux-gnu.tar.xz
+  arch_map: {amd64: x86_64, arm64: aarch64}
+  # Llave de firma de Rust (https://static.rust-lang.org/rust-key.gpg.ascii).
+  signing:
+    gpg:
+      fingerprint: 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE
+      key_file: rust-key.asc
+      file: https://static.rust-lang.org/dist/rust-{{version}}-{{arch}}-unknown-linux-gnu.tar.xz.asc
+deps:
+  manager: cargo
+  builds:
+    - name: atuin
+      packages: [atuin]
+  remove:
+    - {path: crossbeam-channel/examples/, reason: examples (one is CC-BY-3.0); not used by the build}
+    - {path: libloading/tests/, reason: test fixtures (Windows DLLs); not used by the build}
+    - {path: vcpkg/test-data/, reason: test fixtures of vcpkg (Windows); not used by the build}
+    - {path: ring/pregenerated/aes-gcm-avx2-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/aesni-gcm-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/aesni-x86-win32n.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/aesni-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/chacha-x86-win32n.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/chacha-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/chacha20_poly1305_x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/ghash-x86-win32n.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/ghash-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/p256-x86_64-asm-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/sha256-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/sha512-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/vpaes-x86-win32n.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/vpaes-x86_64-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/x86-mont-win32n.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/x86_64-mont-nasm.o, reason: Windows NASM object; not used by the Linux build}
+    - {path: ring/pregenerated/x86_64-mont5-nasm.o, reason: Windows NASM object; not used by the Linux build}
+license_exceptions:
+  # Doble licencia: se usa la opción que está en la allowlist.
+  - dependency: aho-corasick
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: byteorder-lite
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: jiff
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: jiff-core
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: memchr
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: same-file
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: walkdir
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: ryu
+    licenses: [Apache-2.0]
+    file: LICENSE-APACHE
+    reason: dual-licensed Apache-2.0 OR BSL-1.0; this package uses it under Apache-2.0
+  - dependency: whoami
+    licenses: [MIT]
+    file: LICENSE_MIT
+    reason: licensed Apache-2.0 OR BSL-1.0 OR MIT; this package uses it under MIT
+  - dependency: yaml-rust2
+    licenses: [MIT]
+    file: MIT-LICENSE
+    reason: dual-licensed MIT OR Apache-2.0; this package uses it under MIT
+  - dependency: crossbeam-channel
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: >-
+      MIT OR Apache-2.0; LICENSE-THIRD-PARTY covers examples/matching.rs (CC-BY-3.0,
+      removed with deps.remove), tests/golang.rs (BSD-3-Clause, tests are not built)
+      and code adapted from Rust (MIT OR Apache-2.0)
+  - dependency: xxhash-rust
+    licenses: [BSL-1.0]
+    reason: only offered under BSL-1.0, a permissive license approved by the OSI and the FSF
+  # Sin texto de licencia en el crate: el del repositorio de upstream en el
+  # commit del que se publicó la versión usada (licenses/).
+  - dependency: base64-simd
+    licenses: [MIT]
+    repo_file: licenses/nugine-simd-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: vsimd
+    licenses: [MIT]
+    repo_file: licenses/nugine-simd-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: clap-couture
+    licenses: [MIT]
+    repo_file: licenses/clap-couture-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: clap-couture-derive
+    licenses: [MIT]
+    repo_file: licenses/clap-couture-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: fluent-langneg
+    licenses: [MIT]
+    repo_file: licenses/fluent-langneg-LICENSE-MIT
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: icy_sixel
+    licenses: [MIT]
+    repo_file: licenses/icy_sixel-LICENSE-MIT
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: inquire
+    licenses: [MIT]
+    repo_file: licenses/inquire-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: intl_pluralrules
+    licenses: [MIT]
+    repo_file: licenses/intl_pluralrules-LICENSE-MIT
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: mlua-sys
+    licenses: [MIT]
+    repo_file: licenses/mlua-sys-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: profiling
+    licenses: [MIT]
+    repo_file: licenses/profiling-LICENSE-MIT
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: quantette
+    licenses: [MIT]
+    repo_file: licenses/quantette-LICENSE-MIT
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: tonic-prost
+    licenses: [MIT]
+    repo_file: licenses/tonic-prost-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: tonic-prost-build
+    licenses: [MIT]
+    repo_file: licenses/tonic-prost-build-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: spirv
+    licenses: [Apache-2.0]
+    repo_file: licenses/spirv-LICENSE
+    reason: the crate has no license file; text from the upstream repository at the released commit
+  - dependency: tree-sitter-fish
+    licenses: [Unlicense]
+    repo_file: licenses/tree-sitter-fish-LICENSE
+    reason: Cargo.toml says MIT but the upstream repository carries the Unlicense; no license file in the crate
+  - dependency: varint-rs
+    licenses: [0BSD]
+    file: README.md
+    reason: 0BSD; its text is in the header of README.md
+# Falso positivo verificado (constitución VII, 1.13.0); el override va en debian/.
 lintian_false_positives:
   - tag: embedded-library
     path: /usr/bin/atuin
     context: libyaml
     reason: lintian matches the libyaml error messages, but atuin has no copy of the C libyaml.
-    evidence: Cargo.lock of v18.25.1 parses YAML with yaml-rust2 (a pure Rust reimplementation that reuses the libyaml messages) and has no libyaml, libyaml-sys or unsafe-libyaml crate.
+    evidence: Cargo.lock of v18.29.0 parses YAML with yaml-rust2 (a pure Rust reimplementation that reuses the libyaml messages) and has no libyaml, libyaml-sys or unsafe-libyaml crate.
+test:
+  command: atuin --version

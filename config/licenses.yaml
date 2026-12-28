@@ -49,3 +49,6 @@ exception_only:
   # según la FSF.
   - Unlicense
   - BSD-2-Clause-Views
+  # 2026-12-26: xxhash-rust (atuin). BSL-1.0 es permisiva; la aprueban la OSI y la FSF y está en
+  # Debian main.
+  - BSL-1.0
