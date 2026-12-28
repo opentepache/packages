@@ -1,0 +1,48 @@
+schema: 1
+name: jjui
+version: 0.10.14
+revision: 1
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (November 2026) is built with Go 1.27.0, whose standard library has
+  known vulnerabilities reachable from jjui (govulncheck). Building the same source with a
+  current Go toolchain fixes them.
+summary: terminal user interface for Jujutsu
+categories: [tui, git]
+description: |
+  jjui shows the revisions of a Jujutsu repository and lets you rebase,
+  squash, split, describe and undo changes with the keyboard. It needs the jj
+  command, which the recommended jujutsu package provides.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: interfaz de terminal para Jujutsu
+section: vcs
+homepage: https://idursun.github.io/jjui/
+upstream: idursun/jjui
+license:
+  spdx: MIT
+  file: {archive: "jjui-{{version}}/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+source:
+  url: https://github.com/idursun/jjui/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# jjui no firma el fuente de sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
+test:
+  command: jjui --version

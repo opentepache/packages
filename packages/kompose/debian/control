@@ -1,0 +1,16 @@
+Source: kompose
+Section: admin
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://kompose.io/
+
+Package: kompose
+Architecture: any
+Depends: ${misc:Depends}
+Description: converter from Compose files to Kubernetes resources
+ kompose reads a Compose file and writes the equivalent Kubernetes or
+ OpenShift resources, such as deployments, services and volume claims, as
+ YAML, JSON or a Helm chart.

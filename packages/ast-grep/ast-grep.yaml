@@ -1,0 +1,41 @@
+schema: 1
+name: ast-grep
+version: 0.51.4
+revision: 1
+level: 1
+summary: structural search and rewrite tool for code
+categories: [programming]
+description: |
+  ast-grep searches code by its syntax tree instead of by text, with patterns
+  that look like the code they match. It can also rewrite the matches and
+  check a project against lint rules written in YAML. The short sg command of
+  upstream is not included, because Debian uses that name for another program.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: busca y reescribe código por su estructura
+homepage: https://ast-grep.github.io/
+upstream: ast-grep/ast-grep
+tag: "{{version}}"
+license:
+  spdx: MIT
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream no publica checksums ni atestaciones: el sha256 queda en el
+# lockfile la primera vez (constitución III). La variante musl no sirve:
+# depende del cargador de musl.
+artifact:
+  url: https://github.com/ast-grep/ast-grep/releases/download/{{tag}}/app-{{arch}}-unknown-linux-gnu.zip
+  format: zip
+# Sin sg: /usr/bin/sg es de util-linux-extra o login en Debian y Ubuntu.
+install:
+  - {src: ast-grep, dst: /usr/bin/}
+completions:
+  bash: {generate: ast-grep completions bash}
+  zsh: {generate: ast-grep completions zsh}
+  fish: {generate: ast-grep completions fish}
+test:
+  command: ast-grep --version
+lintian_overrides:
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

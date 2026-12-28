@@ -1,0 +1,37 @@
+#!/usr/bin/make -f
+# Builds with the official Go toolchain that debfactory puts in PATH
+# (debian/upstream/toolchain) and the modules of the .orig-vendor component
+# (extracted into vendor/), without network access.
+include /usr/share/dpkg/pkg-info.mk
+
+export GOTOOLCHAIN := local
+export GOFLAGS := -mod=vendor -trimpath -buildvcs=false
+export GOPROXY := off
+export GOWORK := off
+export CGO_ENABLED := 0
+export GOCACHE := $(CURDIR)/debian/.gocache
+export GOPATH := $(CURDIR)/debian/.gopath
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -ldflags '-s -w -X github.com/kubernetes/kompose/pkg/version.GITCOMMIT=$(DEB_VERSION)' -o _build/kompose .
+	HOME=$(CURDIR)/_build _build/kompose completion bash > _build/kompose.bash
+	HOME=$(CURDIR)/_build _build/kompose completion zsh > _build/_kompose
+	HOME=$(CURDIR)/_build _build/kompose completion fish > _build/kompose.fish
+
+override_dh_auto_install:
+	install -D -m 0755 _build/kompose debian/kompose/usr/bin/kompose
+	install -D -m 0644 _build/kompose.bash debian/kompose/usr/share/bash-completion/completions/kompose
+	install -D -m 0644 _build/_kompose debian/kompose/usr/share/zsh/vendor-completions/_kompose
+	install -D -m 0644 _build/kompose.fish debian/kompose/usr/share/fish/vendor_completions.d/kompose.fish
+
+# Upstream tests are not run: they need network access or a container engine.
+override_dh_auto_test:
+
+# dwz does not understand Go binaries.
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/.gocache debian/.gopath _build

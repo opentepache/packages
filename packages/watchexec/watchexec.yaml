@@ -1,0 +1,40 @@
+schema: 1
+name: watchexec
+version: 2.10.0
+revision: 1
+level: 1
+summary: run commands when files change
+categories: [terminal, programming]
+description: |
+  watchexec watches a directory and runs a command each time a file changes.
+  It groups quick changes, honours .gitignore files, can restart long-running
+  processes such as servers, and does not depend on any language or build tool.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: ejecuta órdenes cuando cambian los archivos
+homepage: https://watchexec.github.io/
+upstream: watchexec/watchexec
+license:
+  spdx: Apache-2.0
+  file: {archive: "watchexec-{{version}}-{{arch}}-unknown-linux-musl/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/watchexec/watchexec/releases/download/{{tag}}/watchexec-{{version}}-{{arch}}-unknown-linux-musl.tar.xz
+  format: tar.xz
+checksums:
+  url: https://github.com/watchexec/watchexec/releases/download/{{tag}}/SHA256SUMS
+  format: sha256sum
+install:
+  - {src: "watchexec-{{version}}-{{arch}}-unknown-linux-musl/watchexec", dst: /usr/bin/}
+completions:
+  bash: {generate: watchexec --completions bash}
+  zsh: {generate: watchexec --completions zsh}
+  fish: {generate: watchexec --completions fish}
+man:
+  - "watchexec-{{version}}-{{arch}}-unknown-linux-musl/watchexec.1"
+test:
+  command: watchexec --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}

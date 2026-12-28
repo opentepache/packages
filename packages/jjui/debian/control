@@ -1,0 +1,17 @@
+Source: jjui
+Section: vcs
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://idursun.github.io/jjui/
+
+Package: jjui
+Architecture: any
+Depends: ${misc:Depends}
+Recommends: jujutsu
+Description: terminal user interface for Jujutsu
+ jjui shows the revisions of a Jujutsu repository and lets you rebase,
+ squash, split, describe and undo changes with the keyboard. It needs the jj
+ command, which the recommended jujutsu package provides.

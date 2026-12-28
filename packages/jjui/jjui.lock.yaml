@@ -1,0 +1,170 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.10.14:
+    source_date_epoch: 1795728882
+    license_sha256: 287dc795228e18d40fe378a70b577d9fd019b638841af5f3d26c1170cb1ed4df
+    source_sha256: d0bcace1a7ace6c4690bcb314ddee37d0612192ef658d8ec30bd4f826d98f170
+    toolchain:
+      amd64: 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+      arm64: 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
+    deps:
+      - name: github.com/clipperhouse/uax29/v2
+        version: v2.7.0
+        url: https://proxy.golang.org/github.com/clipperhouse/uax29/v2/@v/v2.7.0.zip
+        hash: h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=
+        sha256: 67b1278f1ffb4e4d783a390e48fe7396864650138e785d4b4bfca5914333f761
+      - name: github.com/lucasb-eyer/go-colorful
+        version: v1.4.1
+        url: https://proxy.golang.org/github.com/lucasb-eyer/go-colorful/@v/v1.4.1.zip
+        hash: h1:1EO+WB73+EH8EVbzlrG3KLAfEypQWVHIBqlTf+2hNss=
+        sha256: 399a71ecf3e3aaa0af96a779f1c106688b095dbfd0a85455a7c706d3d7ff9ebd
+      - name: github.com/mattn/go-runewidth
+        version: v0.0.31
+        url: https://proxy.golang.org/github.com/mattn/go-runewidth/@v/v0.0.31.zip
+        hash: h1:1oCV4ReTlosDBc6rYRw5cL8S/4y8iv5oRl4SJ5IBgwo=
+        sha256: 96e004d61b6755f0190ae250c3ce8aa2d2e73968d0b31236f4dc54477d65bc00
+      - name: github.com/tailscale/peercred
+        version: v0.0.0-20250107143737-35a0c7bd7edc
+        url: https://proxy.golang.org/github.com/tailscale/peercred/@v/v0.0.0-20250107143737-35a0c7bd7edc.zip
+        hash: h1:24heQPtnFR+yfntqhI3oAu9i27nEojcQ4NuBQOo5ZFA=
+        sha256: 87d0f4f3b1d59ea45c9a87b775b615bebd721a5870dafedc63cc860ec4aac281
+      - name: github.com/muesli/cancelreader
+        version: v0.2.2
+        url: https://proxy.golang.org/github.com/muesli/cancelreader/@v/v0.2.2.zip
+        hash: h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=
+        sha256: f0654e7f8f8a49b02ff10a75ccaa0eb08a65aaacbc45f5ba93305276e2ac7f61
+      - name: github.com/charmbracelet/ultraviolet
+        version: v0.0.0-20261023060817-a45b7c86333f
+        url: https://proxy.golang.org/github.com/charmbracelet/ultraviolet/@v/v0.0.0-20261023060817-a45b7c86333f.zip
+        hash: h1:D2JpB65eehsnkEwEG401dMBSNYtTDgvKXZZSl7ZCxWI=
+        sha256: 3b5902682e84a4b0b1003a2eca0a367b707c1d57b099dc473ba0ba477e347d1b
+      - name: github.com/atotto/clipboard
+        version: v0.1.4
+        url: https://proxy.golang.org/github.com/atotto/clipboard/@v/v0.1.4.zip
+        hash: h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=
+        sha256: d67b2c36c662751309fd2ec351df3651584bea840bd27be9a90702c3a238b43f
+      - name: charm.land/lipgloss/v2
+        version: v2.0.6
+        url: https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.0.6.zip
+        hash: h1:EaGKeuA8FvF+v2BT5VmZd2LoYLaMZJXA5n34th8nCIQ=
+        sha256: 26b77e3a8159d4d084d04a32c63db22cf9a48553d3eee1b488e478b1bb592c23
+      - name: github.com/stretchr/testify
+        version: v1.12.1
+        url: https://proxy.golang.org/github.com/stretchr/testify/@v/v1.12.1.zip
+        hash: h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
+        sha256: 6874ed1c4b0b7e9feb27989b16c179b36590020633436ae260cefc5f5565589f
+      - name: github.com/alecthomas/chroma/v2
+        version: v2.27.0
+        url: https://proxy.golang.org/github.com/alecthomas/chroma/v2/@v/v2.27.0.zip
+        hash: h1:FodwmyOBgJULFYmDqibcp9pvfDLWdtPRh9v/r5BXYZs=
+        sha256: 8eb074aaf4a7b4cf406e81062cf5d6b54c32797be53f5287d88ef570fa73625f
+      - name: charm.land/bubbles/v2
+        version: v2.2.1
+        url: https://proxy.golang.org/charm.land/bubbles/v2/@v/v2.2.1.zip
+        hash: h1:Fq1+qm5hV6GkvzLQDhCBpXXE5tLgvh1PRriCLwSvIQU=
+        sha256: 64292cdc965e4cdd81fae7b9b26f77ced179321ab014f49a442b4789078b0024
+      - name: github.com/dlclark/regexp2/v2
+        version: v2.12.0
+        url: https://proxy.golang.org/github.com/dlclark/regexp2/v2/@v/v2.12.0.zip
+        hash: h1:GsCgDZZeHluUDHASr2yqQonZk4Tma5LFmLH9CSsFFEE=
+        sha256: f0a9975729f190760e488cdca88aaaf21854f7793389407b83dc02ab5aceda44
+      - name: golang.org/x/mod
+        version: v0.42.0
+        url: https://proxy.golang.org/golang.org/x/mod/@v/v0.42.0.zip
+        hash: h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+        sha256: 2770e372e42c30dd498d63bb094fe257edfad6882c611f8e0d82925feac159f3
+      - name: github.com/charmbracelet/x/windows
+        version: v0.2.2
+        url: https://proxy.golang.org/github.com/charmbracelet/x/windows/@v/v0.2.2.zip
+        hash: h1:IofanmuvaxnKHuV04sC0eBy/smG6kIKrWG2/jYn2GuM=
+        sha256: fb3f82357ad9a8a25a42dfa1880434149dd6fcc43e0b32a03664f72082ce5c2f
+      - name: github.com/xo/terminfo
+        version: v1.3.0
+        url: https://proxy.golang.org/github.com/xo/terminfo/@v/v1.3.0.zip
+        hash: h1:KstyePbNW6UaLq9y12+544VK4aTP3Eku/sym3a9+UgQ=
+        sha256: a53c2641f99a32c9ce274b3fb60271a723afb5b83e1c895226f2d48407716f80
+      - name: github.com/charmbracelet/colorprofile
+        version: v0.4.3
+        url: https://proxy.golang.org/github.com/charmbracelet/colorprofile/@v/v0.4.3.zip
+        hash: h1:QPa1IWkYI+AOB+fE+mg/5/4HRMZcaXex9t5KX76i20Q=
+        sha256: 656472ff48f01a098418a31667f3253cf34e04d4e1cb6c1a0a80f76ad370b689
+      - name: github.com/mattn/go-shellwords
+        version: v1.0.16
+        url: https://proxy.golang.org/github.com/mattn/go-shellwords/@v/v1.0.16.zip
+        hash: h1:RRxAaRzU1YbzOSCj9NJqg2/VIbSWv0dnPoD3EwE8kxI=
+        sha256: 3b1e71fe26f4a393b9b7f893e9eb4cf749b2b8f6a81369b90b7ce3361397c1e5
+      - name: charm.land/bubbletea/v2
+        version: v2.1.1
+        url: https://proxy.golang.org/charm.land/bubbletea/v2/@v/v2.1.1.zip
+        hash: h1:S1S9l37pCZGrj1JexBcr9x4Nr3MVeM42InqCYM/tDpU=
+        sha256: 19b0f9e251f3c4c32755568535396897d755c5503ec3811ee546002f00fd9e78
+      - name: github.com/rivo/uniseg
+        version: v0.4.7
+        url: https://proxy.golang.org/github.com/rivo/uniseg/@v/v0.4.7.zip
+        hash: h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
+        sha256: b995e4aa0cc1e5779cc61138ac925cb8c1e963e40c80e4b93ee8553812ebb792
+      - name: golang.org/x/sys
+        version: v0.49.0
+        url: https://proxy.golang.org/golang.org/x/sys/@v/v0.49.0.zip
+        hash: h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+        sha256: e73a06591ca0d7016ce3ccb45c36a8ed7128468aecc1a357f94d815c760c6b31
+      - name: golang.org/x/crypto
+        version: v0.54.0
+        url: https://proxy.golang.org/golang.org/x/crypto/@v/v0.54.0.zip
+        hash: h1:YLIA59K4fiNzHzjnZt2tUJQjQtUWfWbeHBqKtk3eScw=
+        sha256: ecf4030c1c6b55b897826b95f01d7416cf2785b4675b0f9ac218ddf754a03abb
+      - name: github.com/BurntSushi/toml
+        version: v1.6.0
+        url: https://proxy.golang.org/github.com/!burnt!sushi/toml/@v/v1.6.0.zip
+        hash: h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
+        sha256: 01f03d6c3f4bfee108bda3202407b54ac0c295b8302a1315512f12ac05011fd8
+      - name: golang.org/x/sync
+        version: v0.24.0
+        url: https://proxy.golang.org/golang.org/x/sync/@v/v0.24.0.zip
+        hash: h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+        sha256: ca3fcf3ea8259e75891f7947e1a816a5b89402c542d45d8bbbd9e061b0c58019
+      - name: github.com/sahilm/fuzzy
+        version: v0.1.3
+        url: https://proxy.golang.org/github.com/sahilm/fuzzy/@v/v0.1.3.zip
+        hash: h1:juByESSS32nVD81vr6tHmKmA/8zde7gE+x5CLxrzXPU=
+        sha256: d93c49af536d39cd2f25be6f75e4bd4c3af5b0ca8f9b19121f9b7a6536d05c30
+      - name: github.com/charmbracelet/x/ansi
+        version: v0.11.9
+        url: https://proxy.golang.org/github.com/charmbracelet/x/ansi/@v/v0.11.9.zip
+        hash: h1:kIrqLBxtTVbLyyHO2Evoi93EjQo1mylWmpNEsfPxXAM=
+        sha256: 9815535699efc21636755cc84dbc92250182246e876e4ea83e87464d871cbf82
+      - name: github.com/clipperhouse/displaywidth
+        version: v0.11.0
+        url: https://proxy.golang.org/github.com/clipperhouse/displaywidth/@v/v0.11.0.zip
+        hash: h1:lBc6kY44VFw+TDx4I8opi/EtL9m20WSEFgwIwO+UVM8=
+        sha256: 27830c91cdfb2a648748db21f7a2734dcb50d21c620edde51d488ba4e7967e3d
+      - name: github.com/charmbracelet/x/termios
+        version: v0.1.1
+        url: https://proxy.golang.org/github.com/charmbracelet/x/termios/@v/v0.1.1.zip
+        hash: h1:o3Q2bT8eqzGnGPOYheoYS8eEleT5ZVNYNy8JawjaNZY=
+        sha256: 3dd9823ed5db08d398c276e216e4150560d3a6894814c4404251b4210b22abed
+      - name: golang.org/x/tools
+        version: v0.52.0
+        url: https://proxy.golang.org/golang.org/x/tools/@v/v0.52.0.zip
+        hash: h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
+        sha256: 90b2a941aa5f2fe87564b8e38c3f03796de2e3597b7f4c52a9a6a53201b32c48
+      - name: github.com/charmbracelet/x/term
+        version: v0.2.2
+        url: https://proxy.golang.org/github.com/charmbracelet/x/term/@v/v0.2.2.zip
+        hash: h1:xVRT/S2ZcKdhhOuSP4t5cLi5o+JxklsoEObBSgfgZRk=
+        sha256: 0452a430f7e6882393f81ba19a70a63709960acb9743e1199a7b04d908e6b506
+      - name: github.com/yuin/gopher-lua
+        version: v1.1.2
+        url: https://proxy.golang.org/github.com/yuin/gopher-lua/@v/v1.1.2.zip
+        hash: h1:yF/FjE3hD65tBbt0VXLE13HWS9h34fdzJmrWRXwobGA=
+        sha256: 7f7008875ea6784d67236c4598961001b546db2ec25ec19614619c83855681fd
+      - name: go.yaml.in/yaml/v3
+        version: v3.0.6
+        url: https://proxy.golang.org/go.yaml.in/yaml/v3/@v/v3.0.6.zip
+        hash: h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+        sha256: 5ec6b154ced05b5fe8b15aef1287d647a70c9a53f43aa14e42d2bb5aee6cffac
+    vendor_sha256: 757231e1b3651866b04b69c910fea80ba9788b014cc8a04dcce94e031918db1b
+    signatures:
+      https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz.asc: 023d73946d665cfbb8b175dc08c61860b0792161f60a4f5c78a156e6f95d15d8
+      https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz.asc: 7f4b4c491c18c41984472a57de058738066911faebd76aa70c5f8e73c0b3d6d1
