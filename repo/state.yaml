@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 60
+serial: 61
 packages:
   act:
     - version: 0.2.99-0~tepache1
@@ -183,6 +183,87 @@ packages:
       debs:
         amd64: b7f03c47b0ef454d2399e774c47065c9909f5ded42fa2b0f90f96207f98a47f5
         arm64: f42b92e731dc3d161dc56b90a89fcb0b59f79caffc0b3ded7212d294de2ea67b
+  ctlptl:
+    - version: 0.9.6-0~tepache1
+      published: 2026-12-28T18:52:22Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      level: 2
+      orig:
+        file: ctlptl_0.9.6.orig.tar.gz
+        sha256: 51af2008cf435a808cb297c9564fe94a4207da541871739bde5062a2a8ede933
+        components:
+          vendor: {file: ctlptl_0.9.6.orig-vendor.tar.xz, sha256: 4496a4b75f7710bd871f12177a3bbd7c44775fa9f1caef6bba5f4a8cff54a563}
+      builds:
+        bookworm:
+          version: 0.9.6-0~tepache1+deb12
+          dsc: e0f564fecb343c3398f6ee61c22b4918a990b61235583fe162f6e632ccaa6d82
+          debian_tar: 03c2e1fa31dc9a397739896cb26f8710748fb6d2968e34273cd06a96aff622ca
+          debs:
+            amd64: 13b1f7b1ac7c59d6becb6c494da5d249ebbf1f86dca1f3685ea4429ad8a816d3
+            arm64: 6fd3650fd29359b01ec44e967089135771f14a6577e990693012f01880c9338a
+          buildinfo:
+            amd64: 676b08a3ab3c2a9334d653c95a79ea6efb26e4a799da7b63c98a9625037af2a9
+            arm64: c426e4eb25872a741b414c0a558cb28fd6158c0efe91e4d5d515f2a2d0ee0248
+        trixie:
+          version: 0.9.6-0~tepache1+deb13
+          dsc: bd4ffa85d2db8654e309bbfe4e3f3a892b2310356f8b943f0d4c6a35069687bd
+          debian_tar: b7e77522e88a2a561f1b3bc3b314f34ea93b3e4cd981ca978d957e2aa5e55eb5
+          debs:
+            amd64: b9d8444f59be615747b3d40a5be00a68c5b078aff08e7722b39a7b8332c1f5a5
+            arm64: fde5fa853279ec7c16769691f7bfce9a49c2ffebd835a560ec6871da5cef0cf4
+          buildinfo:
+            amd64: 19a2f016dc597a7de676ed4c7396a697bc849a5d5588ada243628cc705de7ed6
+            arm64: c06010850c366373b5cff3ef2f930641af2c5affc1e687f8fbe491c57f267e1c
+        forky:
+          version: 0.9.6-0~tepache1+deb14
+          dsc: 24cb57399aa3a0ca09288e5e0fe81c6a86ec5a44bad33680edb66c4979cc576f
+          debian_tar: 4f0d2a1892277421dcff27d844398e360f68d9233c545464d4688d06573e8475
+          debs:
+            amd64: 644f913c90beee2c8a6da7ce5e3b1ba0a80b05c0c3b8d3575a40e99219d2086b
+            arm64: 5931c9db3882e61d455f1df129d9e0b2ec9a4fa5e6a4cb7fc1ec495208c79aa1
+          buildinfo:
+            amd64: 622af479ddc8d4461e224c11426f49f16ad8408fcb0a94bcf28f9677baa7c098
+            arm64: 55d815f746c59b630d6ccd35f2c8cd48ccf2f2ecc9048af53d330e533e7cdb9a
+        sid:
+          version: 0.9.6-0~tepache1+debsid
+          dsc: 798723a9d13273952c2e7b8ff7b0da7a85f95e62f07bbad96e40624f22f9ec11
+          debian_tar: 3cfc4fe411adf3ea31ee90690d983a8330d03a9e892e9d9c34073dba27c9b007
+          debs:
+            amd64: 11e843cb8ce3862ad074fbec682e5e12e0a0656e5a3e1b00e3616444307ab26d
+            arm64: ec3ccb84103869e7385649e3fc038bbef5f4384912e803a35da5ae9f35961155
+          buildinfo:
+            amd64: 1be2e2244335eecf3b55e2c538cb82fb20764c2a4cbcc8dceb1a71d80b47257c
+            arm64: a840dc7548fbfafc9c4e0605510867175fcd0573efc18e65256f23d42e3a30a4
+        noble:
+          version: 0.9.6-0~tepache1+u2404
+          dsc: d5baaa62d2cfe2c0e5741b2ac5274ae9d073866b26cf3a618d134a7a967f2e4c
+          debian_tar: f87be7649756b8b115463ee52651ad35f763288084e387a39250c8e688d91f22
+          debs:
+            amd64: e2c3e238a2b324597bab3fe10fccaaa392e3bf1592387723686d65d9bffb63e1
+            arm64: f92dde5bee2eb5271ba9b668f91889a1500013ebfa63c219f2dfa0162f22988b
+          buildinfo:
+            amd64: 730c9de6d573eff5412b8c77caaa02a79629449f973c7e4359230f4bdcd2ab77
+            arm64: 10ed5d29e19824ef1177b081686e29e9dba6949e4726298a3190c76bde771baf
+        resolute:
+          version: 0.9.6-0~tepache1+u2604
+          dsc: c8049c6bfa81769bc7e208f34de0a2023d9188004d4a57eeb2a4fc53529a7ab4
+          debian_tar: 2e774d60f786d52ea47615e42e63414be9fd2e22f13e3b69c1fd4948ac627ca6
+          debs:
+            amd64: 8d5a1e04555b9479de67edae6108726edd0df0dc00ecd5f834d46069dda7de29
+            arm64: 35b35633101b3a79c86c74f242e54a285a9362fbe23027dc7599e987b8d2ef83
+          buildinfo:
+            amd64: 05711f4962bdf7a5973cfec41df57c98988bae837e1ce762fb922b95bfe3f7b5
+            arm64: c2f597cfb9ba5cf81a8289ba8f40978bb51f4600b36ea7179d43e3d869aaff71
+        stonking:
+          version: 0.9.6-0~tepache1+u2610
+          dsc: 0939d2a69c0222a0cb0fabae159b6e50a091277511489ce8f6242f70b5ce4db1
+          debian_tar: b4674948cda4a6f1cb5451cbcadefae0fe9d781b7c61f8fb30e6932a62304fa5
+          debs:
+            amd64: 0875905fec6241bbd2d436b962d8078ca4401d39342cc647ef3879f775e99788
+            arm64: a5ce701c730f29789afe0748b2534d129533a8f59b24e3858392258768591a20
+          buildinfo:
+            amd64: 16375da2ac96b34d7e95940786aa7ed44be18e891efd11e3df1effb91fa0ac3f
+            arm64: 44a2a7ffccdeddd818e4318bbdcd3f20a8039b5c633c7435091881376257bdf8
   difftastic:
     - version: 0.72.0-0~tepache1
       published: 2026-12-03T23:53:45Z
@@ -277,6 +358,87 @@ packages:
       debs:
         amd64: d52695aa98cf62f5f18274bc98f834a4d2c84982e0111d7056b4f28ecdadd1be
         arm64: 1bf499a946cd15f2eb1975bd0b45e1eb70eb4a7ded7fb5316eeb6e9d8d6fb51a
+  doctl:
+    - version: 2.20.0-0~tepache1
+      published: 2026-12-28T18:52:22Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      level: 2
+      orig:
+        file: doctl_2.20.0.orig.tar.gz
+        sha256: bb65d9136d4d01f44ed9356e495c378a2632cccd6e07687d54e01b40040e1a98
+        components:
+          vendor: {file: doctl_2.20.0.orig-vendor.tar.xz, sha256: bbbbfebfd0cc4ed485e96dae28f2bf3ac1988631b603f8c17330f1b9ff223c11}
+      builds:
+        bookworm:
+          version: 2.20.0-0~tepache1+deb12
+          dsc: 3466d44842d5a4e595ae57496d914756a37b479c2915f33823e8430867ed2891
+          debian_tar: d238f2c869f2f32efdc56da5af6cebb5b6112b8e7a0c6910a4ef43a5143795ba
+          debs:
+            amd64: 6fcff667381a7773b3ac037a5efb57a42d68308e6f44f46ad87de8eca2e590bd
+            arm64: a4f4c120721c647dd21beda7dab2fff9d04b95ae94427083fbb8cd45c5c1443c
+          buildinfo:
+            amd64: 683a3186dbe5117ac588168ec883c60c901745f98b8a7b873bc9f150ae67a571
+            arm64: 640bc98729768e825ca106cbf338a511c35d9cfd4ea9e617c431110690a0105b
+        trixie:
+          version: 2.20.0-0~tepache1+deb13
+          dsc: 1114da9d28e39662b899b900e29c92df512d03289bd19c2233ab99ace9ffce36
+          debian_tar: e730f71f552ea530c26a1788b5465d6ddd597a14b10081c2257bf1b1589e6fca
+          debs:
+            amd64: b870507b4afe3a5cb12c83f0f947f3edad1f797d8db51699d5bbab2811617a23
+            arm64: 0ab84f9fe781a439e4f93bbc3e7a53822d4902caa2aa0849acb6b597858972ed
+          buildinfo:
+            amd64: bb0037428613ddc352722adab0bb27304dd4c690ce8c17179fc2665dc9f7a285
+            arm64: f1de7fef0d8103cbe8ee67cbb94a50ac5fc2a331fbe980f0d37cb728bc85f883
+        forky:
+          version: 2.20.0-0~tepache1+deb14
+          dsc: 04c93563dc9064f0d30d83dc4942b835e3573563875b2e021e76ca853e24c6cf
+          debian_tar: c80c73976eb7e9b5507f691f21119a44d58246e4639da44109c2c222875e4598
+          debs:
+            amd64: 4cfcd5e021b3aa189067507b017e9a8825f8332248a25603d681c935291cdb01
+            arm64: 7514e316afaa0439547053652b1636092ada6abedf1391a64c014e7f40cd0a1d
+          buildinfo:
+            amd64: 5f19f689851d31e78497b4836baff7b8931384c9faa5dd88036250f04808b838
+            arm64: 7a7834d579df1ed7a4a9002b5107e9f6869ef5ee1afac18bf25992a4a824ae93
+        sid:
+          version: 2.20.0-0~tepache1+debsid
+          dsc: ff622f2eaa747be69ec5d2fcd3c842f7284f63a624768762cc8ae89fdb15d2d4
+          debian_tar: 081fc5348f3cf0246cdf6141f7eea1812522016a06de518185a16a5cc1b590db
+          debs:
+            amd64: 8950c78ade11381a5b022f68e2a4d288b16010aa959d18ba9d2cf1b738ea9f7e
+            arm64: 224e8f1736eb54d47402896dba6de4de405dbc4ecf0ae3e2f81d063655eda385
+          buildinfo:
+            amd64: 911885ff6f689be113b1a75dbb16e2d878e12838aa4b367eef52088cde692a10
+            arm64: b98c306464fa8a0300e837b8d196f1634d381f4e1e53efd5693533ce0839d23c
+        noble:
+          version: 2.20.0-0~tepache1+u2404
+          dsc: a4df63b39381e1e85fc1f6e07603180d79502f4f4e3667ef432938450691603b
+          debian_tar: d41686b52b97cdec63c3c594944b4f1c08576516d0f2e0c47421d01c4d7c3eef
+          debs:
+            amd64: 24ae8fdd0ce1639ca56ebdbf534c97ab77c09945a151c7c9c5161b52a9cb4157
+            arm64: cb2ef5b52c508e4f383ef1cdabfa58ad7268f4fdc3bf58925adaf84b4249a4d9
+          buildinfo:
+            amd64: c2fc1952e73aea74bf6d5f79da400b1d6c15a700c5b1dd4558145a2eb5784717
+            arm64: 90ecc455daa00d6f033e73afbc4f9bb31f129409f63b5b64005beca19d9953eb
+        resolute:
+          version: 2.20.0-0~tepache1+u2604
+          dsc: 1dc84bf29bf0caae235d7bd966052d92397ad4fb496467de2142ecaf1ad36c12
+          debian_tar: 00c80dd66bd8d1757820c0dc8bb39df1bbb12b8424c407d423971ffd2dd9d3f3
+          debs:
+            amd64: ae684a4ec23fe14edc751b095fe6d4eeea17c299b0a06bbdcaf5fb05ca7e8301
+            arm64: 56d2a3155700f40e17dacb928114cbcc494918e347c3e917a523e0425b4320dc
+          buildinfo:
+            amd64: 105dfb1fa1119eacb124b028242203ae7f773b8e00a3f536fe7ca12b70382ea5
+            arm64: 605742606dccdb5584d95d305eadccdbea2c45e888edba6e2ae722568adc9515
+        stonking:
+          version: 2.20.0-0~tepache1+u2610
+          dsc: d4e09b2403fe6e0a16191c26ff005cfa36f5968460106c646c4280acf6bdcbf2
+          debian_tar: 2db63b6b49f7c2d588f423abfa15fa90f9e6e2eca43c6f295ae40f109d262a51
+          debs:
+            amd64: fe2e8ec04a397555a640fd66495883c58539ed7be1e543019fdbd597ca9e0d60
+            arm64: 9a9fc2f190c8b192a9a50ce6b0bd0f50ba527b663bfed7d44af1b3fe8a24f2dc
+          buildinfo:
+            amd64: ad473822b79937da383f72a574a026c051011f42e1d216cfcada46de17dc9c07
+            arm64: 1494353432ceb3599485e5ed40f8411d86b03efcfe7c673b6ad3a3721ba70cf2
   du-dust:
     - version: 1.2.8-0~tepache1
       published: 2026-12-05T00:04:21Z
@@ -633,6 +795,87 @@ packages:
       debs:
         amd64: 613f7f7b96f646bd8aeabddef90db107c4f1293a777cd33eb25722a5f7612158
         arm64: dde20e406f82252e36693d5b13f3852946a3e2028bc2ddbaa35dbf17b84a6b0f
+  kubeconform:
+    - version: 0.8.0-0~tepache1
+      published: 2026-12-28T18:52:22Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      level: 2
+      orig:
+        file: kubeconform_0.8.0.orig.tar.gz
+        sha256: c345de9c3207f2d24628c64fe3cb9bed55c4248b12c181efe81ee907d6c994f2
+        components:
+          vendor: {file: kubeconform_0.8.0.orig-vendor.tar.xz, sha256: fb5bf2b57b6d8f39e51faeee5fe6100ed88e03350b002c78b90121f416a794a6}
+      builds:
+        bookworm:
+          version: 0.8.0-0~tepache1+deb12
+          dsc: eca7d61203be0dbdb0694e8271004afa384b1193a173f71f1a86e8b23d811dce
+          debian_tar: 9e48bed49057ad27dac9d4181609988c8232e9970e1df9f4cae6200766ebdc96
+          debs:
+            amd64: 319b9c8b7eced3478402957c7bee2cc52f081dee411485855b1f95afd1e5dadc
+            arm64: a91c5269d805364077ca6e2f9f82f62f3d339514bf61ed2e8ba762f5a96c6d25
+          buildinfo:
+            amd64: fe91b88f1aea1b838ec6a3d2fb275fcabe3b7a95a340dd9a250dd812e11a0750
+            arm64: b5eb4cf4cd3e5ef29085afafe5faa04a632acc4c1ea3a2c10d56680bf6228f07
+        trixie:
+          version: 0.8.0-0~tepache1+deb13
+          dsc: bdaa5fc684de6623ec8232de5511b89cbdce814b956103a20f16a7fabe69454e
+          debian_tar: 7515e85c4a6168d2d92fcfb463862c2b2ca8ab42ab6e42b4b644aba63f7df832
+          debs:
+            amd64: 8cb9333d4f6b857045f6d647f294e707882152da02b3dffc35d48f40da25fd77
+            arm64: 36f3ed3ae50f4d965d0beb0ad6999203931a26490d42a7cf5b45c7862743c129
+          buildinfo:
+            amd64: e7249996acd73be7c0c5711b0770a26a1e8bbb1db389ff235593228463b8a1c7
+            arm64: 214902f5a76d711414496ddd5a7a6a3238098e742a1349d04a94d5cc70ff89e1
+        forky:
+          version: 0.8.0-0~tepache1+deb14
+          dsc: 0e34d4c064f3bb1ac850fc175702f7c0e16db223302c202edab5a9b7ac73b7a7
+          debian_tar: 4a5dd38367e0fbb1901c7524c35835fd98b8788f216926efe3ca257e3bcb1253
+          debs:
+            amd64: fef7ef3116f02a31b0d5c329dade3fcae482ff037efbf8545dd4233d906f9244
+            arm64: ed2f6d91c660f4d0a1c3e6b1b8de6885e1d0764882eba4fa9aa69c8ff840f189
+          buildinfo:
+            amd64: 0a2db5658941a93c3eaa1a9bddbf30a63f5e8b488aa4a542eb0204b96e9785ca
+            arm64: 7adf52abc146c5dfcbf22435a286e673b73407b2d6fd0791115cb570a30a4468
+        sid:
+          version: 0.8.0-0~tepache1+debsid
+          dsc: 1f72383833b217149db88c7009e2ffe879a3420951ed55862d766544e7178e99
+          debian_tar: 67bedf6b3722461bc2485f5444685166f1edf677a1dbadcf9f962180a85447c0
+          debs:
+            amd64: a055626437aaea87bae2455754557c15fa5fc7cba2d9f626175e4efc747b10b0
+            arm64: d20c4736e15bbbdf4f3443e720506cdb3d4c6e5206bf4f47f109be8c07aee983
+          buildinfo:
+            amd64: aef57113b2341ea6170d85dc73173134783a887eccdac9e676cb21cbc8c1adbb
+            arm64: 00f164eb3a89104470eee84fa93c67cf36ee7731191fcb545caf99a152fb995f
+        noble:
+          version: 0.8.0-0~tepache1+u2404
+          dsc: 8dc0e5fb2411cf98776f7385e1b1004813ba40298aced2330395e01a4b55d1bc
+          debian_tar: 005dac3ada770bd1ec94e59ceee6508ee81291f41425457b86c20f1fb47d4f7b
+          debs:
+            amd64: 8bbf1d0d13ec4f7849cda730c9f4de6cf2e88ac11ac015d6fdda5ae9171fa742
+            arm64: 62fcda959038943657e0986066b0f22cd0169f979f7b3b13f716c9c8d617fb83
+          buildinfo:
+            amd64: 4e6bcffc258d0835010e951d9abc45584d07f94ab1f1bc9a1e2ccb00586073e5
+            arm64: 9767e9fb22fa252b9c661eb681b6a25aa0314ef1ac842b5ee193e2e59f9097a5
+        resolute:
+          version: 0.8.0-0~tepache1+u2604
+          dsc: b31eeffb3308c1db3bd1a2898dba636941b6c667b8a9019a7832866265d7f27c
+          debian_tar: 860a6e58e1f0a32fc4eaa2eb243dfda6d43e2c351820a901b4786be354068efc
+          debs:
+            amd64: 003ed62d72580d9cd3c93f644b00380d6947d8e336019c78125a734f6fbb7f7a
+            arm64: c9ffdd54fad583e27955fe007c3579bb39a208e9a3be6f7dab95be1d9aa12e0f
+          buildinfo:
+            amd64: cb6588c805c6bf355a9b621b7965d98d1ec8d245b8d8c49f73819df15a8ed410
+            arm64: 3e3dea88c9d698a098653b3891d6caba4b0c54abc01a2ec31c5d354c7c80669c
+        stonking:
+          version: 0.8.0-0~tepache1+u2610
+          dsc: f6ebb0809dff33b4c96714f2f0e354df733e98e199c14a6c6cc83109655f819b
+          debian_tar: 305d7c27689ba29d1c01dfc6800619c78954afada41a1f983614d0b936f419ae
+          debs:
+            amd64: d9900648f7b3f926473e5be2d6e20cc7f8f311cd7d6830d1b7f26591975c52d7
+            arm64: 9d15a3aa5c46120293017dd62a01658cc2ad782f1f73853efc986e5ded630664
+          buildinfo:
+            amd64: 260fd65a56c509b8ae245a45034ac25031b2a250cccd44d661f462aadf166205
+            arm64: 3933410c0ada03ff1763b5dbfc2fe7a000fbd690609f1b11ed4ef1902ff8e3e0
   lazydocker:
     - version: 0.25.2-0~tepache1
       published: 2026-12-03T00:46:53Z
@@ -1022,6 +1265,168 @@ packages:
       debs:
         amd64: d2e7ea24129e79b3c9e7c659f154d79b70cfd0f7ff74ee0f70155cbba767f6bd
         arm64: b58c97364ae98a377ecfc599efb81f51f53aefbd807d4529634c451387f5a307
+  terraform-docs:
+    - version: 0.25.1-0~tepache1
+      published: 2026-12-28T18:52:22Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      level: 2
+      orig:
+        file: terraform-docs_0.25.1.orig.tar.gz
+        sha256: eef26f765a2193b7f8e4010082a53e0f3ea46ed61b1b61abeb607d75e09caecc
+        components:
+          vendor: {file: terraform-docs_0.25.1.orig-vendor.tar.xz, sha256: 5aba4f1b2c53304d978fde396b3be0f75824b6978f98f26503c86d56e13b34b6}
+      builds:
+        bookworm:
+          version: 0.25.1-0~tepache1+deb12
+          dsc: d41271296664e259b2546e6094a84c61f12671b265ebcb238dfca2b2e588b80f
+          debian_tar: 4007ae7754174cf786fa9efa28a2e3ac26b5154549ede78e281d2aedd5a2edd4
+          debs:
+            amd64: 317ce99eea952d13b906e655bf798544fcd9bb5d0a46d9bec423a20b644c367a
+            arm64: 48c148d7694a90b0cd5055781d8ec797dbb8824e2a5750d69b60f1951109abc5
+          buildinfo:
+            amd64: 74bd7ade2770ac1dfa180a698618cc5f0f39084eb65c10362b9233a2dbf1c811
+            arm64: 1480c8e7d762459337cff413ea3ada3cffe8cc98760e36c91d96fda105e967b5
+        trixie:
+          version: 0.25.1-0~tepache1+deb13
+          dsc: 740c825fc62c833644aab8f95f63d4a65b800a0434b666f0ae94fdf116f69a81
+          debian_tar: e3448104abf2ecb5a5114302f8409557733a53fb5fff6104f8b40d7d79c9ca1a
+          debs:
+            amd64: 770f3b2273fce479cb49bfab34668e0d56adc9db4f9b6f223f1aecd709ec8bd3
+            arm64: ee2ad242afc24f8ce3b03f81141be12208dd12ceb34efb6bc099a1aeb0f084eb
+          buildinfo:
+            amd64: e25f617b35e3f35565bb4d32663163786f3aab24ffa8d47a8680becad12aa745
+            arm64: 38e5bc8966f2881f297f6408f618022aa2aa02e50366985f88531bacf29aa576
+        forky:
+          version: 0.25.1-0~tepache1+deb14
+          dsc: 416545a0d377b6f3020985b4ba80f77c94652ad5e22b6b6fb52d352186d0abed
+          debian_tar: 7ac572763ea1286f5d9ae40f24776f080816a9f4f2e7f718bf36261e4397a59f
+          debs:
+            amd64: 72fb4fd09e36542cc76a60e1166b45bc0189ca533f696fcad8693360784b5f88
+            arm64: dc269d198946a08bb1906515691e0a64c46667691513c2b7db18b76dbcaaf735
+          buildinfo:
+            amd64: ec1ee3212a343fbed3219de54a6a83a6911b1b1d29276b23f3540f6ce690085c
+            arm64: 9b07b804b03479760c9391169489f154bc7ac1415dad9863a42f85b66d333544
+        sid:
+          version: 0.25.1-0~tepache1+debsid
+          dsc: c81b8af92ab08e88475cc113ee69e9eba419b2a7b228cfc0305380169e87606b
+          debian_tar: 60fc66402d6de89265852e7524f431cdfefe90787293326ceb26515487a3a112
+          debs:
+            amd64: 3d3d07d0e5f4f139c8d2584a066acba6e4edfa4da6ed80da1e48f84d2ff9a106
+            arm64: 20db9016388815d2267dfc701637bd0e1fafc7fcaf640261fd7cef8332b2e797
+          buildinfo:
+            amd64: 9bdf34e07ab49af33097088ade2a4e29eda9fc670cfc6d4646ad526bd5dd860e
+            arm64: 10494d1a8b16fa133f62859e7b0cc8568631bf15dd9810f0c4c2c3f06f32d0d9
+        noble:
+          version: 0.25.1-0~tepache1+u2404
+          dsc: f8ebb1c69aa2bda912e17f64c57caeba25d725a01f2d86dd917aee6f1e21abe6
+          debian_tar: 2b5e3df3e0c9be98638da29fef350066677e6b7a792cb0efc99d0fbf868cb084
+          debs:
+            amd64: 047d3c107aa48dbe475190cd73970a556aadc45ca54a52b67dc1183b9c3cd284
+            arm64: 4bf1a31c12332e7007994653ab87d3c28477926cd8f622146f1b14a1825729ad
+          buildinfo:
+            amd64: 2ead7be03680c860926d0d7bfb3615ab806a14822d42ace4a3d4ae6787bd426b
+            arm64: 47d473597dcbbf73ef39963770f17a942ca81e5a33a787e29ea6d49702cf931e
+        resolute:
+          version: 0.25.1-0~tepache1+u2604
+          dsc: 422873a94534c26a9bc82b7b95647e97ed101f92d2fe4def47d9d5681c8ff6b6
+          debian_tar: 24989b1ec5753cf9a323684f453bcb99099fa415bfd9b27802567d9af810670f
+          debs:
+            amd64: a350976a29a2732244610402ba008436ab911b743a675f841ad4a8378bbf2f0a
+            arm64: 959a97b15bad2c0bfd6d326342ecbc11a9327c65910654d732e1a06e38994a49
+          buildinfo:
+            amd64: 855ec4ac711a4b972a31c314d5aae66c9aeba6a064952e45f78d0c7c1d3f7287
+            arm64: afb3f8ea114a62c5af505e4857927319d80fc3774bf7319cec59c0b9470cadd8
+        stonking:
+          version: 0.25.1-0~tepache1+u2610
+          dsc: 3c4f29c4a2bad5679f3f04a1f50ed1c6b5620b11443e096ed35b7bf34906ac88
+          debian_tar: 207f3c4af17b3cfe3567c3bcd3c75cf994a1520eab48a66412d5c6109c7d04f9
+          debs:
+            amd64: 553cfc309d529223dafaeac2d9d0b0f524b3ccd8c9cf1a8753bb0a5f61100f8e
+            arm64: 981e465d7abc17be008218f187acc3538ed3f106250133cca9af11443d5f5924
+          buildinfo:
+            amd64: d6279d9afa699cab1c68052f2408c2be721171e62cb4ad44abe4a26649876df3
+            arm64: 94273b1a28483aa9b9d1d4365f6c8b576634c12b33c92be8b6e699cf1e4941a8
+  terragrunt:
+    - version: 1.2.4-0~tepache1
+      published: 2026-12-28T18:52:22Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      level: 2
+      orig:
+        file: terragrunt_1.2.4.orig.tar.gz
+        sha256: 95c3b378e3a11199c35a6914464c5727a1bd45591b44dd4ffa3dc3957c798109
+        components:
+          vendor: {file: terragrunt_1.2.4.orig-vendor.tar.xz, sha256: e6ca923cd74b22019d3fe392f6efd495fcea1a3bba4aef0512bccb90ce529f76}
+      builds:
+        bookworm:
+          version: 1.2.4-0~tepache1+deb12
+          dsc: dcb98576b3d35f182e1c243efe4f55aafc37c20a9cc044ef86a83fb153d5fd01
+          debian_tar: deaa70f38d5e6c3513c899870ed3769e6294609ca51ed651add6634e569160ad
+          debs:
+            amd64: 65a3599938aebdf06f9135a28be5cd8d54c4a217a708fe28692f8181df8fa8e1
+            arm64: 2a01546045bd785b28b7202e00b4c3ba062eda3e224eba228d433f1a36705ec7
+          buildinfo:
+            amd64: 65320b415e57d5bc572214a6a723a02f6bafbca64cd46c78c731a61907164272
+            arm64: de2255331963eb328dd9aa5b508c6fe81b0c4d94b4ad63b9c5b4630f33be6b66
+        trixie:
+          version: 1.2.4-0~tepache1+deb13
+          dsc: 586374c4dbfe09c87be6463e9ebb0c5e1b8490cbf8636482f020d65669007611
+          debian_tar: ee65bd316e5bfde614352ef7c19d455d53542b12a13c2b1e5cbfd01821ab63ee
+          debs:
+            amd64: b88d57bc18f60900da6d2e523c8e96ce94f52d181ac38763d9df779030f2a0ee
+            arm64: 7d47d35c34f19fd703da1adedb35660beb589e05d36466da01bcaf70f1ebb73c
+          buildinfo:
+            amd64: d06915045a2d95d98467939d9e8b8ae0d934a608f750afa7795a31b14383ef75
+            arm64: 7710653f139f17d57e4516d14b3a2ad6203917059f2e31962b1ef2209af14cf7
+        forky:
+          version: 1.2.4-0~tepache1+deb14
+          dsc: 36b7b17a6b1789b0ad85e3da083230ccbe1bdefff8b6111270573da77d911f1e
+          debian_tar: 831cb43145d33762cf50a6abe348198fd61899df91e80640775026ca914f6f71
+          debs:
+            amd64: 02ae17188c4ce80a5114d09a0a033c40b20f09577781f93abd719d9df4c64d9d
+            arm64: 5d74771365d6cb42ccdae160c2151ac83f27434f21aec8a92f82771de926f60b
+          buildinfo:
+            amd64: 15f176157ad9480d076b262c5fe686a56237552aa6d9b9c992c3c7db0f7ef071
+            arm64: 59383de3a66f5389bc715c41d9a9f1ee2833b78fc4cfebb7f95e5a3b5d416b6d
+        sid:
+          version: 1.2.4-0~tepache1+debsid
+          dsc: 6115e7cdc492c1d8305c635f4908b1e8a4e7c5b8a322fb56e836c7c8a274488b
+          debian_tar: d2ccf0eddc1bb5b4aef4168de042e8b5724c4f8584cd921204ffb787f78839a4
+          debs:
+            amd64: c6a4d1612ad58cc6e711a880663e78654a3592774fcb55a288102729e92bfa47
+            arm64: df2c666a532e9ad61c5b6d80205056c5bbaa086cc86dd45a66fb4b3ee3a1a6fb
+          buildinfo:
+            amd64: 81f4d0933bbbd41150af89aa5dbb3d5c6b3a8ee515329ba3c43a7017540b54b1
+            arm64: 2d0ae48a2b6613577c38b3ac31995ddf6d34656591ee60001c1edfa953b6d02e
+        noble:
+          version: 1.2.4-0~tepache1+u2404
+          dsc: 70b8cdd263cb504dc34b73dd135bfcbf89207b4c29f07a6e90f5bf399b0c9a9d
+          debian_tar: cb725ef5c7ffd6e032d4b0a3ece5c53702b55f786e4253b652e1046f04e67bbf
+          debs:
+            amd64: 01bc50dc9d8e18d77afe75d5e1f30162b4b17f93288bf3d51c6d117f09b5db45
+            arm64: 1e105fa05bb3461e22f53145f138df55dcb8bb077fc4fd0cbf2a29b0d8755123
+          buildinfo:
+            amd64: 35b36cf9c25e87fc354f18c31dd4b5bd73fa09235d766f9f3ecb0c97bc688ac1
+            arm64: 527387668751bcce124590abf25d107cebad2f22c66712a1f59480ac7fb9da96
+        resolute:
+          version: 1.2.4-0~tepache1+u2604
+          dsc: 4721ef7f17718ba1d20cd0adab78ede79712ca5b46a0a6c74b434ffbb8e1d31f
+          debian_tar: f9cbdd92a20b8a7c028b3f08902e3541a39f0b13eddbad9623f8c8dda4d4570a
+          debs:
+            amd64: 07d65c5d158b3be5284dc8652b5b4398d894d0a52fa83a715c5d7626baef1435
+            arm64: 6706565d4f9173d82454fb51001606370f9ff598f3f39d5bdebf7e847120fb23
+          buildinfo:
+            amd64: 77a2be9d09a62f80101ee494efaaa53c745d7669fa9d8c69fcce8e52debaf213
+            arm64: 52b4d42114595c3c4838791d41c4a8d6ac54a23650320947e26bd4192d4514d1
+        stonking:
+          version: 1.2.4-0~tepache1+u2610
+          dsc: 0bf0d5f3698707fa0699745372206926f4bd251fa75abf6f4bf9b6cf064ef074
+          debian_tar: bac06cbd38438de0bdc942cc37f4c270ea60d54c06fdb2835cfa5e7926229c5d
+          debs:
+            amd64: d3d49a063b08bb2ddcee65319445095c9d2f191350532a8b82dfbac824d47132
+            arm64: ab35ef98016748b4aa3263e34cb4b3c26f1cdd8a2cf9c7d6c3c1588350bcd8fd
+          buildinfo:
+            amd64: 49c2eaa2362f923e868f94797d387676b955b1a956148efbe4903577e8801161
+            arm64: 8d5d68048ae5edcdb5ba2ef7a012edbc856a40ae7ddccce699eadf60e48c8f0e
   ty:
     - version: 1.5.0-0~tepache1
       published: 2026-12-28T06:50:26Z
