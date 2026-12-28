@@ -1,0 +1,43 @@
+schema: 1
+name: zizmor
+version: 1.33.1
+revision: 1
+level: 1
+summary: static analysis tool for GitHub Actions
+categories: [ci, security]
+description: |
+  zizmor finds security problems in GitHub Actions workflows and actions:
+  template injection, credentials that leak through artifacts, excessive
+  permissions, unpinned actions and others. It explains each finding, can
+  fix some of them, and works offline or with the GitHub API.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: análisis de seguridad para workflows de GitHub Actions
+homepage: https://docs.zizmor.sh/
+upstream: zizmorcore/zizmor
+license:
+  spdx: MIT
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream no publica checksums; lock exige la atestación SLSA firmada por
+# el tag de la versión.
+artifact:
+  url: https://github.com/zizmorcore/zizmor/releases/download/{{tag}}/zizmor-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+install:
+  - {src: zizmor, dst: /usr/bin/}
+completions:
+  bash: {generate: zizmor --completions bash}
+  zsh: {generate: zizmor --completions zsh}
+  fish: {generate: zizmor --completions fish}
+test:
+  command: zizmor --version
+embedded_libraries:
+  - library: libyaml
+    version: 0.3.0
+    path: /usr/bin/zizmor
+    reason: The official binary links libyaml-rs 0.3.0, a translation of libyaml to Rust, through the yaml_serde crate; it has no option to use the system libyaml, so building from source would embed it too.
+lintian_overrides:
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

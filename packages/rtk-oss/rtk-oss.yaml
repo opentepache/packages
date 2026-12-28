@@ -1,0 +1,38 @@
+schema: 1
+name: rtk-oss
+version: 1.4.0
+revision: 1
+level: 1
+summary: filter that shortens command output for AI coding agents
+categories: [programming, terminal]
+description: |
+  rtk runs common development commands and shortens their output before a
+  coding agent reads it, so the agent uses fewer tokens. This package has the
+  build that upstream publishes only with Apache-2.0 code: the hooks and the
+  command filters, without the separately licensed engine. The command is
+  called rtk.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: acorta la salida de los comandos para los agentes de IA
+homepage: https://www.rtk-ai.app/
+upstream: rtk-ai/rtk
+license:
+  spdx: Apache-2.0
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Solo la variante rtk-oss es libre por completo; los archivos rtk-* y
+# rtk-proxy-* incluyen código BUSL-1.1 y no se deben usar aquí.
+artifact:
+  url: https://github.com/rtk-ai/rtk/releases/download/{{tag}}/rtk-oss-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/rtk-ai/rtk/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+install:
+  - {src: rtk, dst: /usr/bin/}
+test:
+  command: rtk --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}

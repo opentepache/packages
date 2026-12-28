@@ -1,0 +1,36 @@
+schema: 1
+name: maki
+version: 0.8.3
+revision: 1
+level: 1
+summary: AI coding agent for the terminal
+categories: [programming, terminal]
+description: |
+  maki is a coding agent that works in the terminal with models from several
+  providers. It indexes files to read only the parts it needs, runs subagents
+  and MCP servers, and can be extended with Lua plugins. It needs an account
+  or an API key from a model provider, or a local model.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: agente de programación con IA para la terminal
+homepage: https://maki.sh/
+upstream: tontinton/maki
+license:
+  spdx: MIT
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/tontinton/maki/releases/download/{{tag}}/maki-v{{version}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/tontinton/maki/releases/download/{{tag}}/sha256sums.txt
+  format: sha256sum
+install:
+  - {src: maki, dst: /usr/bin/}
+test:
+  command: maki --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl build so one binary serves every suite; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}
