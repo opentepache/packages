@@ -1,0 +1,405 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: terragrunt
+Source: https://github.com/gruntwork-io/terragrunt
+
+Files: *
+Copyright: 2016-2026 Gruntwork, LLC
+License: MIT
+
+Files: internal/vendored/compress/flate/*
+Copyright: 2009 The Go Authors
+License: BSD-3-Clause
+
+Files: internal/vendored/opentofu/upstream/*
+Copyright: The OpenTofu Authors
+ 2014-2023 HashiCorp, Inc.
+License: MPL-2.0
+
+Files: internal/vendored/opentofu/upstream/ipaddr/*
+Copyright: 2012 The Go Authors
+License: BSD-3-Clause
+
+Files: docs/src/components/vendored/starlight/*
+Copyright: 2023 Astro contributors
+License: MIT
+
+Files: vendor/*
+Copyright: the authors of each Go module (see the license file inside each directory)
+License: Apache-2.0 and BSD-2-Clause and BSD-3-Clause and MIT and MPL-2.0 and OFL-1.1 and Unicode-DFS-2016
+Comment: Go modules pinned by upstream go.sum and verified by debfactory
+ (vendor/modules.txt lists them). By license, as reported by debfactory lock
+ (a module with several licenses appears under each one):
+ .
+ Apache-2.0: cel.dev/expr, cloud.google.com/go, cloud.google.com/go/auth,
+ cloud.google.com/go/auth/oauth2adapt, cloud.google.com/go/compute/metadata,
+ cloud.google.com/go/iam, cloud.google.com/go/kms,
+ cloud.google.com/go/longrunning, cloud.google.com/go/monitoring,
+ cloud.google.com/go/storage,
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric,
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping,
+ github.com/Masterminds/goutils, github.com/agext/levenshtein,
+ github.com/apache/arrow-go/v18, github.com/apparentlymart/go-textseg/v15,
+ github.com/aws/aws-sdk-go-v2,
+ github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream,
+ github.com/aws/aws-sdk-go-v2/config,
+ github.com/aws/aws-sdk-go-v2/credentials,
+ github.com/aws/aws-sdk-go-v2/feature/ec2/imds,
+ github.com/aws/aws-sdk-go-v2/feature/s3/manager,
+ github.com/aws/aws-sdk-go-v2/internal/configsources,
+ github.com/aws/aws-sdk-go-v2/internal/endpoints/v2,
+ github.com/aws/aws-sdk-go-v2/internal/v4a,
+ github.com/aws/aws-sdk-go-v2/service/dynamodb,
+ github.com/aws/aws-sdk-go-v2/service/iam,
+ github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding,
+ github.com/aws/aws-sdk-go-v2/service/internal/checksum,
+ github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery,
+ github.com/aws/aws-sdk-go-v2/service/internal/presigned-url,
+ github.com/aws/aws-sdk-go-v2/service/internal/s3shared,
+ github.com/aws/aws-sdk-go-v2/service/kms,
+ github.com/aws/aws-sdk-go-v2/service/s3,
+ github.com/aws/aws-sdk-go-v2/service/signin,
+ github.com/aws/aws-sdk-go-v2/service/sso,
+ github.com/aws/aws-sdk-go-v2/service/ssooidc,
+ github.com/aws/aws-sdk-go-v2/service/sts, github.com/aws/smithy-go,
+ github.com/cncf/xds/go, github.com/containerd/errdefs,
+ github.com/containerd/errdefs/pkg, github.com/containerd/log,
+ github.com/containerd/platforms, github.com/distribution/reference,
+ github.com/docker/go-connections, github.com/docker/go-units,
+ github.com/ebitengine/purego, github.com/envoyproxy/go-control-plane/envoy,
+ github.com/envoyproxy/protoc-gen-validate, github.com/getsops/gopgagent,
+ github.com/go-jose/go-jose/v4, github.com/go-logr/logr,
+ github.com/go-logr/stdr, github.com/google/flatbuffers,
+ github.com/google/go-jsonnet, github.com/google/s2a-go,
+ github.com/google/shlex, github.com/googleapis/enterprise-certificate-proxy,
+ github.com/huaweicloud/huaweicloud-sdk-go-v3, github.com/klauspost/compress,
+ github.com/kylelemons/godebug, github.com/moby/docker-image-spec,
+ github.com/moby/go-archive, github.com/moby/moby/api,
+ github.com/moby/moby/client, github.com/moby/patternmatcher,
+ github.com/moby/sys/sequential, github.com/moby/sys/user,
+ github.com/moby/sys/userns, github.com/moby/term,
+ github.com/modelcontextprotocol/go-sdk, github.com/modern-go/concurrent,
+ github.com/modern-go/reflect2, github.com/oklog/run,
+ github.com/opencontainers/go-digest, github.com/opencontainers/image-spec,
+ github.com/pb33f/ordered-map/v2, github.com/spf13/afero,
+ github.com/spiffe/go-spiffe/v2, github.com/tjfoc/gmsm,
+ github.com/tklauser/numcpus, github.com/xeipuuv/gojsonpointer,
+ github.com/xeipuuv/gojsonreference, github.com/xeipuuv/gojsonschema,
+ github.com/zclconf/go-cty-yaml, go.mongodb.org/mongo-driver,
+ go.opentelemetry.io/auto/sdk, go.opentelemetry.io/contrib/bridges/otellogrus,
+ go.opentelemetry.io/contrib/detectors/gcp,
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc,
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp,
+ go.opentelemetry.io/otel,
+ go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc,
+ go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp,
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc,
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp,
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace,
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc,
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp,
+ go.opentelemetry.io/otel/exporters/stdout/stdoutlog,
+ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric,
+ go.opentelemetry.io/otel/exporters/stdout/stdouttrace,
+ go.opentelemetry.io/otel/log, go.opentelemetry.io/otel/metric,
+ go.opentelemetry.io/otel/sdk, go.opentelemetry.io/otel/sdk/log,
+ go.opentelemetry.io/otel/sdk/metric, go.opentelemetry.io/otel/trace,
+ go.opentelemetry.io/proto/otlp, go.uber.org/mock, go.yaml.in/yaml/v2,
+ go.yaml.in/yaml/v3, go.yaml.in/yaml/v4, google.golang.org/genproto,
+ google.golang.org/genproto/googleapis/api,
+ google.golang.org/genproto/googleapis/rpc, google.golang.org/grpc,
+ gopkg.in/ini.v1, gopkg.in/yaml.v3, oras.land/oras-go/v2, sigs.k8s.io/yaml.
+ .
+ BSD-2-Clause: github.com/gitsight/go-vcsurl,
+ github.com/huaweicloud/huaweicloud-sdk-go-v3,
+ github.com/magiconair/properties, github.com/pkg/browser,
+ github.com/pkg/errors, github.com/russross/blackfriday/v2,
+ github.com/zeebo/xxh3.
+ .
+ BSD-3-Clause: dario.cat/mergo, filippo.io/age, filippo.io/edwards25519,
+ filippo.io/hpke, github.com/ProtonMail/go-crypto,
+ github.com/apache/arrow-go/v18, github.com/atotto/clipboard,
+ github.com/bahlo/generic-list-go, github.com/cloudflare/circl,
+ github.com/gliderlabs/ssh, github.com/gofrs/flock,
+ github.com/golang/protobuf, github.com/google/go-cmp, github.com/google/uuid,
+ github.com/googleapis/gax-go/v2, github.com/gorilla/css,
+ github.com/grpc-ecosystem/grpc-gateway/v2,
+ github.com/huaweicloud/huaweicloud-sdk-go-v3, github.com/klauspost/compress,
+ github.com/lufia/plan9stats, github.com/microcosm-cc/bluemonday,
+ github.com/pierrec/lz4/v4, github.com/planetscale/vtprotobuf,
+ github.com/rogpeppe/go-internal, github.com/shirou/gopsutil/v4,
+ github.com/tklauser/go-sysconf, github.com/ulikunitz/xz,
+ github.com/yosida95/uritemplate/v3,
+ go.opentelemetry.io/contrib/bridges/otellogrus,
+ go.opentelemetry.io/contrib/detectors/gcp,
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc,
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp,
+ go.opentelemetry.io/otel,
+ go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc,
+ go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp,
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc,
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp,
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace,
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc,
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp,
+ go.opentelemetry.io/otel/exporters/stdout/stdoutlog,
+ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric,
+ go.opentelemetry.io/otel/exporters/stdout/stdouttrace,
+ go.opentelemetry.io/otel/log, go.opentelemetry.io/otel/metric,
+ go.opentelemetry.io/otel/sdk, go.opentelemetry.io/otel/sdk/log,
+ go.opentelemetry.io/otel/sdk/metric, go.opentelemetry.io/otel/trace,
+ golang.org/x/crypto, golang.org/x/exp, golang.org/x/mod, golang.org/x/net,
+ golang.org/x/oauth2, golang.org/x/sync, golang.org/x/sys, golang.org/x/term,
+ golang.org/x/text, golang.org/x/time, golang.org/x/tools,
+ google.golang.org/api, google.golang.org/protobuf, sigs.k8s.io/yaml.
+ .
+ MIT: charm.land/bubbles/v2, charm.land/bubbletea/v2, charm.land/glamour/v2,
+ charm.land/lipgloss/v2, github.com/AlecAivazis/survey/v2,
+ github.com/Azure/azure-sdk-for-go/sdk/azcore,
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity,
+ github.com/Azure/azure-sdk-for-go/sdk/internal,
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/authorization/armauthorization/v2,
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resources/armresources,
+ github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storage/armstorage,
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys,
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal,
+ github.com/Azure/azure-sdk-for-go/sdk/storage/azblob,
+ github.com/Azure/azure-sdk-for-go/sdk/storage/internal,
+ github.com/Azure/go-ansiterm,
+ github.com/AzureAD/microsoft-authentication-library-for-go,
+ github.com/Masterminds/semver/v3, github.com/Masterminds/sprig/v3,
+ github.com/Microsoft/go-winio, github.com/alecthomas/chroma/v2,
+ github.com/anmitsu/go-shlex, github.com/apparentlymart/go-cidr,
+ github.com/apparentlymart/go-textseg/v15,
+ github.com/apparentlymart/go-textseg/v17,
+ github.com/apparentlymart/go-versions, github.com/asaskevich/govalidator,
+ github.com/aymerick/douceur, github.com/bgentry/go-netrc,
+ github.com/blang/semver, github.com/bmatcuk/doublestar/v4,
+ github.com/buger/jsonparser, github.com/cenkalti/backoff/v4,
+ github.com/cenkalti/backoff/v5, github.com/cespare/xxhash/v2,
+ github.com/charlievieth/fastwalk, github.com/charmbracelet/colorprofile,
+ github.com/charmbracelet/ultraviolet, github.com/charmbracelet/x/ansi,
+ github.com/charmbracelet/x/exp/slice, github.com/charmbracelet/x/term,
+ github.com/charmbracelet/x/termios, github.com/charmbracelet/x/windows,
+ github.com/clipperhouse/displaywidth, github.com/clipperhouse/uax29/v2,
+ github.com/cpuguy83/dockercfg, github.com/cpuguy83/go-md2man/v2,
+ github.com/creack/pty, github.com/dlclark/regexp2/v2, github.com/fatih/color,
+ github.com/felixge/httpsnoop, github.com/gabriel-vasile/mimetype,
+ github.com/go-ole/go-ole, github.com/go-ozzo/ozzo-validation,
+ github.com/go-viper/mapstructure/v2, github.com/gobwas/glob,
+ github.com/goccy/go-json, github.com/goccy/go-yaml,
+ github.com/golang-jwt/jwt/v5, github.com/google/jsonschema-go,
+ github.com/goware/prefixer, github.com/hashicorp/go-hclog,
+ github.com/huandu/xstrings, github.com/invopop/jsonschema,
+ github.com/json-iterator/go, github.com/kballard/go-shellquote,
+ github.com/klauspost/compress, github.com/klauspost/cpuid/v2,
+ github.com/lib/pq, github.com/lucasb-eyer/go-colorful,
+ github.com/mattn/go-colorable, github.com/mattn/go-isatty,
+ github.com/mattn/go-runewidth, github.com/mattn/go-shellwords,
+ github.com/mattn/go-zglob, github.com/mgutz/ansi,
+ github.com/mitchellh/copystructure, github.com/mitchellh/go-homedir,
+ github.com/mitchellh/go-testing-interface, github.com/mitchellh/go-wordwrap,
+ github.com/mitchellh/mapstructure, github.com/mitchellh/reflectwalk,
+ github.com/modelcontextprotocol/go-sdk, github.com/muesli/cancelreader,
+ github.com/posener/complete, github.com/power-devops/perfstat,
+ github.com/rivo/uniseg, github.com/ryanuber/go-glob, github.com/sahilm/fuzzy,
+ github.com/segmentio/asm, github.com/segmentio/encoding,
+ github.com/shopspring/decimal, github.com/sirupsen/logrus,
+ github.com/spf13/cast, github.com/stretchr/testify,
+ github.com/testcontainers/testcontainers-go, github.com/urfave/cli,
+ github.com/urfave/cli/v2, github.com/xo/terminfo, github.com/xrash/smetrics,
+ github.com/yuin/goldmark, github.com/yuin/goldmark-emoji,
+ github.com/yusufpapurcu/wmi, github.com/zclconf/go-cty,
+ github.com/zclconf/go-cty-yaml, go.yaml.in/yaml/v2, go.yaml.in/yaml/v3,
+ gopkg.in/yaml.v3, sigs.k8s.io/yaml.
+ .
+ MPL-2.0: github.com/getsops/sops/v3, github.com/gruntwork-io/boilerplate,
+ github.com/gruntwork-io/terragrunt-engine-go,
+ github.com/hashicorp/aws-sdk-go-base/v2, github.com/hashicorp/errwrap,
+ github.com/hashicorp/go-cleanhttp, github.com/hashicorp/go-getter,
+ github.com/hashicorp/go-getter/gcs/v2, github.com/hashicorp/go-getter/s3/v2,
+ github.com/hashicorp/go-getter/v2, github.com/hashicorp/go-multierror,
+ github.com/hashicorp/go-plugin, github.com/hashicorp/go-retryablehttp,
+ github.com/hashicorp/go-rootcerts, github.com/hashicorp/go-safetemp,
+ github.com/hashicorp/go-secure-stdlib/parseutil,
+ github.com/hashicorp/go-secure-stdlib/strutil,
+ github.com/hashicorp/go-sockaddr, github.com/hashicorp/go-uuid,
+ github.com/hashicorp/go-version, github.com/hashicorp/hcl,
+ github.com/hashicorp/hcl/v2, github.com/hashicorp/terraform-svchost,
+ github.com/hashicorp/vault/api, github.com/hashicorp/yamux.
+ .
+ OFL-1.1: github.com/alecthomas/chroma/v2.
+ .
+ Unicode-DFS-2016: github.com/apparentlymart/go-textseg/v15.
+
+License: Apache-2.0
+ On Debian systems, the full text of the Apache License, Version 2.0 can be
+ found in /usr/share/common-licenses/Apache-2.0.
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ 3. Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from this
+    software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+License: MPL-2.0
+ On Debian systems, the full text of the Mozilla Public License, Version 2.0
+ can be found in /usr/share/common-licenses/MPL-2.0.
+
+License: OFL-1.1
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ -----------------------------------------------------------
+ .
+ PREAMBLE
+ The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ "Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ This license becomes null and void if any of the above conditions are not met.
+ .
+ DISCLAIMER
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: Unicode-DFS-2016
+ Unicode Data Files include all data files under the directories
+ http://www.unicode.org/Public/, http://www.unicode.org/reports/,
+ http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and
+ http://www.unicode.org/utility/trac/browser/.
+ .
+ Unicode Data Files do not include PDF online code charts under the
+ directory http://www.unicode.org/Public/.
+ .
+ Software includes any source code published in the Unicode Standard
+ or under the directories
+ http://www.unicode.org/Public/, http://www.unicode.org/reports/,
+ http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and
+ http://www.unicode.org/utility/trac/browser/.
+ .
+ NOTICE TO USER: Carefully read the following legal agreement.
+ BY DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING UNICODE INC.'S
+ DATA FILES ("DATA FILES"), AND/OR SOFTWARE ("SOFTWARE"),
+ YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+ TERMS AND CONDITIONS OF THIS AGREEMENT.
+ IF YOU DO NOT AGREE, DO NOT DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE
+ THE DATA FILES OR SOFTWARE.
+ .
+ COPYRIGHT AND PERMISSION NOTICE
+ .
+ Copyright © 1991-2017 Unicode, Inc. All rights reserved.
+ Distributed under the Terms of Use in http://www.unicode.org/copyright.html.
+ .
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of the Unicode data files and any associated documentation
+ (the "Data Files") or Unicode software and any associated documentation
+ (the "Software") to deal in the Data Files or Software
+ without restriction, including without limitation the rights to use,
+ copy, modify, merge, publish, distribute, and/or sell copies of
+ the Data Files or Software, and to permit persons to whom the Data Files
+ or Software are furnished to do so, provided that either
+ (a) this copyright and permission notice appear with all copies
+ of the Data Files or Software, or
+ (b) this copyright and permission notice appear in associated
+ Documentation.
+ .
+ THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT OF THIRD PARTY RIGHTS.
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
+ NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
+ DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+ DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+ PERFORMANCE OF THE DATA FILES OR SOFTWARE.
+ .
+ Except as contained in this notice, the name of a copyright holder
+ shall not be used in advertising or otherwise to promote the sale,
+ use or other dealings in these Data Files or Software without prior
+ written authorization of the copyright holder.

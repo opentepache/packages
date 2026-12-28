@@ -1,0 +1,16 @@
+Source: ctlptl
+Section: admin
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://ctlptl.dev/
+
+Package: ctlptl
+Architecture: any
+Depends: ${misc:Depends}
+Description: declarative setup of local Kubernetes clusters
+ ctlptl creates and deletes local Kubernetes clusters from a YAML file and
+ connects them to a local image registry. It drives kind, k3d, minikube or
+ Docker Desktop, which are not part of this package.

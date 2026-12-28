@@ -1,0 +1,17 @@
+Source: terragrunt
+Section: admin
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://terragrunt.com/
+
+Package: terragrunt
+Architecture: any
+Depends: ${misc:Depends}
+Description: orchestrator for OpenTofu and Terraform configurations
+ Terragrunt runs OpenTofu or Terraform with less repeated configuration:
+ it shares backends, providers and inputs among modules, manages the
+ dependencies between them, and applies many modules with one command. It
+ needs OpenTofu or Terraform, which are not part of this package.

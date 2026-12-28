@@ -1,0 +1,59 @@
+schema: 1
+name: terragrunt
+version: 1.2.4
+revision: 1
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (December 2026) is built with Go 1.27.4, whose standard library has known
+  vulnerabilities reachable from terragrunt (govulncheck). Building the same source with a current Go
+  toolchain fixes them.
+summary: orchestrator for OpenTofu and Terraform configurations
+categories: [system]
+description: |
+  Terragrunt runs OpenTofu or Terraform with less repeated configuration:
+  it shares backends, providers and inputs among modules, manages the
+  dependencies between them, and applies many modules with one command. It
+  needs OpenTofu or Terraform, which are not part of this package.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: orquestador para configuraciones de OpenTofu y Terraform
+section: admin
+homepage: https://terragrunt.com/
+upstream: gruntwork-io/terragrunt
+license:
+  spdx: MIT
+  file: {archive: "terragrunt-{{version}}/LICENSE.txt"}
+license_exceptions:
+  - dependency: github.com/apparentlymart/go-textseg/v15
+    licenses: [Unicode-DFS-2016]
+    reason: MIT code with tables generated from the Unicode character database, under the Unicode data files license; approved by the OSI and accepted in Debian main
+  # La CC-BY-SA-4.0 (LICENSE.docs) solo cubre README.md y CONTRIBUTING.md, que
+  # go mod vendor no copia.
+  - dependency: github.com/opencontainers/go-digest
+    licenses: [Apache-2.0]
+    file: LICENSE
+    reason: code is Apache-2.0; LICENSE.docs (CC-BY-SA-4.0) covers only README.md and CONTRIBUTING.md, which are not in vendor/
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+source:
+  url: https://github.com/gruntwork-io/terragrunt/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# terragrunt firma los checksums de sus binarios, no el fuente.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
+test:
+  command: terragrunt --version
