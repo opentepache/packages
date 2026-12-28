@@ -1,0 +1,42 @@
+#!/usr/bin/make -f
+# Builds with the official Rust toolchain that debfactory puts in PATH
+# (debian/upstream/toolchain) and the crates of the .orig-cargo-vendor component
+# (extracted into cargo-vendor/; vendor/ is upstream code), without network access. debian/upstream/cargo.mk
+# and cargo-config.toml come from debfactory lock.
+include /usr/share/dpkg/pkg-info.mk
+include debian/upstream/cargo.mk
+
+export CARGO_HOME := $(CURDIR)/debian/.cargo-home
+export RUSTFLAGS := --remap-path-prefix=$(CURDIR)=/build
+# System SQLite and zstd.
+export ZSTD_SYS_USE_PKG_CONFIG := 1
+export LIBSQLITE3_SYS_USE_PKG_CONFIG := 1
+
+CARGO := cargo build --frozen --offline --release \
+  --config debian/upstream/cargo-config.toml --target-dir _build
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(CARGO) $(CARGO_BUILD_ATUIN)
+
+override_dh_auto_install:
+	install -D -m 0755 _build/release/atuin debian/atuin/usr/bin/atuin
+	for s in bash zsh fish; do _build/release/atuin gen-completions --shell $$s --out-dir debian/.comp; done
+	install -D -m 0644 debian/.comp/atuin.bash debian/atuin/usr/share/bash-completion/completions/atuin
+	install -D -m 0644 debian/.comp/_atuin debian/atuin/usr/share/zsh/vendor-completions/_atuin
+	install -D -m 0644 debian/.comp/atuin.fish debian/atuin/usr/share/fish/vendor_completions.d/atuin.fish
+
+# Upstream tests need a database and network access.
+override_dh_auto_test:
+
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/.cargo-home debian/.comp _build
+
+# dh_clean removes *.orig files; cargo vendor leaves a Cargo.toml.orig in
+# each crate and its .cargo-checksum.json requires it.
+override_dh_clean:
+	dh_clean -Xvendor/

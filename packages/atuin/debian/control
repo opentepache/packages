@@ -1,0 +1,21 @@
+Source: atuin
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13),
+               pkg-config,
+               libzstd-dev,
+               libssl-dev,
+               libsqlite3-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://atuin.sh
+
+Package: atuin
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: shell history in a searchable database with optional sync
+ Atuin replaces the shell history with a SQLite database that records the
+ directory, exit status and duration of each command, with a full-screen
+ search and optional end-to-end encrypted sync between machines. Enable it
+ with eval "$(atuin init bash)" (or zsh, fish).
