@@ -1,0 +1,48 @@
+schema: 1
+name: vegeta
+version: 12.13.0
+revision: 1
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (October 2025) is built with Go 1.22.12, whose standard library has
+  known vulnerabilities reachable from vegeta (govulncheck). Building the same source with a
+  current Go toolchain fixes them.
+summary: HTTP load testing tool
+categories: [web, programming]
+description: |
+  vegeta sends requests to an HTTP service at a constant rate and measures
+  latency, throughput and errors. Its results can be combined and shown as
+  text, JSON, histograms or an HTML plot.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: pruebas de carga para servicios HTTP
+section: net
+homepage: https://github.com/tsenart/vegeta
+upstream: tsenart/vegeta
+license:
+  spdx: MIT
+  file: {archive: "vegeta-{{version}}/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+source:
+  url: https://github.com/tsenart/vegeta/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# vegeta no firma el fuente de sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
+test:
+  command: vegeta -version

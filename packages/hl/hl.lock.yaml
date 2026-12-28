@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.36.8:
+    source_date_epoch: 1797362416
+    license_sha256: 3139ff19350b00406c7aca8ab373bb2dd3367d1b7631a280d261093b46f20b86
+    artifacts:
+      amd64: 15d4daf92b9e8b21ca7b98e0551937b41ce2dd97588532acb4e05fd88c0cd782
+      arm64: 9bccbc82268cd3f184e1f0ecf1411f8ea7dcbf25f5941322890fed9f9aeb369c
+    provenance:
+      https://github.com/pamburus/hl/releases/download/v0.36.8/hl-linux-arm64-musl.tar.gz: verified
+      https://github.com/pamburus/hl/releases/download/v0.36.8/hl-linux-x86_64-musl.tar.gz: verified
