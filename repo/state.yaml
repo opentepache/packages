@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 57
+serial: 58
 packages:
   act:
     - version: 0.2.99-0~tepache1
@@ -734,6 +734,20 @@ packages:
           buildinfo:
             amd64: fa24d4d5cd5ac5876eecfa32382d4721d5971afd622bed46b62e189ffed41e21
             arm64: 8ce9a747063f39f19ba8e3c60d81755be5b2b6bae60d22552f172cd4692a505a
+  llmfit:
+    - version: 1.1.28-0~tepache1
+      published: 2026-12-28T12:27:47Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 8ac0558a14abded1e690f9b66301b3b4f3c3b47f7effae7fa1586f26183c8bd5
+        arm64: ea366a30a294b3820b27adae30e3be0b0c2f89a19a87254a19c39fa9e63d4a9a
+  maki:
+    - version: 0.8.3-0~tepache1
+      published: 2026-12-28T12:27:47Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: f022424c0ded00236d8569dd5c0b2fca3a09eefa108f4f025b3eb2548cacd332
+        arm64: b83809044297e187b88917ac40b5b1d3a241de00e441a46f868854eed6a078c1
   neovim:
     - version: 0.13.0-0~tepache1
       published: 2026-12-12T03:27:06Z
@@ -767,6 +781,13 @@ packages:
       debs:
         amd64: 2a9728f0273405da7d55f4354d88de0f97bd1ba934537de2d53210b125c68d9f
         arm64: b4c0f0c2aa5f21c754f63565ad56e00212b96e088b4211fff3d13812ff412736
+  rtk-oss:
+    - version: 1.4.0-0~tepache1
+      published: 2026-12-28T12:27:47Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: a433386c22c757c38bbab74c99e7c0850b3f9bc6b9cdf5e8e9c8866f7fa35159
+        arm64: eba14d42c4dcf75a77f25c4e2b865d11f5fc730fd8ea2918cea4ddf40c71eaea
   ruff:
     - version: 0.17.8-0~tepache1
       published: 2026-12-24T07:18:49Z
@@ -1056,6 +1077,13 @@ packages:
       debs:
         amd64: d1867c645f3906d77f8f7c2278ed9c5eba4b774349d40c6bbc3e1d9ece6f64eb
         arm64: c328b9750726ddc6a10cc62eaa95d001e3077707756de723da0e9d8268a0df98
+  zizmor:
+    - version: 1.33.1-0~tepache1
+      published: 2026-12-28T12:27:47Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 9ea1f0d8dee01a23cd7b679309bf629b51b3fa02682126c91be2b9acaec42305
+        arm64: 6e2c0cb4afd3165e9c5ffed32a11d65dd75cbb38ad25d41dfcde078ce18ac0a8
   zls:
     - version: 0.17.1-0~tepache1
       published: 2026-12-24T06:42:43Z
