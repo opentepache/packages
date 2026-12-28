@@ -1,0 +1,48 @@
+schema: 1
+name: grpcurl
+version: 1.9.4
+revision: 1
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (August 2026) is built with Go 1.25.0, whose standard library has
+  known vulnerabilities reachable from grpcurl (govulncheck). Building the same source with a
+  current Go toolchain fixes them.
+summary: command line client for gRPC servers
+categories: [web, programming]
+description: |
+  grpcurl calls gRPC services from the terminal, like curl does for HTTP. It
+  accepts and prints messages as JSON, and learns the available services from
+  server reflection, proto files or compiled descriptors.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: cliente de gRPC para la terminal
+section: net
+homepage: https://github.com/fullstorydev/grpcurl
+upstream: fullstorydev/grpcurl
+license:
+  spdx: MIT
+  file: {archive: "grpcurl-{{version}}/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+source:
+  url: https://github.com/fullstorydev/grpcurl/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# grpcurl no firma el fuente de sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
+test:
+  command: grpcurl --version

@@ -1,0 +1,39 @@
+schema: 1
+name: herdr
+version: 0.9.5
+revision: 1
+level: 1
+summary: terminal workspace manager for AI coding agents
+categories: [terminal, programming]
+description: |
+  herdr runs several coding agents in terminal panes, tabs and workspaces, and
+  shows which ones are working, waiting or done. Sessions survive when the
+  terminal closes, and can also run on remote machines over SSH. The agents
+  are not part of this package. Update it with APT, not with herdr update.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: organiza agentes de programación en la terminal
+homepage: https://herdr.dev/
+upstream: herdrdev/herdr
+license:
+  spdx: Apache-2.0
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream no publica checksums; cubre cada archivo la atestación de release
+# que GitHub firma (release inmutable), y lock la deja exigida.
+artifact:
+  url: https://github.com/herdrdev/herdr/releases/download/{{tag}}/herdr-linux-{{arch}}
+  format: binary
+install:
+  - {src: herdr, dst: /usr/bin/, mode: "0755"}
+completions:
+  bash: {generate: herdr completion bash}
+  zsh: {generate: herdr completion zsh}
+  fish: {generate: herdr completion fish}
+test:
+  command: herdr --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.9.5:
+    source_date_epoch: 1791994048
+    license_sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    artifacts:
+      amd64: 14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d
+      arm64: 17d7536f2da50859523680ef279dffcac8e4a235f4e46fe8da6c2ec44141897c
+    provenance:
+      https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-aarch64: verified
+      https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64: verified

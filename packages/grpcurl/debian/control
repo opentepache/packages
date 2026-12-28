@@ -1,0 +1,16 @@
+Source: grpcurl
+Section: net
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/fullstorydev/grpcurl
+
+Package: grpcurl
+Architecture: any
+Depends: ${misc:Depends}
+Description: command line client for gRPC servers
+ grpcurl calls gRPC services from the terminal, like curl does for HTTP. It
+ accepts and prints messages as JSON, and learns the available services from
+ server reflection, proto files or compiled descriptors.
