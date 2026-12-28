@@ -1,0 +1,17 @@
+Source: osv-scanner
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://google.github.io/osv-scanner/
+
+Package: osv-scanner
+Architecture: any
+Depends: ${misc:Depends}
+Description: vulnerability scanner for project dependencies
+ OSV-Scanner reads lockfiles, SBOMs, source trees and container images and
+ checks their dependencies against the OSV.dev database of known
+ vulnerabilities. It can suggest upgrades that fix them and report the
+ licenses of the dependencies.
