@@ -1,0 +1,41 @@
+schema: 1
+name: rustic
+version: 0.12.0
+revision: 1
+level: 1
+summary: fast, encrypted and deduplicated backups
+categories: [system]
+description: |
+  rustic makes encrypted, deduplicated backups to local disks, SFTP, S3 and
+  many other services. It reads and writes the repository format of restic,
+  is configured with profiles in TOML files, and can restore interrupted jobs.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: copias de seguridad rápidas, cifradas y sin duplicados
+homepage: https://rustic.cli.rs/
+upstream: rustic-rs/rustic
+license:
+  spdx: Apache-2.0 OR MIT
+  file: {repo: LICENSE-MIT}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/rustic-rs/rustic/releases/download/{{tag}}/rustic-{{tag}}-{{arch}}-unknown-linux-musl.tar.gz
+  format: tar.gz
+# Llave de minisign que upstream publica en su Cargo.toml
+# (package.metadata.binstall.signing).
+signing:
+  minisign:
+    key: RWSWSCEJEEacVeCy0va71hlrVtiW8YzMzOyJeso0Bfy/ZXq5OryWi/8T
+    file: https://github.com/rustic-rs/rustic/releases/download/{{tag}}/rustic-{{tag}}-{{arch}}-unknown-linux-musl.tar.gz.sig
+install:
+  - {src: rustic, dst: /usr/bin/}
+completions:
+  bash: {generate: rustic completions bash}
+  zsh: {generate: rustic completions zsh}
+  fish: {generate: rustic completions fish}
+test:
+  command: rustic --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}

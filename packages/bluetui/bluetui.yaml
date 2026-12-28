@@ -1,0 +1,33 @@
+schema: 1
+name: bluetui
+version: 0.8.3
+revision: 1
+level: 1
+summary: terminal user interface to manage Bluetooth
+categories: [tui, system]
+description: |
+  bluetui finds, pairs, connects and removes Bluetooth devices from the
+  terminal, and turns adapters on and off. It talks to the BlueZ service.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestiona el Bluetooth desde la terminal
+homepage: https://github.com/pythops/bluetui
+upstream: pythops/bluetui
+license:
+  spdx: GPL-3.0-only
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream no publica checksums ni atestaciones: el sha256 queda en el
+# lockfile la primera vez (constitución III).
+artifact:
+  url: https://github.com/pythops/bluetui/releases/download/{{tag}}/bluetui-{{arch}}-linux-musl
+  format: binary
+install:
+  - {src: bluetui, dst: /usr/bin/, mode: "0755"}
+depends: [bluez]
+test:
+  command: bluetui --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}

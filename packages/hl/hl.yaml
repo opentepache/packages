@@ -1,0 +1,44 @@
+schema: 1
+name: hl
+version: 0.36.8
+revision: 1
+level: 1
+summary: fast viewer for JSON and logfmt logs
+categories: [terminal, programming]
+description: |
+  hl turns logs in JSON or logfmt format into coloured, readable lines. It
+  filters by level, field, time range or query, sorts the messages of several
+  files by time, follows files as they grow, and reads compressed logs.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: visor rápido de logs JSON y logfmt
+homepage: https://github.com/pamburus/hl
+upstream: pamburus/hl
+license:
+  spdx: MIT
+  file: {repo: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: arm64}
+# Upstream no publica checksums; cubre cada archivo la atestación de release
+# que GitHub firma (release inmutable), y lock la deja exigida.
+artifact:
+  url: https://github.com/pamburus/hl/releases/download/{{tag}}/hl-linux-{{arch}}-musl.tar.gz
+  format: tar.gz
+install:
+  - {src: hl, dst: /usr/bin/}
+completions:
+  bash: {generate: hl --shell-completions bash}
+  zsh: {generate: hl --shell-completions zsh}
+  fish: {generate: hl --shell-completions fish}
+test:
+  command: hl --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static build so one binary serves every suite; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}
+lintian_false_positives:
+  - tag: embedded-library
+    path: /usr/bin/hl
+    context: libyaml
+    reason: lintian matches the libyaml error messages, but hl has no copy of the C libyaml.
+    evidence: Cargo.lock of v0.36.8 parses YAML with yaml-rust2 (a pure Rust reimplementation that reuses the libyaml messages) and yaml-peg (pure Rust), and has no libyaml, libyaml-rs, libyaml-sys or unsafe-libyaml crate.

@@ -1,0 +1,16 @@
+Source: vegeta
+Section: net
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/tsenart/vegeta
+
+Package: vegeta
+Architecture: any
+Depends: ${misc:Depends}
+Description: HTTP load testing tool
+ vegeta sends requests to an HTTP service at a constant rate and measures
+ latency, throughput and errors. Its results can be combined and shown as
+ text, JSON, histograms or an HTML plot.

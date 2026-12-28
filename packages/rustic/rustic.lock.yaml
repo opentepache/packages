@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.12.0:
+    source_date_epoch: 1794958489
+    license_sha256: 18c5d5d24502c109cd5f1399a71f5513465020092255a6489f87853e4c6820fb
+    artifacts:
+      amd64: c7dc0772bb6e81f9acdcd7c2642c076c99455b20e3a57b2dfc1b7caee0035184
+      arm64: 192d0701216edecba4d523b5ce0e1183b3904140791789ee4974bf70b41b483b
+    signatures:
+      https://github.com/rustic-rs/rustic/releases/download/v0.12.0/rustic-v0.12.0-aarch64-unknown-linux-musl.tar.gz.sig: a465536dadbc059c4c9f729863085496538b03dee3350752d0bda329f1ccc011
+      https://github.com/rustic-rs/rustic/releases/download/v0.12.0/rustic-v0.12.0-x86_64-unknown-linux-musl.tar.gz.sig: 9fb126c690a5a770b2a952a7475244835da789268fb86333a9bb10bc4e9f461b
