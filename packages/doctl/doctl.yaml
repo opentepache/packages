@@ -1,0 +1,55 @@
+schema: 1
+name: doctl
+version: 2.20.0
+revision: 1
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (December 2026) is built with Go 1.26.10, whose standard library has
+  known vulnerabilities reachable from doctl (govulncheck). Building the same source with a
+  current Go toolchain fixes them.
+summary: command line client for the DigitalOcean API
+categories: [system]
+description: |
+  doctl manages DigitalOcean resources from the terminal: Droplets, Kubernetes
+  clusters, databases, apps, domains, volumes and others. It needs a
+  DigitalOcean account and an API token.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: cliente de DigitalOcean para la terminal
+section: admin
+homepage: https://docs.digitalocean.com/reference/doctl/
+upstream: digitalocean/doctl
+license:
+  spdx: Apache-2.0
+  file: {archive: "doctl-{{version}}/LICENSE.txt"}
+license_exceptions:
+  # La CC-BY-SA-4.0 (LICENSE.docs) solo cubre README.md y CONTRIBUTING.md, que
+  # go mod vendor no copia.
+  - dependency: github.com/opencontainers/go-digest
+    licenses: [Apache-2.0]
+    file: LICENSE
+    reason: code is Apache-2.0; LICENSE.docs (CC-BY-SA-4.0) covers only README.md and CONTRIBUTING.md, which are not in vendor/
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+source:
+  url: https://github.com/digitalocean/doctl/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# doctl no firma el fuente de sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
+test:
+  command: doctl version

@@ -52,3 +52,6 @@ exception_only:
   # 2026-12-26: xxhash-rust (atuin). BSL-1.0 es permisiva; la aprueban la OSI y la FSF y está en
   # Debian main.
   - BSL-1.0
+  # 2026-12-28, decisión del mantenedor: tablas de Unicode que incluye go-textseg (terragrunt y
+  # terraform-docs). Es la versión anterior de Unicode-3.0; libre según la OSI y en Debian main.
+  - Unicode-DFS-2016

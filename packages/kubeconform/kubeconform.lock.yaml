@@ -1,0 +1,55 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.8.0:
+    source_date_epoch: 1780603739
+    license_sha256: 1294f9be73faeda3987cb554c1597f599641eebdcd4d4fa88f97bdb6241be275
+    source_sha256: c345de9c3207f2d24628c64fe3cb9bed55c4248b12c181efe81ee907d6c994f2
+    toolchain:
+      amd64: 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+      arm64: 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
+    deps:
+      - name: github.com/hashicorp/go-cleanhttp
+        version: v0.5.2
+        url: https://proxy.golang.org/github.com/hashicorp/go-cleanhttp/@v/v0.5.2.zip
+        hash: h1:035FKYIWjmULyFRBKPs8TBQoi0x6d9G4xc9neXJWAZQ=
+        sha256: e9f3dcfcb33172ba499b4f8e888169252d7f1e072082182124a6e2053523f7df
+      - name: k8s.io/utils
+        version: v0.0.0-20260210185600-b8788abfbbc2
+        url: https://proxy.golang.org/k8s.io/utils/@v/v0.0.0-20260210185600-b8788abfbbc2.zip
+        hash: h1:AZYQSJemyQB5eRxqcPky+/7EdBj0xi3g0ZcxxJ7vbWU=
+        sha256: 4a6e86eb266821be9840c95c0ef3a00441a436c1406d6d48dcc5ca928e7e37e3
+      - name: golang.org/x/text
+        version: v0.37.0
+        url: https://proxy.golang.org/golang.org/x/text/@v/v0.37.0.zip
+        hash: h1:Cqjiwd9eSg8e0QAkyCaQTNHFIIzWtidPahFWR83rTrc=
+        sha256: b8d475c17835ab602b91f1147684ceb5dbf4060e72e5dfb2e0e33efc9312a982
+      - name: sigs.k8s.io/yaml
+        version: v1.6.0
+        url: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.zip
+        hash: h1:G8fkbMSAFqgEFgh4b1wmtzDnioxFCUgTZhlbj5P9QYs=
+        sha256: cf88648a471581817b00a42ee8d24fd73eb0e3503998cf46d8e63787e11e5052
+      - name: github.com/santhosh-tekuri/jsonschema/v6
+        version: v6.0.2
+        url: https://proxy.golang.org/github.com/santhosh-tekuri/jsonschema/v6/@v/v6.0.2.zip
+        hash: h1:KRzFb2m7YtdldCEkzs6KqmJw4nqEVZGK7IN2kJkjTuQ=
+        sha256: fe5eb88614e560d2072d1f95708ac217b6cb047789531ad633114ec277338635
+      - name: k8s.io/kube-openapi
+        version: v0.0.0-20260603220949-865597e52e25
+        url: https://proxy.golang.org/k8s.io/kube-openapi/@v/v0.0.0-20260603220949-865597e52e25.zip
+        hash: h1:mPMaPMpBij2V1Wv/fR+HW124vVGXXvOSS9ver/9yjWs=
+        sha256: ea597ba1a0b86d1a05f32176abe19579588f6fc502c5881e782abdefa18ce355
+      - name: go.yaml.in/yaml/v2
+        version: v2.4.4
+        url: https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.4.zip
+        hash: h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+        sha256: 1b98a6a498cf255c5f2982d32c74633bc7969770957e98103ac1e14345aa4576
+      - name: github.com/hashicorp/go-retryablehttp
+        version: v0.7.8
+        url: https://proxy.golang.org/github.com/hashicorp/go-retryablehttp/@v/v0.7.8.zip
+        hash: h1:ylXZWnqa7Lhqpk0L1P1LzDtGcCR0rPVUrx/c8Unxc48=
+        sha256: 9e2c175e4af37cdfeba28ed89250ad1fd691eda0fab167fafa9928222646b71e
+    vendor_sha256: fb5bf2b57b6d8f39e51faeee5fe6100ed88e03350b002c78b90121f416a794a6
+    signatures:
+      https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz.asc: 023d73946d665cfbb8b175dc08c61860b0792161f60a4f5c78a156e6f95d15d8
+      https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz.asc: 7f4b4c491c18c41984472a57de058738066911faebd76aa70c5f8e73c0b3d6d1

@@ -1,0 +1,17 @@
+Source: kubeconform
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/yannh/kubeconform
+
+Package: kubeconform
+Architecture: any
+Depends: ${misc:Depends}
+Description: fast validator for Kubernetes manifests
+ kubeconform checks Kubernetes manifests against the JSON schemas of a given
+ Kubernetes version, including custom resources. It validates many files in
+ parallel and prints text, JSON, JUnit or TAP, so it fits in CI. It downloads
+ the schemas from the network unless a local copy is given.

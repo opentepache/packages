@@ -1,0 +1,16 @@
+Source: doctl
+Section: admin
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://docs.digitalocean.com/reference/doctl/
+
+Package: doctl
+Architecture: any
+Depends: ${misc:Depends}
+Description: command line client for the DigitalOcean API
+ doctl manages DigitalOcean resources from the terminal: Droplets, Kubernetes
+ clusters, databases, apps, domains, volumes and others. It needs a
+ DigitalOcean account and an API token.

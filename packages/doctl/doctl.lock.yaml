@@ -1,0 +1,705 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  2.20.0:
+    source_date_epoch: 1797860112
+    license_sha256: 310a3b50110a5436812b031fa7e69e6e03899d28e3e1abc0ac675af1f3671110
+    source_sha256: bb65d9136d4d01f44ed9356e495c378a2632cccd6e07687d54e01b40040e1a98
+    toolchain:
+      amd64: 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+      arm64: 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
+    deps:
+      - name: github.com/charmbracelet/bubbles
+        version: v0.13.1-0.20220731172002-8f6516082803
+        url: https://proxy.golang.org/github.com/charmbracelet/bubbles/@v/v0.13.1-0.20220731172002-8f6516082803.zip
+        hash: h1:+XxHUDsn8N5dvaLgAiCK04B+xe+gKW0pDG39T476ztM=
+        sha256: 6a294db935d2f36e241e0308390d1590764c656b39fb19b20c07bdd082cda106
+      - name: github.com/charmbracelet/x/cellbuf
+        version: v0.0.13
+        url: https://proxy.golang.org/github.com/charmbracelet/x/cellbuf/@v/v0.0.13.zip
+        hash: h1:/KBBKHuVRbq1lYx5BzEHBAFBP8VcQzJejZ/IA3iR28k=
+        sha256: 386dc015a2e4d30a67dcc2365e85de662a8e94def65bca832ba5ba26be65a852
+      - name: github.com/hashicorp/go-cleanhttp
+        version: v0.5.2
+        url: https://proxy.golang.org/github.com/hashicorp/go-cleanhttp/@v/v0.5.2.zip
+        hash: h1:035FKYIWjmULyFRBKPs8TBQoi0x6d9G4xc9neXJWAZQ=
+        sha256: e9f3dcfcb33172ba499b4f8e888169252d7f1e072082182124a6e2053523f7df
+      - name: github.com/hashicorp/hcl
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/hashicorp/hcl/@v/v1.0.0.zip
+        hash: h1:0Anlzjpi4vEasTeNFn2mLJgTSwt0+6sfsiTG8qcWGx4=
+        sha256: 54149a2e5121b3e81f961c79210e63d6798eb63de28d2599ee59ade1fa76c82b
+      - name: github.com/distribution/reference
+        version: v0.6.0
+        url: https://proxy.golang.org/github.com/distribution/reference/@v/v0.6.0.zip
+        hash: h1:0IXCQ5g4/QMHHkarYzh5l+u8T3t73zM5QvfrDyIgxBk=
+        sha256: 08232852a7a908263599777daab50e4306bd877e2467df036206367496122bcc
+      - name: github.com/creack/pty
+        version: v1.1.21
+        url: https://proxy.golang.org/github.com/creack/pty/@v/v1.1.21.zip
+        hash: h1:1/QdRyBaHHJP61QkWMXlOIBfsgdDeeKfK8SYVUWJKf0=
+        sha256: bfd7ae42bd64033adce4053aa401ce595859f2bd88dcfdba7dd55f19b8864e45
+      - name: github.com/lucasb-eyer/go-colorful
+        version: v1.3.0
+        url: https://proxy.golang.org/github.com/lucasb-eyer/go-colorful/@v/v1.3.0.zip
+        hash: h1:2/yBRLdWBZKrf7gB40FoiKfAWYQ0lqNcbuQwVHXptag=
+        sha256: 9c7c8ac20d1b2ffe1b43956e6be94c979d9d42f2ecc182d1bbb2c91f11647c15
+      - name: github.com/muesli/cancelreader
+        version: v0.2.2
+        url: https://proxy.golang.org/github.com/muesli/cancelreader/@v/v0.2.2.zip
+        hash: h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=
+        sha256: f0654e7f8f8a49b02ff10a75ccaa0eb08a65aaacbc45f5ba93305276e2ac7f61
+      - name: github.com/joho/godotenv
+        version: v1.4.0
+        url: https://proxy.golang.org/github.com/joho/godotenv/@v/v1.4.0.zip
+        hash: h1:3l4+N6zfMWnkbPEXKng2o2/MR5mSwTrBih4ZEkkz1lg=
+        sha256: 6c6d2f6c2a9d2ee8608e4acd7ba7035d31b1f0da3c7d9537a32928b8eed4e3cd
+      - name: github.com/charmbracelet/colorprofile
+        version: v0.2.3-0.20250311203215-f60798e515dc
+        url: https://proxy.golang.org/github.com/charmbracelet/colorprofile/@v/v0.2.3-0.20250311203215-f60798e515dc.zip
+        hash: h1:4pZI35227imm7yK2bGPcfpFEmuY1gc2YSTShr4iJBfs=
+        sha256: 8df093c3abeab24f9c17464cf222a4f44e3875acc4cd7a071c8b856934bffc2d
+      - name: github.com/pelletier/go-toml
+        version: v1.9.5
+        url: https://proxy.golang.org/github.com/pelletier/go-toml/@v/v1.9.5.zip
+        hash: h1:4yBQzkHv+7BHq2PQUZF3Mx0IYxG7LsP222s7Agd3ve8=
+        sha256: de3dcda660cc800cd86d03273a25956d67f416e8fcbe4d2001a2cb4a01e6ac60
+      - name: github.com/docker/docker
+        version: v25.0.6+incompatible
+        url: https://proxy.golang.org/github.com/docker/docker/@v/v25.0.6+incompatible.zip
+        hash: h1:5cPwbwriIcsua2REJe8HqQV+6WlWc1byg2QSXzBxBGg=
+        sha256: c74eddbfd324340c7dc2c99a34260abddd5f5583e57b6c2f57a7be603f7531ca
+      - name: github.com/magiconair/properties
+        version: v1.8.6
+        url: https://proxy.golang.org/github.com/magiconair/properties/@v/v1.8.6.zip
+        hash: h1:5ibWZ6iY0NctNGWo87LalDlEZ6R41TqbbDamhfG/Qzo=
+        sha256: 649dd0dac8fa6d7f2d5e6d1e7fe4a57ecb6c05346c8f6f15968dd66ebaf7212a
+      - name: github.com/docker/go-units
+        version: v0.5.0
+        url: https://proxy.golang.org/github.com/docker/go-units/@v/v0.5.0.zip
+        hash: h1:69rxXcBk27SvSaaxTtLh/8llcHD8vYHT7WSdRZ/jvr4=
+        sha256: 039d53ebe64af1aefa0be94ce42c621a17a3052c58ad15e5b3f357529beeaff6
+      - name: github.com/coreos/go-oidc
+        version: v2.5.0+incompatible
+        url: https://proxy.golang.org/github.com/coreos/go-oidc/@v/v2.5.0+incompatible.zip
+        hash: h1:6W0vGJR3Tu0r0PwfmjOrRZSlfxeEln8dsejt3ZWIvwo=
+        sha256: c2d1c9eee28f513e1ca5f1b7d56e704532fa35de206196d85967ae38290fa609
+      - name: github.com/go-logr/logr
+        version: v1.4.2
+        url: https://proxy.golang.org/github.com/go-logr/logr/@v/v1.4.2.zip
+        hash: h1:6pFjapn8bFcIbiKo3XT4j/BhANplGihG6tvd+8rYgrY=
+        sha256: 9f8926fda6dee61e68522421963d5804baeb10024aa02b318d9bd50fdcfdd7d1
+      - name: gopkg.in/inf.v0
+        version: v0.9.1
+        url: https://proxy.golang.org/gopkg.in/inf.v0/@v/v0.9.1.zip
+        hash: h1:73M5CoZyi3ZLMOyDlQh031Cx6N9NDJ2Vvfl76EDAgDc=
+        sha256: 08abac18c95cc43b725d4925f63309398d618beab68b4669659b61255e5374a0
+      - name: github.com/mattn/go-runewidth
+        version: v0.0.17
+        url: https://proxy.golang.org/github.com/mattn/go-runewidth/@v/v0.0.17.zip
+        hash: h1:78v8ZlW0bP43XfmAfPsdXcoNCelfMHsDmd/pkENfrjQ=
+        sha256: 911bf6e20fb68d1f55d5a6498319362fc9ae830dbdcf24339ac79d21858a1661
+      - name: github.com/armon/circbuf
+        version: v0.0.0-20190214190532-5111143e8da2
+        url: https://proxy.golang.org/github.com/armon/circbuf/@v/v0.0.0-20190214190532-5111143e8da2.zip
+        hash: h1:7Ip0wMmLHLRJdrloDxZfhMm0xrLXZS8+COSu2bXmEQs=
+        sha256: c8b7ba977844b5378a2413c123c3e55d0885fb67f64ad6cf06575a791a36b827
+      - name: github.com/spf13/viper
+        version: v1.11.0
+        url: https://proxy.golang.org/github.com/spf13/viper/@v/v1.11.0.zip
+        hash: h1:7OX/1FS6n7jHD1zGrZTM7WtY13ZELRyosK4k93oPr44=
+        sha256: 6a0b552a8abd9df439c08caf5f0b6a80d1c4f0e7c9f1199a4fc587aa190b5ade
+      - name: github.com/opencontainers/image-spec
+        version: v1.1.0
+        url: https://proxy.golang.org/github.com/opencontainers/image-spec/@v/v1.1.0.zip
+        hash: h1:8SG7/vwALn54lVB/0yZ/MMwhFrPYtpEHQb2IpWsCzug=
+        sha256: 4bb4674e093ea82bce69a0ee111cda35a4e3722200740d5ec319466dc66b4879
+      - name: github.com/apache/openwhisk-client-go
+        version: v0.0.0-20221014112704-1ca897633f2d
+        url: https://proxy.golang.org/github.com/apache/openwhisk-client-go/@v/v0.0.0-20221014112704-1ca897633f2d.zip
+        hash: h1:8sh89OGDm1tx/D/nsFwunhX90NjEPTn2k/DDLhOjexs=
+        sha256: 5fb1eb7508844edf568562ea7023216f82b228f48317c35ff18e966cc896904d
+      - name: github.com/mitchellh/reflectwalk
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/mitchellh/reflectwalk/@v/v1.0.0.zip
+        hash: h1:9D+8oIskB4VJBN5SFlmc27fSlIBZaov1Wpk/IfikLNY=
+        sha256: 318ab84e22d4554a7540c7ebc9b4fb607e2608578c3a5bb72434203988048145
+      - name: github.com/moby/sys/user
+        version: v0.3.0
+        url: https://proxy.golang.org/github.com/moby/sys/user/@v/v0.3.0.zip
+        hash: h1:9ni5DlcW5an3SvRSx4MouotOygvzaXbaSrc/wGDFWPo=
+        sha256: d553b07d04697e750a66bfd7d9dcdc2423b1ddf416d9a77154924195b5896152
+      - name: github.com/gobwas/glob
+        version: v0.2.3
+        url: https://proxy.golang.org/github.com/gobwas/glob/@v/v0.2.3.zip
+        hash: h1:A4xDbljILXROh+kObIiy5kIaPYD8e96x1tgBhUI5J+Y=
+        sha256: 0cfe486cd63d45ed4cb5863ff1cbd14b15e4b9380dcbf80ff26991b4049f4fdf
+      - name: github.com/erikgeiser/promptkit
+        version: v0.7.1-0.20220721185625-1f33bc73d091
+        url: https://proxy.golang.org/github.com/erikgeiser/promptkit/@v/v0.7.1-0.20220721185625-1f33bc73d091.zip
+        hash: h1:A6KY23PMnntvafsBxa3NB4X0TA4fNUNLVWnpq2goQxo=
+        sha256: e60608ea55721fb314ab279be9b42d0412be49aaa2e3dc38b2dd6a5d20b185c5
+      - name: github.com/charmbracelet/x/term
+        version: v0.2.1
+        url: https://proxy.golang.org/github.com/charmbracelet/x/term/@v/v0.2.1.zip
+        hash: h1:AQeHeLZ1OqSXhrAWpYUtZyX1T3zVxfpZuEQMIQaGIAQ=
+        sha256: 943ea615acab846478d15fc9b21eb5e47df786577915f84565b6d4b31d4014a0
+      - name: github.com/charmbracelet/glamour
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/charmbracelet/glamour/@v/v1.0.0.zip
+        hash: h1:AWMLOVFHTsysl4WV8T8QgkQ0s/ZNZo7CiE4WKhk8l08=
+        sha256: a52ce6c1d9d7822fc0a9827d6a226baf04713e41fed9a93f857d150739245fd2
+      - name: github.com/stretchr/testify
+        version: v1.8.4
+        url: https://proxy.golang.org/github.com/stretchr/testify/@v/v1.8.4.zip
+        hash: h1:CcVxjf3Q8PM0mHUKJCdn+eZZtm5yQwehR5yeSVQQcUk=
+        sha256: e206daaede0bd03de060bdfbeb984ac2c49b83058753fffc93fe0c220ea87532
+      - name: k8s.io/apimachinery
+        version: v0.27.4
+        url: https://proxy.golang.org/k8s.io/apimachinery/@v/v0.27.4.zip
+        hash: h1:CdxflD4AF61yewuid0fLl6bM4a3q04jWel0IlP+aYjs=
+        sha256: 6ca039f940a6c9a6bb30f79a9891aa7151a2cb0c08822b93f7a3e183d970bf42
+      - name: gopkg.in/yaml.v2
+        version: v2.4.0
+        url: https://proxy.golang.org/gopkg.in/yaml.v2/@v/v2.4.0.zip
+        hash: h1:D8xgwECY7CYvx+Y2n4sBz93Jn9JRvxdiyyo8CTfuKaY=
+        sha256: ede49e27c4cca6cdd2ec719aed8ea4d363710cceb3d411e7a786fbdec0d391fd
+      - name: golang.org/x/tools
+        version: v0.37.0
+        url: https://proxy.golang.org/golang.org/x/tools/@v/v0.37.0.zip
+        hash: h1:DVSRzp7FwePZW356yEAChSdNcQo6Nsp+fex1SUW09lE=
+        sha256: 429b25131b8564084cce722043b12dd8e3ff5231ac6cd63a405b4f3e6fd69204
+      - name: github.com/charmbracelet/bubbletea
+        version: v0.22.0
+        url: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v0.22.0.zip
+        hash: h1:E1BTNSE3iIrq0G0X6TjGAmrQ32cGCbFDPcIuImikrUc=
+        sha256: 2929dcac3918b9e8a846712a97a3b6cef720f750f9d866a7fc9a39cf03b4f3e7
+      - name: sigs.k8s.io/json
+        version: v0.0.0-20221116044647-bc3834ca7abd
+        url: https://proxy.golang.org/sigs.k8s.io/json/@v/v0.0.0-20221116044647-bc3834ca7abd.zip
+        hash: h1:EDPBXCAspyGV4jQlpZSudPeMmr1bNJefnuqLsRAsHZo=
+        sha256: ddcc6a7c6c22b9b370c270bfefb4b68f424bf740aa18cb766f104531de6e0e6e
+      - name: github.com/atotto/clipboard
+        version: v0.1.4
+        url: https://proxy.golang.org/github.com/atotto/clipboard/@v/v0.1.4.zip
+        hash: h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=
+        sha256: d67b2c36c662751309fd2ec351df3651584bea840bd27be9a90702c3a238b43f
+      - name: github.com/docker/go-connections
+        version: v0.4.0
+        url: https://proxy.golang.org/github.com/docker/go-connections/@v/v0.4.0.zip
+        hash: h1:El9xVISelRB7BuFusrZozjnkIM5YnzCViNKohAFqRJQ=
+        sha256: 570ebcee7e6fd844e00c89eeab2b1922081d6969df76078dfe4ffacd3db56ada
+      - name: github.com/Microsoft/go-winio
+        version: v0.6.2
+        url: https://proxy.golang.org/github.com/!microsoft/go-winio/@v/v0.6.2.zip
+        hash: h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
+        sha256: cd007bdb877a578efde2780bf5dd2f57dd557b5b08c3614597b820d0369ebb0f
+      - name: github.com/pkg/errors
+        version: v0.9.1
+        url: https://proxy.golang.org/github.com/pkg/errors/@v/v0.9.1.zip
+        hash: h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
+        sha256: d4c36b8bcd0616290a3913215e0f53b931bd6e00670596f2960df1b44af2bd07
+      - name: github.com/sahilm/fuzzy
+        version: v0.1.0
+        url: https://proxy.golang.org/github.com/sahilm/fuzzy/@v/v0.1.0.zip
+        hash: h1:FzWGaw2Opqyu+794ZQ9SYifWv2EIXpwP4q8dY1kDAwI=
+        sha256: 82c8b592ff10966ec1639dea6b5f925706a4901583dc15060ac00392e6693498
+      - name: github.com/yuin/goldmark
+        version: v1.7.13
+        url: https://proxy.golang.org/github.com/yuin/goldmark/@v/v1.7.13.zip
+        hash: h1:GPddIs617DnBLFFVJFgpo1aBfe/4xcvMc3SB5t/D0pA=
+        sha256: 88a6178916d7196838692fc41facc5429ab3bcc75d6270c180dfee36e14e6a94
+      - name: github.com/hashicorp/go-multierror
+        version: v1.1.1
+        url: https://proxy.golang.org/github.com/hashicorp/go-multierror/@v/v1.1.1.zip
+        hash: h1:H5DkEtf6CXdFp0N0Em5UCwQpXMWke8IA0+lD48awMYo=
+        sha256: 972cd841ee51fdeac69c5a301e57f8ea27aebf15fddd7f621d5c240f28c3000c
+      - name: github.com/aymanbagabas/go-osc52/v2
+        version: v2.0.1
+        url: https://proxy.golang.org/github.com/aymanbagabas/go-osc52/v2/@v/v2.0.1.zip
+        hash: h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=
+        sha256: 939ebf2a5481f2172e1a5e0c318d05aef5b6d950a960556216c3da7879a927f8
+      - name: github.com/muesli/reflow
+        version: v0.3.0
+        url: https://proxy.golang.org/github.com/muesli/reflow/@v/v0.3.0.zip
+        hash: h1:IFsN6K9NfGtjeggFP+68I4chLZV2yIKsXJFNZ+eWh6s=
+        sha256: 78e2cebf5a46a9b7c7c52d55d4ac4650cabd9135f180092e3f476293bb86696e
+      - name: github.com/russross/blackfriday/v2
+        version: v2.1.0
+        url: https://proxy.golang.org/github.com/russross/blackfriday/v2/@v/v2.1.0.zip
+        hash: h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=
+        sha256: 7852750d58a053ce38b01f2c203208817564f552ebf371b2b630081d7004c6ae
+      - name: golang.org/x/oauth2
+        version: v0.37.0
+        url: https://proxy.golang.org/golang.org/x/oauth2/@v/v0.37.0.zip
+        hash: h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+        sha256: 82b0472ff31d57867bfb95e28c2906acd54764949a215b6a01bda40f4ae4c3bd
+      - name: github.com/xo/terminfo
+        version: v0.0.0-20220910002029-abceb7e1c41e
+        url: https://proxy.golang.org/github.com/xo/terminfo/@v/v0.0.0-20220910002029-abceb7e1c41e.zip
+        hash: h1:JVG44RsyaB9T2KIHavMF/ppJZNG9ZpyihvCd0w101no=
+        sha256: b8f4270191e08e135e932dfe168769046a4268ec7f3892593b1d773b2c5fa4cf
+      - name: github.com/pmezard/go-difflib
+        version: v1.0.1-0.20181226105442-5d4384ee4fb2
+        url: https://proxy.golang.org/github.com/pmezard/go-difflib/@v/v1.0.1-0.20181226105442-5d4384ee4fb2.zip
+        hash: h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
+        sha256: 24ff45e356f638a53bd0c89fff961fbeaecfdb0dc5e482ceed0a2230e0e5f3b7
+      - name: github.com/pkg/browser
+        version: v0.0.0-20210911075715-681adbf594b8
+        url: https://proxy.golang.org/github.com/pkg/browser/@v/v0.0.0-20210911075715-681adbf594b8.zip
+        hash: h1:KoWmjvw+nsYOo29YJK9vDA65RGE3NrOnUtO7a+RF9HU=
+        sha256: 415b8b7d7e47074cf3f6c2269d8712efa8a8433cba7bfce7eed22ca7f0b447a4
+      - name: github.com/mitchellh/copystructure
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/mitchellh/copystructure/@v/v1.0.0.zip
+        hash: h1:Laisrj+bAB6b/yJwB5Bt3ITZhGJdqmxquMKeZ+mmkFQ=
+        sha256: 4a2c9eb367a7781864e8edbd3b11781897766bcf6120f77a717d54a575392eee
+      - name: github.com/microcosm-cc/bluemonday
+        version: v1.0.27
+        url: https://proxy.golang.org/github.com/microcosm-cc/bluemonday/@v/v1.0.27.zip
+        hash: h1:MpEUotklkwCSLeH+Qdx1VJgNqLlpY2KXwXFM08ygZfk=
+        sha256: dbbc62b06600331e29a4d453b8b3e95b1ba48e50baddfd981a3825f8d0043011
+      - name: github.com/google/uuid
+        version: v1.4.0
+        url: https://proxy.golang.org/github.com/google/uuid/@v/v1.4.0.zip
+        hash: h1:MtMxsa51/r9yyhkyLsVeVt0B+BGQZzpQiTQ4eHZ8bc4=
+        sha256: 15ff3397648edf4999d37359b3fc041212d49bcd6b457327c0f8dff19f594050
+      - name: github.com/aymerick/douceur
+        version: v0.2.0
+        url: https://proxy.golang.org/github.com/aymerick/douceur/@v/v0.2.0.zip
+        hash: h1:Mv+mAeH1Q+n9Fr+oyamOlAkUNPWPlA8PPGR0QAaYuPk=
+        sha256: dcbf69760cc1a8b32384495438e1086e4c3d669b2ebc0debd92e1865ffd6be60
+      - name: github.com/moby/sys/sequential
+        version: v0.5.0
+        url: https://proxy.golang.org/github.com/moby/sys/sequential/@v/v0.5.0.zip
+        hash: h1:OPvI35Lzn9K04PBbCLW0g4LcFAJgHsvXsRyewg5lXtc=
+        sha256: 0bf6e41e6492378bbccc6e8ae1aae319c26c190bd5b91d00a33bef4286b668fa
+      - name: github.com/mitchellh/mapstructure
+        version: v1.4.3
+        url: https://proxy.golang.org/github.com/mitchellh/mapstructure/@v/v1.4.3.zip
+        hash: h1:OVowDSCllw/YjdLkam3/sm7wEtOy59d8ndGgCcyj8cs=
+        sha256: 87dabbf71bb4e829595cb399e20c1b15b7bac2092aa67ca7b71d1bf0ec3b68b7
+      - name: github.com/natefinch/pie
+        version: v0.0.0-20170715172608-9a0d72014007
+        url: https://proxy.golang.org/github.com/natefinch/pie/@v/v0.0.0-20170715172608-9a0d72014007.zip
+        hash: h1:Ohgj9L0EYOgXxkDp+bczlMBiulwmqYzQpvQNUdtt3oc=
+        sha256: 2675a1e5fc4cfc8964682605e06b60d254855bf2172f37f6350a867071085cc9
+      - name: github.com/gogo/protobuf
+        version: v1.3.2
+        url: https://proxy.golang.org/github.com/gogo/protobuf/@v/v1.3.2.zip
+        hash: h1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=
+        sha256: dd2b73f163c8183941626360196c8f844addd95423d341a0412e1b22d0104ff7
+      - name: github.com/hashicorp/errwrap
+        version: v1.1.0
+        url: https://proxy.golang.org/github.com/hashicorp/errwrap/@v/v1.1.0.zip
+        hash: h1:OxrOeh75EUXMY8TBjag2fzXGZ40LB6IKw45YeGUDY2I=
+        sha256: 209ae99bc039443e28e4d6bb66517d1756d9468b7578d31f1b63a28103d8e18c
+      - name: github.com/gorilla/websocket
+        version: v1.5.0
+        url: https://proxy.golang.org/github.com/gorilla/websocket/@v/v1.5.0.zip
+        hash: h1:PPwGk2jz7EePpoHN/+ClbZu8SPxiqlu12wZP/3sWmnc=
+        sha256: 690ea4d1ffe00ab5fcb6d63e2ec3783fc5a58e9d0f1789ea5dc9b6663deee6d5
+      - name: sigs.k8s.io/structured-merge-diff/v4
+        version: v4.2.3
+        url: https://proxy.golang.org/sigs.k8s.io/structured-merge-diff/v4/@v/v4.2.3.zip
+        hash: h1:PRbqxJClWWYMNV1dhaG4NsibJbArud9kFxnAMREiWFE=
+        sha256: 81c147c247afbc71fa135b2f4209c0641e141267be5c6a956a0f8bf851e74e31
+      - name: github.com/json-iterator/go
+        version: v1.1.12
+        url: https://proxy.golang.org/github.com/json-iterator/go/@v/v1.1.12.zip
+        hash: h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
+        sha256: d001ea57081afd0e378467c8f4a9b6a51259996bb8bb763f78107eaf12f99501
+      - name: github.com/dlclark/regexp2
+        version: v1.11.5
+        url: https://proxy.golang.org/github.com/dlclark/regexp2/@v/v1.11.5.zip
+        hash: h1:Q/sSnsKerHeCkc/jSTNq1oCm7KiVgUMZRDUoRu0JQZQ=
+        sha256: cb2418e33b59eaaf5f57874db895cb620833e7a5e6eaf5a2c2deef7d47b70610
+      - name: github.com/yuin/goldmark-emoji
+        version: v1.0.6
+        url: https://proxy.golang.org/github.com/yuin/goldmark-emoji/@v/v1.0.6.zip
+        hash: h1:QWfF2FYaXwL74tfGOW5izeiZepUDroDJfWubQI9HTHs=
+        sha256: a993ef47fd534db3246a5676611906bf9636dae575c6526410db4c60f38cdb2a
+      - name: github.com/moby/buildkit
+        version: v0.12.5
+        url: https://proxy.golang.org/github.com/moby/buildkit/@v/v0.12.5.zip
+        hash: h1:RNHH1l3HDhYyZafr5EgstEu8aGNCwyfvMtrQDtjH9T0=
+        sha256: e6950cb5784d0294f3838eb95e9edcecd1cc5a25c1a9ce7d1808f37c12fa27c2
+      - name: github.com/klauspost/compress
+        version: v1.17.2
+        url: https://proxy.golang.org/github.com/klauspost/compress/@v/v1.17.2.zip
+        hash: h1:RlWWUY/Dr4fL8qk9YG7DTZ7PDgME2V4csBXA8L/ixi4=
+        sha256: 3b86206955f5b5bdfe55e037a1996a6bb80c3e65ddd19c261e6b71b53da311a1
+      - name: github.com/muesli/termenv
+        version: v0.16.0
+        url: https://proxy.golang.org/github.com/muesli/termenv/@v/v0.16.0.zip
+        hash: h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc=
+        sha256: ba02d3ebd9c1d87e2c2133b1f2bb61a7001b3765196e8016029ce9fe54c5c0fc
+      - name: github.com/subosito/gotenv
+        version: v1.2.0
+        url: https://proxy.golang.org/github.com/subosito/gotenv/@v/v1.2.0.zip
+        hash: h1:Slr1R9HxAlEKefgq5jn9U+DnETlIUa6HfgEzj0g5d7s=
+        sha256: 21474df92536f36de6f91dfbf466995289445cc4e5a5900d9c40ae8776b8b0cf
+      - name: gopkg.in/ini.v1
+        version: v1.66.4
+        url: https://proxy.golang.org/gopkg.in/ini.v1/@v/v1.66.4.zip
+        hash: h1:SsAcf+mM7mRZo2nJNGt8mZCjG8ZRaNGMURJw7BsIST4=
+        sha256: 777918d617d5b9a63fa389927115ae77ede197d0370397ae17cffd19224e8581
+      - name: github.com/containerd/log
+        version: v0.1.0
+        url: https://proxy.golang.org/github.com/containerd/log/@v/v0.1.0.zip
+        hash: h1:TCJt7ioM2cr/tfR8GPbGf9/VRAX8D2B4PjzCpfX540I=
+        sha256: 2008faf206ec820e7fc3d40baba924936c21347dafad4a7ff122fa90e26e57d7
+      - name: github.com/modern-go/concurrent
+        version: v0.0.0-20180306012644-bacd9c7ef1dd
+        url: https://proxy.golang.org/github.com/modern-go/concurrent/@v/v0.0.0-20180306012644-bacd9c7ef1dd.zip
+        hash: h1:TRLaZ9cD/w8PVh93nsPXa1VrQ6jlwL5oN8l14QlcNfg=
+        sha256: 91ef49599bec459869d94ff3dec128871ab66bd2dfa61041f1e1169f9b4a8073
+      - name: github.com/digitalocean/godo
+        version: v1.260.0
+        url: https://proxy.golang.org/github.com/digitalocean/godo/@v/v1.260.0.zip
+        hash: h1:TTKHKf//u1uIum4wtMqYW9pYJQI5iBhfsWzqRPKySnk=
+        sha256: aa6c8670a04dc6d94b269d854302f456a691995cf5c8df90d62d536b947c915f
+      - name: go.uber.org/mock
+        version: v0.2.0
+        url: https://proxy.golang.org/go.uber.org/mock/@v/v0.2.0.zip
+        hash: h1:TaP3xedm7JaAgScZO7tlvlKrqT0p7I6OsdGB5YNSMDU=
+        sha256: df840a589119d0c1966e3f8888fb6b6a05b4aa793b1074c3fd4c4a508e0b0e3a
+      - name: github.com/davecgh/go-spew
+        version: v1.1.2-0.20180830191138-d8f796af33cc
+        url: https://proxy.golang.org/github.com/davecgh/go-spew/@v/v1.1.2-0.20180830191138-d8f796af33cc.zip
+        hash: h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
+        sha256: b4d0923b169b194f0016ec46f3df1ab0c68e27999743e43fe2de59ecb2484128
+      - name: github.com/Azure/go-ansiterm
+        version: v0.0.0-20210617225240-d185dfc1b5a1
+        url: https://proxy.golang.org/github.com/!azure/go-ansiterm/@v/v0.0.0-20210617225240-d185dfc1b5a1.zip
+        hash: h1:UQHMgLO+TxOElx5B5HZ4hJQsoJ/PvUvKRhJHDQXO8P8=
+        sha256: 631ff4b167a4360e10911e475933ecb3bd327c58974c17877d0d4cf6fbef6c96
+      - name: github.com/dustin/go-humanize
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/dustin/go-humanize/@v/v1.0.0.zip
+        hash: h1:VSnTsYCnlFHaM2/igO1h6X3HA71jcobQuxemgkq4zYo=
+        sha256: e01916e082a6646ea12d7800d77af43045c27284ff2a0a77e3484509989cc107
+      - name: go.opentelemetry.io/otel/trace
+        version: v1.21.0
+        url: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.21.0.zip
+        hash: h1:WD9i5gzvoUPuXIXH24ZNBudiarZDKuekPqi/E8fpfLc=
+        sha256: 4fc5d58e527a30baf406a702c1fff18c44739c39f6d63f1c648a93751a788ba5
+      - name: github.com/rivo/uniseg
+        version: v0.4.7
+        url: https://proxy.golang.org/github.com/rivo/uniseg/@v/v0.4.7.zip
+        hash: h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
+        sha256: b995e4aa0cc1e5779cc61138ac925cb8c1e963e40c80e4b93ee8553812ebb792
+      - name: github.com/docker/cli
+        version: v24.0.5+incompatible
+        url: https://proxy.golang.org/github.com/docker/cli/@v/v24.0.5+incompatible.zip
+        hash: h1:WeBimjvS0eKdH4Ygx+ihVq1Q++xg36M/rMi4aXAvodc=
+        sha256: 4fcb06c67c87cc3015351c092dd902e7a4d26f66af8ed556d59be7bdf2db80de
+      - name: github.com/moby/patternmatcher
+        version: v0.5.0
+        url: https://proxy.golang.org/github.com/moby/patternmatcher/@v/v0.5.0.zip
+        hash: h1:YCZgJOeULcxLw1Q+sVR636pmS7sPEn1Qo2iAN6M7DBo=
+        sha256: 3d8215b79ec7e6b2c0f5af495cde8633161cefbbdec3ac4c9fba82f068e75cdd
+      - name: github.com/kballard/go-shellquote
+        version: v0.0.0-20180428030007-95032a82bc51
+        url: https://proxy.golang.org/github.com/kballard/go-shellquote/@v/v0.0.0-20180428030007-95032a82bc51.zip
+        hash: h1:Z9n2FFNUXsshfwJMBgNA0RU6/i7WVaAegv3PtuIHPMs=
+        sha256: ae4cb7b097dc4eb0c248dff00ed3bbf0f36984c4162ad1d615266084e58bd6cc
+      - name: github.com/charmbracelet/lipgloss
+        version: v1.1.1-0.20250404203927-76690c660834
+        url: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1-0.20250404203927-76690c660834.zip
+        hash: h1:ZR7e0ro+SZZiIZD7msJyA+NjkCNNavuiPBLgerbOziE=
+        sha256: 626c107b5c002b297a36aab58949904266eac5c6a030face80a771084bdb279a
+      - name: sigs.k8s.io/yaml
+        version: v1.3.0
+        url: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.3.0.zip
+        hash: h1:a2VclLzOGrwOHDiV8EfBGhvjHvP46CtW5j6POvhYGGo=
+        sha256: aac88da551c2a512b642cb35658bf3dc862595a3566bd840ebf18e4802f1fcc9
+      - name: github.com/opencontainers/go-digest
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/opencontainers/go-digest/@v/v1.0.0.zip
+        hash: h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8Oi/yOhh5U=
+        sha256: 615efb31ff6cd71035b8aa38c3659d8b4da46f3cd92ac807cb50449adfe37c86
+      - name: github.com/blang/semver
+        version: v3.5.1+incompatible
+        url: https://proxy.golang.org/github.com/blang/semver/@v/v3.5.1+incompatible.zip
+        hash: h1:cQNTCjp13qL8KC3Nbxr/y2Bqb63oX6wdnnjpJbkM4JQ=
+        sha256: 8d032399cf835b93f7cf641b5477a31a002059eed7888a775f97bd3e9677ad3c
+      - name: github.com/MakeNowJust/heredoc
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/!make!now!just/heredoc/@v/v1.0.0.zip
+        hash: h1:cXCdzVdstXyiTqTvfqk9SDHpKNjxuom+DOlyEeQ4pzQ=
+        sha256: 062afe6e11aa3c3ac0035d08907b80d5e5b7563905603391ee774bda440abf16
+      - name: golang.org/x/crypto
+        version: v0.42.0
+        url: https://proxy.golang.org/golang.org/x/crypto/@v/v0.42.0.zip
+        hash: h1:chiH31gIWm57EkTXpwnqf8qeuMUi0yekh6mT2AvFlqI=
+        sha256: dd13a44ed4e46d97aebf16b3bb654323f199c3bb37b9484e0104a5e537721c71
+      - name: k8s.io/api
+        version: v0.26.2
+        url: https://proxy.golang.org/k8s.io/api/@v/v0.26.2.zip
+        hash: h1:dM3cinp3PGB6asOySalOZxEG4CZ0IAdJsrYZXE/ovGQ=
+        sha256: dbedb53b9a9abc3e6b5c66e5a1cf98b32c84ddef94aa1fd2a12573bfb63f85ea
+      - name: github.com/moby/term
+        version: v0.0.0-20210619224110-3f7ff695adc6
+        url: https://proxy.golang.org/github.com/moby/term/@v/v0.0.0-20210619224110-3f7ff695adc6.zip
+        hash: h1:dcztxKSvZ4Id8iPpHERQBbIJfabdt4wUm5qy3wOL2Zc=
+        sha256: 0d2e2ce8280f803a14d9c2af23a79cf854e06d47f2e6b7d455291ffd47c11e2f
+      - name: github.com/sirupsen/logrus
+        version: v1.9.3
+        url: https://proxy.golang.org/github.com/sirupsen/logrus/@v/v1.9.3.zip
+        hash: h1:dueUQJ1C2q9oE3F7wvmSGAaVtTmUizReu6fjN8uqzbQ=
+        sha256: 4501f4e6b858bfdd997671fcdd2f647a3178b29b6b4d1344caa7c07517121dd0
+      - name: github.com/pelletier/go-toml/v2
+        version: v2.0.0-beta.8
+        url: https://proxy.golang.org/github.com/pelletier/go-toml/v2/@v/v2.0.0-beta.8.zip
+        hash: h1:dy81yyLYJDwMTifq24Oi/IslOslRrDSb3jwDggjz3Z0=
+        sha256: b3f8536f8e6382a7da31cc8e68b6e11720681c1fcb6247aff979bdc892938a52
+      - name: golang.org/x/net
+        version: v0.44.0
+        url: https://proxy.golang.org/golang.org/x/net/@v/v0.44.0.zip
+        hash: h1:evd8IRDyfNBMBTTY5XRF1vaZlD+EmWx6x8PkhR04H/I=
+        sha256: e45c82aff473f14b51b0e4b1ca25274364885af81ad3eb433c84c61aae7506cd
+      - name: github.com/mattn/go-colorable
+        version: v0.1.13
+        url: https://proxy.golang.org/github.com/mattn/go-colorable/@v/v0.1.13.zip
+        hash: h1:fFA4WZxdEF4tXPZVKMLwD8oUnCTTo08duU7wxecdEvA=
+        sha256: 08be322dcc584a9fcfde5caf0cf878b4e11cd98f252e32bc704e92c5a4ba9d15
+      - name: golang.org/x/sys
+        version: v0.37.0
+        url: https://proxy.golang.org/golang.org/x/sys/@v/v0.37.0.zip
+        hash: h1:fdNQudmxPjkdUTPnLn5mdQv7Zwvbvpaxqs831goi9kQ=
+        sha256: 6c87bb94ec328b6d6234ad02cf2813225fe3bd5f8929fe85775ca06e01cfcc78
+      - name: gopkg.in/yaml.v3
+        version: v3.0.1
+        url: https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.zip
+        hash: h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+        sha256: aab8fbc4e6300ea08e6afe1caea18a21c90c79f489f52c53e2f20431f1a9a015
+      - name: golang.org/x/mod
+        version: v0.28.0
+        url: https://proxy.golang.org/golang.org/x/mod/@v/v0.28.0.zip
+        hash: h1:gQBtGhjxykdjY9YhZpSlZIsbnaE2+PgjfLWUQTnoZ1U=
+        sha256: 1033fb59927549a16c7000369f6d534b652fcd201746a7d6d8cfd521e1ad85e2
+      - name: github.com/go-logr/stdr
+        version: v1.2.2
+        url: https://proxy.golang.org/github.com/go-logr/stdr/@v/v1.2.2.zip
+        hash: h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
+        sha256: 9dd6893bf700198485ae699640b49bc1efbc6c73b37cb5792a0476e1fd8f7fef
+      - name: github.com/spf13/cobra
+        version: v1.7.0
+        url: https://proxy.golang.org/github.com/spf13/cobra/@v/v1.7.0.zip
+        hash: h1:hyqWnYt1ZQShIddO5kBpj3vu05/++x6tJ6dg8EC572I=
+        sha256: 9c16bb89286a9360eee6ba2c2393c38977db76ebd9a7f5d6439f3ff980315052
+      - name: go.opentelemetry.io/otel
+        version: v1.21.0
+        url: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.21.0.zip
+        hash: h1:hzLeKBZEL7Okw2mGzZ0cc4k/A7Fta0uoPgaJCr8fsFc=
+        sha256: 4c633a67b2c5fd2db8a67ccf95edfea244188ebbefaf114b659679f02d33e9e1
+      - name: github.com/sclevine/spec
+        version: v1.3.0
+        url: https://proxy.golang.org/github.com/sclevine/spec/@v/v1.3.0.zip
+        hash: h1:iTB51CYlnju5oRh0/l67fg1+RlQ2nqmFecwdvN+5TrI=
+        sha256: 491f0f202284eb014266195e084aae62de68c25262d4e9551910aed7529e5e2b
+      - name: github.com/nicksnyder/go-i18n
+        version: v1.10.1
+        url: https://proxy.golang.org/github.com/nicksnyder/go-i18n/@v/v1.10.1.zip
+        hash: h1:isfg77E/aCD7+0lD/D00ebR2MV5vgeQ276WYyDaCRQc=
+        sha256: dffb75e851e3c07e9f4051c223fd4ddd971019dc2d0784b2fed99c363e7d7921
+      - name: github.com/charmbracelet/x/ansi
+        version: v0.10.2
+        url: https://proxy.golang.org/github.com/charmbracelet/x/ansi/@v/v0.10.2.zip
+        hash: h1:ith2ArZS0CJG30cIUfID1LXN7ZFXRCww6RUvAPA+Pzw=
+        sha256: a8c2806cbdb0fb68e25cb6451867360a0d7f84614c86dcbdcefcad632a216dbc
+      - name: github.com/spf13/pflag
+        version: v1.0.5
+        url: https://proxy.golang.org/github.com/spf13/pflag/@v/v1.0.5.zip
+        hash: h1:iy+VFUOCP1a+8yFto/drg2CJ5u0yRoB7fZw3DKv/JXA=
+        sha256: fc6e704f2f6a84ddcdce6de0404e5340fa20c8676181bf5d381b17888107ba84
+      - name: github.com/muesli/ansi
+        version: v0.0.0-20211031195517-c9f0611b6c70
+        url: https://proxy.golang.org/github.com/muesli/ansi/@v/v0.0.0-20211031195517-c9f0611b6c70.zip
+        hash: h1:kMlmsLSbjkikxQJ1IPwaM+7LJ9ltFu/fi8CRzvSnQmA=
+        sha256: a7cd63fc6bb8565445020cd146f89d7bb53b6e5e44bd47e9142fd6c41733dee4
+      - name: k8s.io/utils
+        version: v0.0.0-20230220204549-a5ecb0141aa5
+        url: https://proxy.golang.org/k8s.io/utils/@v/v0.0.0-20230220204549-a5ecb0141aa5.zip
+        hash: h1:kmDqav+P+/5e1i9tFfHq1qcF3sOrDp+YEkVDAHu7Jwk=
+        sha256: 214f0530264424de5b5fed3e630fbab440d5312bd24144ed44e586c9120566a3
+      - name: golang.org/x/sync
+        version: v0.17.0
+        url: https://proxy.golang.org/golang.org/x/sync/@v/v0.17.0.zip
+        hash: h1:l60nONMj9l5drqw6jlhIELNv9I0A4OFgRsG9k2oT9Ug=
+        sha256: c5dcfd32e223edc7a003a51a166a81759a4beccb9a91eb85385b4d67a1c820c6
+      - name: github.com/imdario/mergo
+        version: v0.3.13
+        url: https://proxy.golang.org/github.com/imdario/mergo/@v/v0.3.13.zip
+        hash: h1:lFzP57bqS/wsqKssCGmtLAb8A0wKjLGrve2q3PPVcBk=
+        sha256: 04f72d0e4695b4a004846a5d4f60d2dc381bacb032ebb8d58905e6eb00d121d2
+      - name: github.com/containerd/console
+        version: v1.0.3
+        url: https://proxy.golang.org/github.com/containerd/console/@v/v1.0.3.zip
+        hash: h1:lIr7SlA5PxZyMV30bDW0MGbiOPXwc63yRuCP0ARubLw=
+        sha256: b7fdc4f70431cae45c8b89cbc604e993c0b9d7575e689ae8ee817630daaef3c4
+      - name: k8s.io/klog/v2
+        version: v2.90.1
+        url: https://proxy.golang.org/k8s.io/klog/v2/@v/v2.90.1.zip
+        hash: h1:m4bYOKall2MmOiRaR1J+We67Do7vm9KiQVlT96lnHUw=
+        sha256: 73f9da873c79b331e5b9d70a56ca89bda33f42b04564bf8f848807f60e3232e5
+      - name: github.com/fsnotify/fsnotify
+        version: v1.6.0
+        url: https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.6.0.zip
+        hash: h1:n+5WquG0fcWoWp6xPWfHdbskMCQaFnG6PfBrh1Ky4HY=
+        sha256: 7d4408f12ffc38106e358244446851a28077ed80e3c0940e98e0e332b3ed43ab
+      - name: github.com/morikuni/aec
+        version: v1.0.0
+        url: https://proxy.golang.org/github.com/morikuni/aec/@v/v1.0.0.zip
+        hash: h1:nP9CBfwrvYnBRgY6qfDQkygYDmYwOilePFkwzv4dU8A=
+        sha256: c14eeff6945b854edd8b91a83ac760fbd95068f33dc17d102c18f2e8e86bcced
+      - name: github.com/hokaccha/go-prettyjson
+        version: v0.0.0-20210113012101-fb4e108d2519
+        url: https://proxy.golang.org/github.com/hokaccha/go-prettyjson/@v/v0.0.0-20210113012101-fb4e108d2519.zip
+        hash: h1:nqAlWFEdqI0ClbTDrhDvE/8LeQ4pftrqKUX9w5k0j3s=
+        sha256: 9ed997cbe2257b0db849ced013f7cf282ac87a483c98a9f55b9342e515ad4127
+      - name: gopkg.in/go-jose/go-jose.v2
+        version: v2.6.3
+        url: https://proxy.golang.org/gopkg.in/go-jose/go-jose.v2/@v/v2.6.3.zip
+        hash: h1:nt80fvSDlhKWQgSWyHyy5CfmlQr+asih51R8PTWNKKs=
+        sha256: fa1591daa950f723d6cc904aeab1a6785750d3425c09cf1d3bac4023328bb2dc
+      - name: github.com/gorilla/css
+        version: v1.0.1
+        url: https://proxy.golang.org/github.com/gorilla/css/@v/v1.0.1.zip
+        hash: h1:ntNaBIghp6JmvWnxbZKANoLyuXTPZ4cAMlo6RyhlbO8=
+        sha256: 870531962ce9787f8dfa2d7a5476be66e08a133c6c75155b20c551e7ac5bc25c
+      - name: github.com/cpuguy83/go-md2man/v2
+        version: v2.0.2
+        url: https://proxy.golang.org/github.com/cpuguy83/go-md2man/v2/@v/v2.0.2.zip
+        hash: h1:p1EgwI/C7NhT0JmVkwCD2ZBK8j4aeHQX2pMHHBfMQ6w=
+        sha256: 70a7e609809cf2a92c5535104db5eb82d75c54bfcfed2d224e87dd2fd9729f62
+      - name: github.com/charmbracelet/x/exp/slice
+        version: v0.0.0-20250327172914-2fdc97757edf
+        url: https://proxy.golang.org/github.com/charmbracelet/x/exp/slice/@v/v0.0.0-20250327172914-2fdc97757edf.zip
+        hash: h1:rLG0Yb6MQSDKdB52aGX55JT1oi0P0Kuaj7wi1bLUpnI=
+        sha256: 100307c643f8df1c04c0ec05685da27c23c15bdff216d533eb8b7d675d3b5dbe
+      - name: github.com/felixge/httpsnoop
+        version: v1.0.3
+        url: https://proxy.golang.org/github.com/felixge/httpsnoop/@v/v1.0.3.zip
+        hash: h1:s/nj+GCswXYzN5v2DpNMuMQYe+0DDwt5WVCU6CWBdXk=
+        sha256: e4b47cd34715551d36b72db0810a4bed78495a58360499c78de9e22b2c9db9e9
+      - name: github.com/spf13/cast
+        version: v1.4.1
+        url: https://proxy.golang.org/github.com/spf13/cast/@v/v1.4.1.zip
+        hash: h1:s0hze+J0196ZfEMTs80N7UlFt0BDuQ7Q+JDnHiMWKdA=
+        sha256: 40d870421317c16b07a7fe1b7ce74b17ed62c13aa7446892d137c7969aa47eda
+      - name: k8s.io/client-go
+        version: v0.26.2
+        url: https://proxy.golang.org/k8s.io/client-go/@v/v0.26.2.zip
+        hash: h1:s1WkVujHX3kTp4Zn4yGNFK+dlDXy1bAAkIl+cFAiuYI=
+        sha256: 79d5233d71ed35093526a3cbb3f4cccaeff5f2090e4273146457301734515e38
+      - name: github.com/alecthomas/chroma/v2
+        version: v2.20.0
+        url: https://proxy.golang.org/github.com/alecthomas/chroma/v2/@v/v2.20.0.zip
+        hash: h1:sfIHpxPyR07/Oylvmcai3X/exDlE8+FA820NTz+9sGw=
+        sha256: ff549a1706f8d23a7120053a4eac0013d77d2dfedbff7c94b5dcfbd0018065ff
+      - name: github.com/moby/sys/userns
+        version: v0.1.0
+        url: https://proxy.golang.org/github.com/moby/sys/userns/@v/v0.1.0.zip
+        hash: h1:tVLXkFOxVu9A64/yh59slHVv9ahO9UIev4JZusOLG/g=
+        sha256: 24c102bcc418dedc378fbcaa53b10251b35042f2e86bf088f773250064fe3080
+      - name: github.com/moby/sys/symlink
+        version: v0.2.0
+        url: https://proxy.golang.org/github.com/moby/sys/symlink/@v/v0.2.0.zip
+        hash: h1:tk1rOM+Ljp0nFmfOIBtlV3rTDlWOwFRhjEeAhZB0nZc=
+        sha256: 5ce1187d16928dcb87638bf8b17419f1df1bd93edd511eef453cdc2a0c768e81
+      - name: go.opentelemetry.io/otel/metric
+        version: v1.21.0
+        url: https://proxy.golang.org/go.opentelemetry.io/otel/metric/@v/v1.21.0.zip
+        hash: h1:tlYWfeo+Bocx5kLEloTjbcDwBuELRrIFxwdQ36PlJu4=
+        sha256: f1f0370f589bc0daa18b5a6b7a8b56f2c7c1d652da0e2541491b69ec31ac9303
+      - name: github.com/cloudfoundry/jibber_jabber
+        version: v0.0.0-20151120183258-bcc4c8345a21
+        url: https://proxy.golang.org/github.com/cloudfoundry/jibber_jabber/@v/v0.0.0-20151120183258-bcc4c8345a21.zip
+        hash: h1:tuijfIjZyjZaHq9xDUh0tNitwXshJpbLkqMOJv4H3do=
+        sha256: ccdd12db6e21484997c713ec6a62ce3b12d4ff5df59fd0a3ad94d32836ca883a
+      - name: github.com/spf13/jwalterweatherman
+        version: v1.1.0
+        url: https://proxy.golang.org/github.com/spf13/jwalterweatherman/@v/v1.1.0.zip
+        hash: h1:ue6voC5bR5F8YxI5S67j9i582FU4Qvo2bmqnqMYADFk=
+        sha256: 43cc5f056caf66dc8225dca36637bfc18509521b103a69ca76fbc2b6519194a3
+      - name: github.com/pquerna/cachecontrol
+        version: v0.2.0
+        url: https://proxy.golang.org/github.com/pquerna/cachecontrol/@v/v0.2.0.zip
+        hash: h1:vBXSNuE5MYP9IJ5kjsdo8uq+w41jSPgvba2DEnkRx9k=
+        sha256: aa4cbc8be782c17ae8b6d4ae288c1e69ce072e79fd4ae94b8caa2b17a98fbce6
+      - name: golang.org/x/time
+        version: v0.16.0
+        url: https://proxy.golang.org/golang.org/x/time/@v/v0.16.0.zip
+        hash: h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+        sha256: ac27777be8088859ba3b1bea3648064dc95ff8bac3023b1b059d1ab126dc729e
+      - name: github.com/inconshreveable/mousetrap
+        version: v1.1.0
+        url: https://proxy.golang.org/github.com/inconshreveable/mousetrap/@v/v1.1.0.zip
+        hash: h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
+        sha256: 526674de624d7db108cfe7653ef110ccdfd97bc85026254224815567928ed243
+      - name: go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp
+        version: v0.45.0
+        url: https://proxy.golang.org/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/@v/v0.45.0.zip
+        hash: h1:x8Z78aZx8cOF0+Kkazoc7lwUNMGy0LrzEMxTm4BbTxg=
+        sha256: 38a7f95a534f15d366c6ec12b0715b3d4a60b12ff510a0908381a5b09a16314b
+      - name: github.com/modern-go/reflect2
+        version: v1.0.2
+        url: https://proxy.golang.org/github.com/modern-go/reflect2/@v/v1.0.2.zip
+        hash: h1:xBagoLtFs94CBntxluKeaWgTMpvLxC4ur3nMaC9Gz0M=
+        sha256: f46f41409c2e74293f82cfe6c70b5d582bff8ada0106a7d3ff5706520c50c21c
+      - name: github.com/google/gofuzz
+        version: v1.2.0
+        url: https://proxy.golang.org/github.com/google/gofuzz/@v/v1.2.0.zip
+        hash: h1:xRy4A+RhZaiKjJ1bPfwQ8sedCA+YS2YcCHW6ec7JMi0=
+        sha256: 5948f40af1923d8f98dc1d4191311030e40e0057fb255df19ebc0360f2faac16
+      - name: github.com/spf13/afero
+        version: v1.8.2
+        url: https://proxy.golang.org/github.com/spf13/afero/@v/v1.8.2.zip
+        hash: h1:xehSyVa0YnHWsJ49JFljMpg1HX19V6NDZ1fkm1Xznbo=
+        sha256: bb6102798d19eea4d80f8d3279a6b8fe4ec4cad46d2c90c36817ed969c2115e1
+      - name: github.com/mattn/go-isatty
+        version: v0.0.20
+        url: https://proxy.golang.org/github.com/mattn/go-isatty/@v/v0.0.20.zip
+        hash: h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
+        sha256: f2d5f89ca451577e17464b9bb596dc0d0ecececb5eaa63622c41b57cd0b7b8cc
+      - name: github.com/docker/docker-credential-helpers
+        version: v0.7.0
+        url: https://proxy.golang.org/github.com/docker/docker-credential-helpers/@v/v0.7.0.zip
+        hash: h1:xtCHsjxogADNZcdv1pKUHXryefjlVRqWqIhk/uXJp0A=
+        sha256: 590d8e508408951109c1763683560d6858aea3a598cf906df09115a019d2192e
+      - name: github.com/containerd/containerd
+        version: v1.7.27
+        url: https://proxy.golang.org/github.com/containerd/containerd/@v/v1.7.27.zip
+        hash: h1:yFyEyojddO3MIGVER2xJLWoCIn+Up4GaHFquP7hsFII=
+        sha256: de74dfdab6be0fbc7c978fc5af29cc70c46b632e4780b16b57ce67090978e143
+      - name: github.com/google/go-querystring
+        version: v1.2.0
+        url: https://proxy.golang.org/github.com/google/go-querystring/@v/v1.2.0.zip
+        hash: h1:yhqkPbu2/OH+V9BfpCVPZkNmUXhb2gBxJArfhIxNtP0=
+        sha256: 57b7ce2b82b33c68f59a224c6dd1305753e5ee3eecbefd09d43423a14f541e31
+      - name: github.com/hashicorp/go-retryablehttp
+        version: v0.7.8
+        url: https://proxy.golang.org/github.com/hashicorp/go-retryablehttp/@v/v0.7.8.zip
+        hash: h1:ylXZWnqa7Lhqpk0L1P1LzDtGcCR0rPVUrx/c8Unxc48=
+        sha256: 9e2c175e4af37cdfeba28ed89250ad1fd691eda0fab167fafa9928222646b71e
+      - name: golang.org/x/text
+        version: v0.30.0
+        url: https://proxy.golang.org/golang.org/x/text/@v/v0.30.0.zip
+        hash: h1:yznKA/E9zq54KzlzBEAWn1NXSQ8DIp/NYMy88xJjl4k=
+        sha256: 4953efaff3130e642c94ffb8624f668fb9ccfb780757a7e87f86a2434559d934
+      - name: golang.org/x/term
+        version: v0.36.0
+        url: https://proxy.golang.org/golang.org/x/term/@v/v0.36.0.zip
+        hash: h1:zMPR+aF8gfksFprF/Nc/rd1wRS1EI6nDBGyWAvDzx2Q=
+        sha256: b6773eb737a1269579913418c72aa4f3195e2a1f63c6f01080cc7435cbe55eac
+      - name: github.com/fatih/color
+        version: v1.16.0
+        url: https://proxy.golang.org/github.com/fatih/color/@v/v1.16.0.zip
+        hash: h1:zmkK9Ngbjj+K0yRhTVONQh1p/HknKYSlNT+vZCzyokM=
+        sha256: 8719f3f5443d387546316e98105b5793d9c378dbdb9f4d60728ac4477d5aeadf
+    vendor_sha256: bbbbfebfd0cc4ed485e96dae28f2bf3ac1988631b603f8c17330f1b9ff223c11
+    signatures:
+      https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz.asc: 023d73946d665cfbb8b175dc08c61860b0792161f60a4f5c78a156e6f95d15d8
+      https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz.asc: 7f4b4c491c18c41984472a57de058738066911faebd76aa70c5f8e73c0b3d6d1
