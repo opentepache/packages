@@ -180,4 +180,4 @@ license_exceptions:
       (wast 239.0.0 is also offered under Apache-2.0 OR MIT)
 test:
   command: zellij --version
-  expect: "zellij 0.46.1"
+  expect: "zellij {{version}}"
