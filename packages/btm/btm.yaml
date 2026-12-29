@@ -1,0 +1,38 @@
+schema: 1
+name: btm
+version: 0.16.1
+tag: "{{version}}"
+revision: 1
+level: 1
+summary: graphical process and system monitor for the terminal
+categories: [tui, system]
+description: |
+  bottom shows the use of CPU, memory, network, disks, temperatures and
+  battery as graphs in the terminal, next to a process list that can be
+  searched, sorted, grouped or shown as a tree. As in Debian and Ubuntu, the
+  package and its command are called btm.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: monitor gráfico de procesos y del sistema para la terminal
+homepage: https://bottom.pages.dev
+upstream: ClementTsang/bottom
+license:
+  spdx: MIT
+  # El tarball no trae licencia; está en el repositorio en el tag.
+  file: {repo: LICENSE}
+value: Debian 13 ships 0.10 and Ubuntu 24.04 ships 0.9 (upstream is 0.16); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream no publica checksums; cubre cada archivo la atestación de release
+# que GitHub firma (release inmutable), y lock la deja exigida.
+artifact:
+  url: https://github.com/ClementTsang/bottom/releases/download/{{tag}}/bottom_{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+install:
+  - {src: btm, dst: /usr/bin/}
+completions:
+  bash: {file: completion/btm.bash}
+  zsh: {file: completion/_btm}
+  fish: {file: completion/btm.fish}
+test:
+  command: btm --version

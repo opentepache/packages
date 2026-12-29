@@ -1,0 +1,17 @@
+Source: direnv
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://direnv.net
+
+Package: direnv
+Architecture: any
+Depends: ${misc:Depends}
+Description: loads and unloads environment variables by directory
+ direnv hooks into the shell and loads the variables exported by the .envrc
+ file of a directory, once approved, on entering it; on leaving, it restores
+ the previous environment. It works with Bash, Zsh, fish and other shells,
+ and its library covers Python, Node.js, Ruby, Nix and other tools.

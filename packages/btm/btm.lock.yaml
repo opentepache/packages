@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.16.1:
+    source_date_epoch: 1798234619
+    license_sha256: 89855774cfcb4b828306549bdb9d3424c15bebf01d60a59e6c98ff0e2896da9e
+    artifacts:
+      amd64: 7e0b3307950d458a97dd0a764a1c9a9427d61eb43d8e314e092059149f325b16
+      arm64: 0db49818f061daaf60883c22a3af9005d1a7cf7297130f0c6c3d326d1c274f7b
+    provenance:
+      https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_aarch64-unknown-linux-gnu.tar.gz: verified
+      https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_x86_64-unknown-linux-gnu.tar.gz: verified
