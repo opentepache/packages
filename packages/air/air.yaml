@@ -1,0 +1,38 @@
+schema: 1
+name: air
+version: 1.68.0
+revision: 1
+level: 1
+summary: live reload for Go applications
+categories: [programming]
+description: |
+  air watches the files of a Go project and rebuilds and restarts the
+  program each time one changes. The build command, the watched directories
+  and the delay are set in a .air.toml file, and it can also reload the
+  browser through a proxy.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: recarga en vivo para aplicaciones Go
+homepage: https://github.com/air-verse/air
+upstream: air-verse/air
+license:
+  spdx: GPL-3.0-only
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/air-verse/air/releases/download/{{tag}}/air_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/air-verse/air/releases/download/{{tag}}/air_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: air, dst: /usr/bin/}
+# air compila con la orden go del sistema; se recomienda y no se exige, porque
+# muchos usan el Go oficial.
+recommends: [golang-go]
+test:
+  command: air -v
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
