@@ -1,7 +1,9 @@
 schema: 1
 name: grpcurl
 version: 1.9.4
-revision: 1
+# Revisión 2: `describe -msg-template` terminaba con un panic al compilar con
+# Go 1.27 (ver GOEXPERIMENT en debian/rules).
+revision: 2
 level: 2
 # Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
 # oficial lleva una biblioteca estándar de Go con fallos ya corregidos.

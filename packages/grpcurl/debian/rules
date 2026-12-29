@@ -9,6 +9,10 @@ export GOFLAGS := -mod=vendor -trimpath -buildvcs=false
 export GOPROXY := off
 export GOWORK := off
 export CGO_ENABLED := 0
+# grpcurl 1.9.4 creates a JSON decoder from a nil reader. The encoding/json
+# implementation that Go 1.27 enables by default panics on it, so keep the
+# previous one until upstream releases a fix.
+export GOEXPERIMENT := nojsonv2
 export GOCACHE := $(CURDIR)/debian/.gocache
 export GOPATH := $(CURDIR)/debian/.gopath
 
@@ -22,7 +26,12 @@ override_dh_auto_install:
 	install -D -m 0755 _build/grpcurl debian/grpcurl/usr/bin/grpcurl
 
 # Upstream tests are not run: they need network access or a container engine.
+# Instead, check that describe prints the message template (see GOEXPERIMENT).
 override_dh_auto_test:
+	mkdir -p _build/check
+	printf 'syntax = "proto3";\npackage check;\nmessage Req { string name = 1; }\n' > _build/check/check.proto
+	_build/grpcurl -import-path _build/check -proto check.proto -msg-template describe check.Req > _build/check/out
+	grep -q '"name": ""' _build/check/out
 
 # dwz does not understand Go binaries.
 override_dh_dwz:
