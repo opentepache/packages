@@ -1,0 +1,37 @@
+schema: 1
+name: gh-dash
+version: 4.28.1
+revision: 1
+level: 1
+summary: terminal dashboard for GitHub pull requests and issues
+categories: [tui, git]
+description: |
+  gh-dash shows pull requests, issues and notifications of GitHub in
+  sections defined by search filters, and lets you review, comment, merge,
+  check out or assign them with configurable keys. It uses the session of
+  the gh command, and starts with the gh-dash command.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: panel de terminal para pull requests e issues de GitHub
+homepage: https://gh-dash.dev
+upstream: dlvhdr/gh-dash
+license:
+  spdx: MIT
+  # El release es un binario suelto; la licencia está en el repositorio en el tag.
+  file: {repo: LICENSE.txt}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/dlvhdr/gh-dash/releases/download/{{tag}}/gh-dash_{{tag}}_linux-{{arch}}
+  format: binary
+checksums:
+  url: https://github.com/dlvhdr/gh-dash/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+install:
+  - {src: '{{name}}', dst: /usr/bin/gh-dash}
+recommends: [gh, git]
+test:
+  command: gh-dash --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

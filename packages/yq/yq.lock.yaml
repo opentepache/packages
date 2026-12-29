@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  4.55.1:
+    source_date_epoch: 1797135820
+    license_sha256: 697db34dabb21562fe84487a2ccd031fbd45382b89c2cbdec8ef31682c486040
+    artifacts:
+      amd64: 9712220c831772cd6f82598900dafb30542ba525d0345d8b0b7eda5fe7bd12ee
+      arm64: 8c6ab9c3986a59dc25ae18ae26218e06f8195539879057cc1455acaaf197e9c0
+    provenance:
+      https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64.tar.gz: verified
+      https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_arm64.tar.gz: verified

@@ -1,0 +1,49 @@
+schema: 1
+name: direnv
+version: 2.38.2
+revision: 1
+level: 2
+# Nivel 2 por decisión del mantenedor (constitución 1.17.0): el binario
+# oficial lleva una biblioteca estándar de Go con fallos ya corregidos.
+justification: |
+  The latest upstream release (October 2026) is built with Go 1.26.8, whose standard library has
+  known vulnerabilities (govulncheck). Building the same source with a current Go toolchain fixes
+  them.
+summary: loads and unloads environment variables by directory
+categories: [shell, programming]
+description: |
+  direnv hooks into the shell and loads the variables exported by the .envrc
+  file of a directory, once approved, on entering it; on leaving, it restores
+  the previous environment. It works with Bash, Zsh, fish and other shells,
+  and its library covers Python, Node.js, Ruby, Nix and other tools.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: carga y descarga variables de entorno según el directorio
+section: utils
+homepage: https://direnv.net
+upstream: direnv/direnv
+license:
+  spdx: MIT
+  file: {archive: "direnv-{{version}}/LICENSE"}
+value: Debian 13 and Ubuntu 24.04 ship 2.32 (upstream is 2.38); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+source:
+  url: https://github.com/direnv/direnv/archive/refs/tags/{{tag}}.tar.gz
+  format: tar.gz
+# direnv no firma el fuente de sus releases.
+toolchain:
+  name: go
+  version: 1.27.5
+  url: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz
+  arch_map: {amd64: amd64, arm64: arm64}
+  # Llave de Google (https://dl.google.com/linux/linux_signing_key.pub); la
+  # subllave que firma los tarballs de Go cuelga de este fingerprint.
+  signing:
+    gpg:
+      fingerprint: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+      key_file: google-linux-signing-key.asc
+      file: https://dl.google.com/go/go{{version}}.linux-{{arch}}.tar.gz.asc
+deps:
+  manager: go
+test:
+  command: direnv version

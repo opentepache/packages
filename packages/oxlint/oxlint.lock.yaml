@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  1.100.0:
+    source_date_epoch: 1798452598
+    license_sha256: 95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3
+    artifacts:
+      amd64: accb79054af9ada953d475453ec1dc465cce36e07e8c7e2c2e32017fe20e87d0
+      arm64: 497cb2c5703e1ddd97c736509361982c90600570672f85ad67e2981f0ca62ea7
+    provenance:
+      https://github.com/oxc-project/oxc/releases/download/oxlint_v1.100.0/oxlint-aarch64-unknown-linux-gnu.tar.gz: verified
+      https://github.com/oxc-project/oxc/releases/download/oxlint_v1.100.0/oxlint-x86_64-unknown-linux-gnu.tar.gz: verified

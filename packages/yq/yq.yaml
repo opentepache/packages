@@ -1,0 +1,44 @@
+schema: 1
+name: yq
+version: 4.55.1
+revision: 1
+level: 1
+summary: command-line processor for YAML, JSON, XML, TOML and CSV
+categories: [terminal, programming]
+description: |
+  yq reads, filters and edits YAML files with an expression language similar
+  to the one of jq. It also reads and writes JSON, XML, TOML, CSV and
+  properties files, edits files in place and keeps their comments.
+  .
+  This is the yq written in Go by Mike Farah. The yq package of Debian and
+  Ubuntu is a different program, a jq wrapper written in Python, and both
+  install /usr/bin/yq, so installing this one replaces it.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: procesador de YAML, JSON, XML, TOML y CSV para la terminal
+homepage: https://mikefarah.gitbook.io/yq/
+upstream: mikefarah/yq
+license:
+  spdx: MIT
+  file: {repo: LICENSE}
+value: Neither Debian 13 nor Ubuntu 24.04 ships it (their yq is a different program; Debian unstable ships it as yq-go 4.54); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+# El archivo checksums de upstream lleva muchos hashes por línea, un formato
+# que debfactory no lee; cubre cada archivo la atestación de release que
+# GitHub firma (release inmutable), y lock la deja exigida.
+artifact:
+  url: https://github.com/mikefarah/yq/releases/download/{{tag}}/yq_linux_{{arch}}.tar.gz
+  format: tar.gz
+install:
+  - {src: "yq_linux_{{arch}}", dst: /usr/bin/yq}
+completions:
+  bash: {generate: yq completion bash}
+  zsh: {generate: yq completion zsh}
+  fish: {generate: yq completion fish}
+man:
+  - yq.1
+test:
+  command: yq --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

@@ -1,0 +1,45 @@
+schema: 1
+name: scc
+version: 4.1.0
+revision: 1
+level: 1
+summary: fast code counter with complexity and cost estimates
+categories: [programming]
+description: |
+  scc counts lines of code, comments and blanks in hundreds of languages,
+  estimates the complexity of each file and the cost of the project, and
+  prints tables, JSON, CSV or HTML. It honours .gitignore files and can find
+  duplicated files.
+  .
+  The command is installed as scc-cli, because /usr/bin/scc belongs to the
+  sc-controller package in Debian. Users who do not have it installed can add
+  "alias scc=scc-cli" to their shell.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: contador de código rápido, con complejidad y estimación de coste
+homepage: https://github.com/boyter/scc
+upstream: boyter/scc
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: arm64}
+# Nivel 1 aunque el binario oficial usa Go 1.27.0: el tarball del código
+# fuente trae en examples/ archivos de terceros sin licencia libre, que el
+# nivel 2 redistribuiría en el paquete fuente.
+artifact:
+  url: https://github.com/boyter/scc/releases/download/{{tag}}/scc_Linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/boyter/scc/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+# /usr/bin/scc es del paquete sc-controller de Debian, así que el comando se
+# instala como scc-cli (política de Debian §10.1). Sin completions: las que
+# genera scc registran el nombre original.
+install:
+  - {src: scc, dst: /usr/bin/scc-cli}
+test:
+  command: scc-cli --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
