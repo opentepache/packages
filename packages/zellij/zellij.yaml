@@ -1,6 +1,6 @@
 schema: 1
 name: zellij
-version: 0.46.1
+version: 0.46.2
 revision: 1
 level: 2
 # Nivel 2: el binario oficial trae curl, OpenSSL y SQLite dentro, y plugins
@@ -180,4 +180,4 @@ license_exceptions:
       (wast 239.0.0 is also offered under Apache-2.0 OR MIT)
 test:
   command: zellij --version
-  expect: "zellij 0.46.1"
+  expect: "zellij {{version}}"
