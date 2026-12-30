@@ -1,0 +1,13 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.85.1:
+    source_date_epoch: 1797202552
+    license_sha256: db85fac881ffa65941497e7ff429d0c1da5c85a3cb65898c3d7acd9244a18b15
+    checksums_sha256: a03307e25eca14c7017f635e0dc2b5c458fc16ba2b10ed50203d71dcc1c3f5c0
+    artifacts:
+      amd64: abda9cc2e5f1193d3634def3c4da0bddcfe00c5c223bd79824f3b4122c9b8122
+      arm64: 359e36e01b95b9ae4d52fef8ecc53d91b628a4e133a231dc636c990dd20c25fb
+    provenance:
+      https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-aarch64-unknown-linux-musl.tar.xz: verified
+      https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-unknown-linux-musl.tar.xz: verified

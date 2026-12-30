@@ -1,0 +1,45 @@
+schema: 1
+name: worktrunk
+version: 0.85.1
+revision: 1
+level: 1
+summary: manage several git worktrees in parallel
+categories: [git, programming]
+description: |
+  Worktrunk creates, lists, switches, merges and removes git worktrees by
+  branch name, so that several changes, or several coding agents, can go on
+  at the same time in separate directories. Hooks run your own commands when
+  a worktree is created or merged.
+  .
+  The command is git-wt, also available as "git wt", because /usr/bin/wt
+  belongs to the wiredtiger package in Debian. To let it change the
+  directory of your shell, run "git-wt config shell install".
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: gestiona varios worktrees de git en paralelo
+homepage: https://worktrunk.dev
+upstream: max-sixty/worktrunk
+license:
+  spdx: MIT OR Apache-2.0
+  file: {archive: "worktrunk-{{arch}}-unknown-linux-musl/LICENSE-MIT"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/max-sixty/worktrunk/releases/download/{{tag}}/worktrunk-{{arch}}-unknown-linux-musl.tar.xz
+  format: tar.xz
+checksums:
+  url: https://github.com/max-sixty/worktrunk/releases/download/{{tag}}/sha256.sum
+  format: sha256sum
+# packslip.sigstore.json no firma los checksums sino una declaración propia del
+# proyecto; cada archivo lo cubre su atestación SLSA, que lock deja exigida.
+# /usr/bin/wt es del paquete wiredtiger de Debian. Upstream publica el mismo
+# programa como git-wt para los sistemas donde wt está ocupado.
+install:
+  - {src: "worktrunk-{{arch}}-unknown-linux-musl/git-wt", dst: /usr/bin/}
+depends: [git]
+test:
+  command: git-wt --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static musl binary by design; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

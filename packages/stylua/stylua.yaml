@@ -1,0 +1,35 @@
+schema: 1
+name: stylua
+version: 2.7.0
+revision: 1
+level: 1
+summary: opinionated Lua code formatter
+categories: [programming, editors]
+description: |
+  StyLua formats Lua code with a consistent style, similar to what Prettier
+  does for JavaScript. It understands Lua 5.1 to 5.4, LuaJIT and Luau, reads
+  its few options from stylua.toml or .editorconfig, and can check files
+  without changing them.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: formateador de código Lua
+homepage: https://github.com/JohnnyMorganz/StyLua
+upstream: JohnnyMorganz/StyLua
+license:
+  spdx: MPL-2.0
+  # El zip no trae licencia; está en el repositorio en el tag.
+  file: {repo: LICENSE.md}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+# Upstream no publica checksums; cubre cada archivo la atestación de release
+# que GitHub firma (release inmutable), y lock la deja exigida.
+artifact:
+  url: https://github.com/JohnnyMorganz/StyLua/releases/download/{{tag}}/stylua-linux-{{arch}}.zip
+  format: zip
+install:
+  - {src: stylua, dst: /usr/bin/}
+test:
+  command: stylua --version
+lintian_overrides:
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

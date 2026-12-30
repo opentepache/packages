@@ -1,0 +1,13 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  5.5.0:
+    source_date_epoch: 1798451460
+    license_sha256: 5e6e0182b05c6b9a1d2a120dc788717267b30e4aa1c52658912ce99418a33ce7
+    checksums_sha256: 3f1e4d6c352d6dbadf71d93f132a07ced7d28a00c63084b7a94eb7920989cc35
+    artifacts:
+      amd64: 3ba60fd25d4aef361fbce189d57f1f08cf072ea99e4643fb4e53f06c3f01e28a
+      arm64: 1cf258d02a9a15f8602af087fe1ec8a5ae5cd1bd76f60ef7c1c48b4325369bfc
+    provenance:
+      https://github.com/kucherenko/jscpd/releases/download/v5.5.0/jscpd-linux-arm64-gnu.tar.gz: verified
+      https://github.com/kucherenko/jscpd/releases/download/v5.5.0/jscpd-linux-x64-gnu.tar.gz: verified
