@@ -1,6 +1,6 @@
 # Generado por debfactory publish/retire. No editar a mano.
 schema: 2
-serial: 67
+serial: 68
 packages:
   act:
     - version: 0.2.99-0~tepache1
@@ -941,6 +941,12 @@ packages:
         amd64: 4f00e08286f1d360eb6d85975055e8e0c92cb53caf935728375e2bfab805b81f
         arm64: b46924458c002ae724b72ad623c731a34fbbc73fedba3b61df32f6c540b56e9f
   hugo:
+    - version: 0.173.2-0~tepache1
+      published: 2026-12-30T00:43:36Z
+      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
+      debs:
+        amd64: 9199c6d9f277a0bcbe1cafb4e3e16a1a519d7e2d97a89ad9fcece7802d21042e
+        arm64: 2365715fe919a6336072025ae1e4180a47ee0d1c5c54fac7d029542fabe2913a
     - version: 0.173.1-0~tepache1
       published: 2026-12-26T05:11:40Z
       suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
@@ -953,12 +959,6 @@ packages:
       debs:
         amd64: 447fdd81358367de072e9a71d9649aaa929819e64891a2f7d0099d0d26636eb4
         arm64: 47a6f49337f71afbcc20cb58636906d9af74281f8a9c4c1ed7ece498e2bc0bb0
-    - version: 0.172.2-0~tepache1
-      published: 2026-12-15T22:41:10Z
-      suites: [bookworm, trixie, forky, sid, noble, resolute, stonking]
-      debs:
-        amd64: ffb61eb7dd2ed0e45ac71137c421f97686c765eec3166163801637f19a51f936
-        arm64: a4fb7eb9e3280c7c05ffc6fb9a0eb8d5b92201003b679cae9f07635700ebb44c
   hyperfine:
     - version: 2.0.0-0~tepache1
       published: 2026-12-05T00:04:21Z
