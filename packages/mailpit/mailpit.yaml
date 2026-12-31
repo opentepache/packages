@@ -1,0 +1,39 @@
+schema: 1
+name: mailpit
+version: 1.35.1
+revision: 1
+level: 1
+summary: email testing server with a web interface
+categories: [web, programming]
+description: |
+  Mailpit is an SMTP server for development: it catches the messages your
+  application sends, instead of delivering them, and shows them in a web
+  interface with their HTML, text, source and attachments. It also has an API
+  for automated tests.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: servidor de correo de pruebas con interfaz web
+homepage: https://mailpit.axllent.org
+upstream: axllent/mailpit
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/axllent/mailpit/releases/download/{{tag}}/mailpit-linux-{{arch}}.tar.gz
+  format: tar.gz
+# Upstream no publica checksums ni firmas: solo el hash del lockfile.
+install:
+  - {src: mailpit, dst: /usr/bin/}
+completions:
+  bash: {generate: mailpit completion bash}
+  zsh: {generate: mailpit completion zsh}
+  fish: {generate: mailpit completion fish}
+# Sin la opción, "mailpit version" consulta la última versión en GitHub.
+test:
+  command: mailpit version --no-release-check
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static Go binary by design; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

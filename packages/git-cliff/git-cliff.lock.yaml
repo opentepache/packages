@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  2.14.2:
+    source_date_epoch: 1789766571
+    license_sha256: 733e4c37b548ad90d8209b1df5ff56e9b8631c21407930dd08089d0d4bc59ae5
+    artifacts:
+      amd64: 24f397c733add5390fdceee3a2088588ab0d5f944ce00d34cb7029b888cf2db4
+      arm64: 69e208f6e4baef3a0f9b759d5f44223aa9336b86c691072a3d0c98d35a816e69
+    signatures:
+      https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-aarch64-unknown-linux-gnu.tar.gz.sig: b42371dcb4cb416eca16658d4f324cd06333c4f2bd4c2284057be868ea6a78b2
+      https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-x86_64-unknown-linux-gnu.tar.gz.sig: fefbfc72065716ed6b0ffc07e98919ab2ef4aca352d4312b2013e6ee2490e939

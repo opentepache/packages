@@ -1,0 +1,44 @@
+#!/usr/bin/make -f
+# Builds with the official Rust toolchain that debfactory puts in PATH
+# (debian/upstream/toolchain) and the crates of the .orig-vendor component
+# (extracted into vendor/), without network access. debian/upstream/cargo.mk
+# and cargo-config.toml come from debfactory lock.
+include /usr/share/dpkg/pkg-info.mk
+include debian/upstream/cargo.mk
+
+export CARGO_HOME := $(CURDIR)/debian/.cargo-home
+export RUSTFLAGS := --remap-path-prefix=$(CURDIR)=/build
+
+CARGO := cargo build --frozen --offline --release \
+  --config debian/upstream/cargo-config.toml --target-dir _build
+BIN := _build/release/topgrade
+DEST := debian/topgrade/usr/share
+
+%:
+	dh $@
+
+# The self-update feature stays off: updates come from APT.
+override_dh_auto_build:
+	$(CARGO) $(CARGO_BUILD_TOPGRADE)
+
+override_dh_auto_install:
+	install -D -m 0755 $(BIN) debian/topgrade/usr/bin/topgrade
+	mkdir -p debian/.home $(DEST)/bash-completion/completions $(DEST)/zsh/vendor-completions \
+	  $(DEST)/fish/vendor_completions.d $(DEST)/man/man1
+	HOME=$(CURDIR)/debian/.home $(BIN) --gen-completion bash > $(DEST)/bash-completion/completions/topgrade
+	HOME=$(CURDIR)/debian/.home $(BIN) --gen-completion zsh > $(DEST)/zsh/vendor-completions/_topgrade
+	HOME=$(CURDIR)/debian/.home $(BIN) --gen-completion fish > $(DEST)/fish/vendor_completions.d/topgrade.fish
+	HOME=$(CURDIR)/debian/.home $(BIN) --gen-manpage > $(DEST)/man/man1/topgrade.1
+
+# Upstream tests need network access and the tools they update.
+override_dh_auto_test:
+
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/.cargo-home debian/.home _build
+
+# dh_clean removes *.orig files; cargo vendor leaves a Cargo.toml.orig in
+# each crate and its .cargo-checksum.json requires it.
+override_dh_clean:
+	dh_clean -Xvendor/

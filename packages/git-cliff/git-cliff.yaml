@@ -1,0 +1,46 @@
+schema: 1
+name: git-cliff
+version: 2.14.2
+revision: 1
+level: 1
+summary: changelog generator for git repositories
+categories: [git, programming]
+description: |
+  git-cliff writes a changelog from the history of a git repository. It groups
+  the commits by type, following Conventional Commits or your own regular
+  expressions, and formats the result with a template you can change.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: genera changelogs a partir del historial de git
+homepage: https://git-cliff.org
+upstream: orhun/git-cliff
+license:
+  spdx: MIT OR Apache-2.0
+  file: {archive: "git-cliff-{{version}}/LICENSE-MIT"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/orhun/git-cliff/releases/download/{{tag}}/git-cliff-{{version}}-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+# Huella publicada en website/docs/installation/binary-releases.md de upstream.
+signing:
+  gpg:
+    fingerprint: 1D2D410A741137EBC544826F4A92FA17B6619297
+    key_file: git-cliff-key.asc
+    file: https://github.com/orhun/git-cliff/releases/download/{{tag}}/git-cliff-{{version}}-{{arch}}-unknown-linux-gnu.tar.gz.sig
+install:
+  - {src: "git-cliff-{{version}}/git-cliff", dst: /usr/bin/}
+man: ["git-cliff-{{version}}/man/git-cliff.1"]
+completions:
+  bash: {file: "git-cliff-{{version}}/completions/git-cliff.bash"}
+  zsh: {file: "git-cliff-{{version}}/completions/_git-cliff"}
+  fish: {file: "git-cliff-{{version}}/completions/git-cliff.fish"}
+lintian_false_positives:
+  - tag: embedded-library
+    path: /usr/bin/git-cliff
+    context: libyaml
+    reason: lintian matches the libyaml error messages, but git-cliff has no copy of the C libyaml.
+    evidence: Cargo.lock of v2.14.2 parses YAML with yaml-rust2 (a pure Rust reimplementation that reuses the libyaml messages) and has no libyaml, libyaml-sys, libyaml-rs or unsafe-libyaml crate.
+test:
+  command: git-cliff --version

@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  1.23.3:
+    source_date_epoch: 1797448918
+    license_sha256: c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+    artifacts:
+      amd64: c6baaefd4d426a92ec01dad00aa0602c5c7feada316d6d0939b1222adfeda022
+      arm64: 8b9501c680ffe9dc083fc396a530ae7e6992e57c99b09ef50b52a14ce95dffec
+    provenance:
+      https://github.com/open-policy-agent/opa/releases/download/v1.23.3/opa_linux_amd64: verified
+      https://github.com/open-policy-agent/opa/releases/download/v1.23.3/opa_linux_arm64: verified
