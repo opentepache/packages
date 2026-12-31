@@ -10,3 +10,12 @@ versions:
     provenance:
       https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz: verified
       https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz: verified
+  1.34.0:
+    source_date_epoch: 1798574894
+    license_sha256: a6fd1bd18da7cec8284639d5b0d351b90934317be1b9f9ea94a077621c6f35af
+    artifacts:
+      amd64: 00033f081cb32597a3b65c1eb127d463fa2ea3a568ff3f0c0a0b7eeb4c0fed50
+      arm64: c150b694fae62a0e7f543dfac0ddb3d2662a2016d3948e5fb7c15ac28212f75f
+    provenance:
+      https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-aarch64-unknown-linux-gnu.tar.gz: verified
+      https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-x86_64-unknown-linux-gnu.tar.gz: verified
