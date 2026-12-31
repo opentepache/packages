@@ -1,8 +1,16 @@
 schema: 1
 name: television
 version: 0.15.9
-revision: 1
-level: 1
+revision: 2
+level: 2
+# Nivel 2: con 3 procesadores o menos el binario oficial se cierra al escribir
+# en el buscador (issue 1139 de upstream). Está corregido en main, pero la
+# 0.15.9 es la última versión. Al salir otra: quitar
+# debian/patches/matcher-threads.patch y valorar la vuelta al nivel 1.
+justification: |
+  The official 0.15.9 binary crashes as soon as you type a query on machines
+  with 3 or fewer processors (upstream issue 1139). The fix is in the main
+  branch but not in any release; this build applies it as a one-line patch.
 summary: fuzzy finder for files, text, git and more
 categories: [terminal, files]
 description: |
@@ -16,27 +24,78 @@ description: |
 i18n:
   es:
     summary: buscador difuso de archivos, texto, git y más
+section: utils
 homepage: https://alexpasmantier.github.io/television/
 upstream: alexpasmantier/television
 license:
   spdx: MIT
-  file: {archive: "tv-{{version}}-{{arch}}-unknown-linux-gnu/LICENSE"}
-value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
-arch_map: {amd64: x86_64, arm64: aarch64}
+  file: {archive: "television-{{version}}/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release; the official binary crashes with 3 or fewer processors and this build does not.
 tag: "{{version}}"
-artifact:
-  url: https://github.com/alexpasmantier/television/releases/download/{{tag}}/tv-{{version}}-{{arch}}-unknown-linux-gnu.tar.gz
+source:
+  url: https://github.com/alexpasmantier/television/archive/refs/tags/{{tag}}.tar.gz
   format: tar.gz
-# Upstream publica un .sha256 por archivo, no un índice: el hash queda en el lockfile.
-install:
-  - {src: "tv-{{version}}-{{arch}}-unknown-linux-gnu/tv", dst: /usr/bin/}
-# treeviewx (visor de árboles filogenéticos) también instala /usr/bin/tv. La
-# integración con el shell llama a "tv", así que no se puede cambiar el nombre.
-conflicts: [treeviewx]
-man: ["tv-{{version}}-{{arch}}-unknown-linux-gnu/doc/tv.1"]
+# Upstream no firma sus releases.
+toolchain:
+  name: rust
+  version: 1.99.1
+  url: https://static.rust-lang.org/dist/rust-{{version}}-{{arch}}-unknown-linux-gnu.tar.xz
+  arch_map: {amd64: x86_64, arm64: aarch64}
+  # Llave de firma de Rust (https://static.rust-lang.org/rust-key.gpg.ascii).
+  signing:
+    gpg:
+      fingerprint: 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE
+      key_file: rust-key.asc
+      file: https://static.rust-lang.org/dist/rust-{{version}}-{{arch}}-unknown-linux-gnu.tar.xz.asc
+deps:
+  manager: cargo
+  builds:
+    - name: television
+      packages: [television]
+  remove:
+    - {path: ring/pregenerated/aes-gcm-avx2-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/aesni-gcm-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/aesni-x86-win32n.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/aesni-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/chacha-x86-win32n.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/chacha-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/chacha20_poly1305_x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/ghash-x86-win32n.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/ghash-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/p256-x86_64-asm-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/sha256-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/sha512-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/vpaes-x86-win32n.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/vpaes-x86_64-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/x86-mont-win32n.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/x86_64-mont-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+    - {path: ring/pregenerated/x86_64-mont5-nasm.o, reason: Windows object; Linux builds the .S assembly sources}
+# Licencias de los crates. Doble licencia: se usa la opción que está en la allowlist.
+license_exceptions:
+  - dependency: aho-corasick
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: memchr
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: same-file
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: walkdir
+    licenses: [MIT]
+    file: LICENSE-MIT
+    reason: dual-licensed Unlicense OR MIT; this package uses it under MIT
+  - dependency: ryu
+    licenses: [Apache-2.0]
+    file: LICENSE-APACHE
+    reason: dual-licensed Apache-2.0 OR BSL-1.0; this package uses it under Apache-2.0
+  - dependency: webpki-roots
+    licenses: [CDLA-Permissive-2.0]
+    file: LICENSE
+    reason: Mozilla root certificates as data, not code; tv needs them for HTTPS when it downloads channels
 test:
   command: tv --version
   expect: "television {{version}}"
-exclude:
-  suites:
-    bookworm: Upstream requires glibc >= 2.39 on amd64; bookworm has 2.36.

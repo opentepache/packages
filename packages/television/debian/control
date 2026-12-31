@@ -1,0 +1,20 @@
+Source: television
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://alexpasmantier.github.io/television/
+
+Package: television
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Conflicts: treeviewx
+Description: fuzzy finder for files, text, git and more
+ Television searches quickly through files, text, git repositories,
+ environment variables, containers and any other source you describe in a
+ short configuration file, called a channel, with a preview of each result.
+ .
+ The command is tv. It can also complete commands in your shell and search
+ its history; see "tv init --help".

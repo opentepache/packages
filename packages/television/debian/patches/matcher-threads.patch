@@ -1,0 +1,19 @@
+Description: Always give the matcher at least one thread
+ matcher_threads() reserves 3 processors for the rest of the program. With 3
+ or fewer it returned 0 and television-nucleo panicked on the first query
+ (index out of bounds in worker.rs). The main branch uses the same bounds.
+Origin: upstream, commit 5cc1356
+Bug: https://github.com/alexpasmantier/television/issues/1139
+Applied-Upstream: yes, in the main branch; not in any release yet
+
+--- a/television/matcher/mod.rs
++++ b/television/matcher/mod.rs
+@@ -64,7 +64,7 @@
+ /// Defaults to 4 if the number of available threads cannot be determined.
+ pub fn matcher_threads() -> usize {
+     available_parallelism()
+-        .map(|n| n.get().saturating_sub(3).min(32))
++        .map(|n| n.get().saturating_sub(3).clamp(1, 32))
+         .unwrap_or(4)
+ }
+ 
