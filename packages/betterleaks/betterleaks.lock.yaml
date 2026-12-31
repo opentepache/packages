@@ -1,0 +1,15 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  2.0.3:
+    source_date_epoch: 1797446004
+    license_sha256: caea114592a8f8e5e05a116d63a99e0ccd79a3ff74f4ddf270bcf4c929eb021e
+    checksums_sha256: f89f2db94e81cb1108c226b7900035b8d12b614361a8aef466b456b7660aa1fe
+    artifacts:
+      amd64: 08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac
+      arm64: 8790663ed57553f56aa8b750773c745fc900a5bf88055a224317fea37f096927
+    provenance:
+      https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_linux_arm64.tar.gz: verified
+      https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_linux_x64.tar.gz: verified
+    signatures:
+      https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/checksums.txt.sigstore.json: 3d5e7ac6552149ee0e0cc0031c099efb47290f249c3ea7ce2849c93ab392e9e5

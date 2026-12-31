@@ -1,0 +1,12 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  2.7.0:
+    source_date_epoch: 1797174665
+    license_sha256: 4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1
+    artifacts:
+      amd64: 0614b17b21f02f8ac6f39723c5a2f1920c3421ecefa4e5a79e0e7a871d821849
+      arm64: c5e4b625c4b2c64ba12b43e3ad762c379c8d61610e144500c29a35547eb83c32
+    provenance:
+      https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-aarch64.zip: verified
+      https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip: verified

@@ -1,0 +1,41 @@
+schema: 1
+name: betterleaks
+version: 2.0.3
+revision: 1
+level: 1
+summary: secrets scanner for git repositories and files
+categories: [security, git, ci]
+description: |
+  Betterleaks looks for passwords, tokens and keys in the history of git
+  repositories, in directories and in standard input, and writes reports in
+  several formats. It comes from the author of Gitleaks, which now only
+  receives security fixes.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: busca secretos en repositorios de git y archivos
+homepage: https://betterleaks.com
+upstream: betterleaks/betterleaks
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x64, arm64: arm64}
+artifact:
+  url: https://github.com/betterleaks/betterleaks/releases/download/{{tag}}/betterleaks_{{version}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/betterleaks/betterleaks/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+signing:
+  sigstore:
+    identity: ^https://github\.com/betterleaks/betterleaks/\.github/workflows/release\.yml@
+    issuer: https://token.actions.githubusercontent.com
+    bundle: https://github.com/betterleaks/betterleaks/releases/download/{{tag}}/checksums.txt.sigstore.json
+install:
+  - {src: betterleaks, dst: /usr/bin/}
+recommends: [git]
+test:
+  command: betterleaks --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

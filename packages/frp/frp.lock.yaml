@@ -1,0 +1,13 @@
+# Generado por `debfactory lock`; no se edita a mano. Se revisa en el diff de git.
+schema: 1
+versions:
+  0.73.0:
+    source_date_epoch: 1798552049
+    license_sha256: c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+    checksums_sha256: 5f78849055a034b634ba6f3272a628faf1eebe507e9bb7c2320944373d31f965
+    artifacts:
+      amd64: 9fdf16309634dcee8ef9158de71384a923b7d0ddaa9a20bce86bcbab4d79a32e
+      arm64: c90ec4f6d315ec016f238b30057bf1040346b3d6105ac1e09e4ac350a9cd2efa
+    provenance:
+      https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_linux_amd64.tar.gz: verified
+      https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_linux_arm64.tar.gz: verified

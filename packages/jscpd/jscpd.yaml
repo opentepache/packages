@@ -1,0 +1,38 @@
+schema: 1
+name: jscpd
+version: 5.5.0
+revision: 1
+level: 1
+summary: copy/paste detector for source code
+categories: [programming, ci]
+description: |
+  jscpd finds duplicated blocks in source code written in more than two
+  hundred languages. It prints the clones in the terminal or writes reports
+  in formats such as JSON and HTML, and can fail when duplication goes over a
+  threshold, so it fits in continuous integration.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: detector de código duplicado
+homepage: https://jscpd.dev
+upstream: kucherenko/jscpd
+license:
+  spdx: MIT
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x64, arm64: arm64}
+artifact:
+  url: https://github.com/kucherenko/jscpd/releases/download/{{tag}}/jscpd-linux-{{arch}}-gnu.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/kucherenko/jscpd/releases/download/{{tag}}/checksums.txt
+  format: sha256sum
+# jscpd firma sus atestaciones SLSA desde su workflow de release que corre en
+# master, no desde el tag: se fija esa identidad.
+provenance:
+  workflow: .github/workflows/release.yml
+  ref: refs/heads/master
+install:
+  - {src: jscpd, dst: /usr/bin/}
+test:
+  command: jscpd --version

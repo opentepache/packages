@@ -1,0 +1,39 @@
+schema: 1
+name: doggo
+version: 1.5.0
+revision: 1
+level: 1
+summary: command-line DNS client for humans
+categories: [terminal, web]
+description: |
+  doggo queries DNS servers and shows the answers in a coloured table or as
+  JSON. Besides plain DNS it supports DNS over HTTPS, over TLS, over QUIC and
+  DNSCrypt, can ask several resolvers at once and measures how long each one
+  takes.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: cliente de DNS para la línea de órdenes, con salida legible
+homepage: https://doggo.mrkaran.dev/
+upstream: mr-karan/doggo
+license:
+  spdx: GPL-3.0-only
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+artifact:
+  url: https://github.com/mr-karan/doggo/releases/download/{{tag}}/doggo-linux-{{arch}}.tar.gz
+  format: tar.gz
+checksums:
+  url: https://github.com/mr-karan/doggo/releases/download/{{tag}}/doggo_{{version}}_checksums.txt
+  format: sha256sum
+install:
+  - {src: doggo, dst: /usr/bin/}
+completions:
+  bash: {generate: doggo completions bash}
+  zsh: {generate: doggo completions zsh}
+  fish: {generate: doggo completions fish}
+test:
+  command: doggo --version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}

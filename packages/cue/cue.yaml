@@ -1,0 +1,38 @@
+schema: 1
+name: cue
+version: 0.18.1
+revision: 1
+level: 1
+summary: validate and generate configuration with the CUE language
+categories: [programming, containers]
+description: |
+  CUE is a language to describe data, its types and its constraints in one
+  place. The cue command validates YAML, JSON and other files against those
+  definitions, generates configuration without repetition, and imports or
+  exports formats such as OpenAPI, JSON Schema and Protocol Buffers.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: valida y genera configuración con el lenguaje CUE
+homepage: https://cuelang.org
+upstream: cue-lang/cue
+license:
+  spdx: Apache-2.0
+  file: {archive: LICENSE}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+# Upstream no publica checksums; cubre cada archivo la atestación de release
+# que GitHub firma (release inmutable), y lock la deja exigida.
+artifact:
+  url: https://github.com/cue-lang/cue/releases/download/{{tag}}/cue_{{tag}}_linux_{{arch}}.tar.gz
+  format: tar.gz
+install:
+  - {src: cue, dst: /usr/bin/}
+completions:
+  bash: {generate: cue completion bash}
+  zsh: {generate: cue completion zsh}
+  fish: {generate: cue completion fish}
+test:
+  command: cue version
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream Go binaries are static by design; level 1 repackaging cannot relink them.}
