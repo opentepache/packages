@@ -1,0 +1,44 @@
+schema: 1
+name: opa
+version: 1.23.3
+revision: 1
+level: 1
+summary: policy engine that evaluates rules written in Rego
+categories: [security, containers]
+description: |
+  Open Policy Agent (OPA) decides whether something is allowed by evaluating
+  policies written in the Rego language against JSON or YAML data. It can run
+  as a command, as a server that other programs query, or as a test runner
+  for policies.
+  .
+  "opa run" asks GitHub for the latest release when it starts, without
+  sending data about the installation; use --skip-version-check to turn
+  this off.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: motor de políticas que evalúa reglas escritas en Rego
+homepage: https://www.openpolicyagent.org
+upstream: open-policy-agent/opa
+license:
+  spdx: Apache-2.0
+  file: {repo: LICENSE}
+  copyright: Copyright 2016 The OPA Authors
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: amd64, arm64: arm64}
+artifact:
+  url: https://github.com/open-policy-agent/opa/releases/download/{{tag}}/opa_linux_{{arch}}
+  format: binary
+# Upstream publica un .sha256 por archivo, no un índice: el hash queda en el lockfile.
+install:
+  - {src: opa, dst: /usr/bin/, mode: "0755"}
+completions:
+  bash: {generate: opa completion bash}
+  zsh: {generate: opa completion zsh}
+  fish: {generate: opa completion fish}
+test:
+  command: opa version
+  expect: "Version: {{version}}"
+lintian_overrides:
+  - {tag: statically-linked-binary, reason: Upstream ships a static Go binary by design; level 1 repackaging cannot relink it.}
+  - {tag: unstripped-binary-or-object, reason: Upstream ships the binary with symbols; level 1 repackaging does not modify upstream binaries.}

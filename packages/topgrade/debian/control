@@ -1,0 +1,19 @@
+Source: topgrade
+Section: utils
+Priority: optional
+Maintainer: OpenTepache <debfactory@opentepache.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/topgrade-rs/topgrade
+
+Package: topgrade
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: update everything on your system with one command
+ Topgrade finds the package managers and tools you use (APT, Flatpak, Snap,
+ Cargo, npm, pipx, editors, shell plugins and many more) and runs the update
+ command of each one, in order, with a summary at the end.
+ .
+ This build does not update itself: new versions of topgrade arrive with
+ APT like any other package.

@@ -1,0 +1,42 @@
+schema: 1
+name: television
+version: 0.15.9
+revision: 1
+level: 1
+summary: fuzzy finder for files, text, git and more
+categories: [terminal, files]
+description: |
+  Television searches quickly through files, text, git repositories,
+  environment variables, containers and any other source you describe in a
+  short configuration file, called a channel, with a preview of each result.
+  .
+  The command is tv. It can also complete commands in your shell and search
+  its history; see "tv init --help".
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: buscador difuso de archivos, texto, git y más
+homepage: https://alexpasmantier.github.io/television/
+upstream: alexpasmantier/television
+license:
+  spdx: MIT
+  file: {archive: "tv-{{version}}-{{arch}}-unknown-linux-gnu/LICENSE"}
+value: Neither Debian nor Ubuntu ships it; the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+arch_map: {amd64: x86_64, arm64: aarch64}
+tag: "{{version}}"
+artifact:
+  url: https://github.com/alexpasmantier/television/releases/download/{{tag}}/tv-{{version}}-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+# Upstream publica un .sha256 por archivo, no un índice: el hash queda en el lockfile.
+install:
+  - {src: "tv-{{version}}-{{arch}}-unknown-linux-gnu/tv", dst: /usr/bin/}
+# treeviewx (visor de árboles filogenéticos) también instala /usr/bin/tv. La
+# integración con el shell llama a "tv", así que no se puede cambiar el nombre.
+conflicts: [treeviewx]
+man: ["tv-{{version}}-{{arch}}-unknown-linux-gnu/doc/tv.1"]
+test:
+  command: tv --version
+  expect: "television {{version}}"
+exclude:
+  suites:
+    bookworm: Upstream requires glibc >= 2.39 on amd64; bookworm has 2.36.
