@@ -11,3 +11,13 @@ versions:
     provenance:
       https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-aarch64-unknown-linux-musl.tar.xz: verified
       https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-unknown-linux-musl.tar.xz: verified
+  0.86.0:
+    source_date_epoch: 1798630190
+    license_sha256: db85fac881ffa65941497e7ff429d0c1da5c85a3cb65898c3d7acd9244a18b15
+    checksums_sha256: 154fa55021056d8b62efe90d8a6d1a7a184f33553ab6425eb3ce61c4d5257829
+    artifacts:
+      amd64: e04548e77d62be50afccf9117acbac1daf51f0f882e1b2718b5bf9def84488a2
+      arm64: 143575ff24b92fed3b77b2be5ff15e78f407331d219df5abf66e13b02f783f23
+    provenance:
+      https://github.com/max-sixty/worktrunk/releases/download/v0.86.0/worktrunk-aarch64-unknown-linux-musl.tar.xz: verified
+      https://github.com/max-sixty/worktrunk/releases/download/v0.86.0/worktrunk-x86_64-unknown-linux-musl.tar.xz: verified

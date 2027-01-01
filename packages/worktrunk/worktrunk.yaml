@@ -1,6 +1,6 @@
 schema: 1
 name: worktrunk
-version: 0.85.1
+version: 0.86.0
 revision: 1
 level: 1
 summary: manage several git worktrees in parallel
