@@ -1,6 +1,6 @@
 schema: 1
 name: doggo
-version: 1.5.0
+version: 1.5.1
 revision: 1
 level: 1
 summary: command-line DNS client for humans
