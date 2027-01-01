@@ -1,6 +1,6 @@
 schema: 1
 name: air
-version: 1.68.0
+version: 1.69.0
 revision: 1
 level: 1
 summary: live reload for Go applications
