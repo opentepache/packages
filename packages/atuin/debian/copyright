@@ -26,14 +26,19 @@ Comment: Rust crates pinned by upstream Cargo.lock and verified by debfactory
  zstd-sys is BSD-3-Clause OR GPL-2.0-only for the zstd library: neither is used
  under the GPL). Crates that ship no license text use the text of their
  upstream repository (kept in packages/atuin/licenses/ of the OpenTepache
- packages repository). Other licenses, as reported by debfactory lock:
+ packages repository).
+ htmlescape, ownedbytes, tantivy-bitpacker, tantivy-columnar, tantivy-common,
+ tantivy-query-grammar, tantivy-sstable, tantivy-stacker and
+ tantivy-tokenizer-api ship no license text either; their metadata declares
+ MIT (htmlescape: Apache-2.0, MIT or MPL-2.0).
+ Other licenses, as reported by debfactory lock:
  .
  0BSD: adler2, varint-rs.
  .
- BSD-2-Clause: serial2, zerocopy, zerocopy-derive.
+ BSD-2-Clause: serial2, zerocopy, zerocopy-derive, zstd-sys.
  .
- BSD-3-Clause: curve25519-dalek, ed25519-dalek, encoding_rs, libsqlite3-sys,
- matchit, moxcms, pxfm, ring, sha1_smol, subtle, zstd, zstd-safe, zstd-sys.
+ BSD-3-Clause: curve25519-dalek, ed25519-dalek, matchit, minimal-lexical,
+ moxcms, pxfm, ring, sha1_smol, subtle, zstd, zstd-safe, zstd-sys.
  .
  BSL-1.0: xxhash-rust.
  .
@@ -53,8 +58,8 @@ Comment: Rust crates pinned by upstream Cargo.lock and verified by debfactory
  .
  Zlib: bytemuck, bytemuck_derive, const_format, const_format_proc_macros,
  foldhash, konst, konst_macro_rules, macro_rules_attribute,
- macro_rules_attribute-proc_macro, miniz_oxide, raw-window-handle, safe_arch,
- tinyvec, tinyvec_macros, wide, zune-core, zune-jpeg.
+ macro_rules_attribute-proc_macro, maybe-dangling, miniz_oxide,
+ raw-window-handle, tinyvec, wide, zune-core, zune-jpeg.
 
 License: 0BSD
  Copyright (C) YEAR by AUTHOR EMAIL
