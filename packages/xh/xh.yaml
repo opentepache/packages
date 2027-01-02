@@ -1,6 +1,6 @@
 schema: 1
 name: xh
-version: 0.26.3
+version: 0.26.4
 revision: 1
 level: 1
 summary: friendly and fast tool for sending HTTP requests
