@@ -11,3 +11,13 @@ versions:
     provenance:
       https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_Linux_64-bit.tar.gz: verified
       https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_Linux_arm64.tar.gz: verified
+  3.34.0:
+    source_date_epoch: 1798836230
+    license_sha256: 29a16197c8d01cafcacbd9c1774b66b28d7c0f15a6aceed88e4e8068ea398470
+    checksums_sha256: d42c53ee4e089188fa1ce6f4b43a9f39ace11238759dfb5a4a620cf4febe9b17
+    artifacts:
+      amd64: 1d87129c8880debaef220c3df3262a9f587830669a65d5adca6b9d790d6be708
+      arm64: 7dae0240d9e0d7ae78be7f3c7f0e18cc919791fb58f21b0a65f981c8b7057353
+    provenance:
+      https://github.com/vale-cli/vale/releases/download/v3.34.0/vale_3.34.0_Linux_64-bit.tar.gz: verified
+      https://github.com/vale-cli/vale/releases/download/v3.34.0/vale_3.34.0_Linux_arm64.tar.gz: verified
