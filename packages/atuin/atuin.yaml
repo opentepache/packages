@@ -1,6 +1,6 @@
 schema: 1
 name: atuin
-version: 18.30.0
+version: 18.30.1
 revision: 1
 level: 2
 # Nivel 2: el binario oficial trae zstd (1.5.7, CVE-2026-124851) y SQLite
