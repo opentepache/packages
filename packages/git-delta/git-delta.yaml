@@ -1,0 +1,43 @@
+schema: 1
+name: git-delta
+version: 0.26.3
+revision: 1
+level: 1
+summary: syntax-highlighting pager for git, diff and grep output
+categories: [git, terminal]
+description: |
+  delta shows the output of git diff, git show, git blame, diff and grep with
+  syntax highlighting, line numbers, side-by-side view and the changed words
+  marked within each line. Set it as the git pager with
+  git config --global core.pager delta.
+  As in Debian, the package is called git-delta and the command is delta.
+# Resumen en español para el sitio web; no entra en el .deb.
+i18n:
+  es:
+    summary: paginador con colores de sintaxis para git, diff y grep
+homepage: https://dandavison.github.io/delta/
+upstream: dandavison/delta
+license:
+  spdx: MIT
+  file: {archive: "delta-{{version}}-{{arch}}-unknown-linux-gnu/LICENSE"}
+value: Debian 13 ships 0.18.2, Ubuntu 24.04 ships 0.16.5 and Debian 12 does not ship it (upstream is 0.26); the author has no APT repository; no free community APT repository with reliable terms ships the current release.
+tag: "{{version}}"
+arch_map: {amd64: x86_64, arm64: aarch64}
+# El autor no publica hashes, firmas ni atestaciones: el lockfile fija el sha256.
+# No hay binario musl para arm64, así que se usa el de glibc en las dos.
+# 2027-01-01, decisión del mantenedor: se acepta que el binario incluya
+# unsafe-libyaml (por serde_yaml 0.9.30). lintian no la detecta y el binario no
+# trae su versión, así que no puede ir en embedded_libraries. También incluye
+# libgit2 y oniguruma.
+artifact:
+  url: https://github.com/dandavison/delta/releases/download/{{tag}}/delta-{{version}}-{{arch}}-unknown-linux-gnu.tar.gz
+  format: tar.gz
+install:
+  - {src: "delta-{{version}}-{{arch}}-unknown-linux-gnu/delta", dst: /usr/bin/}
+completions:
+  command: delta
+  bash: {generate: delta --generate-completion bash}
+  zsh: {generate: delta --generate-completion zsh}
+  fish: {generate: delta --generate-completion fish}
+test:
+  command: delta --version
