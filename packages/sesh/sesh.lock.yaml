@@ -8,3 +8,10 @@ versions:
     artifacts:
       amd64: c51a043c4ab7dd06ec842e10fdd86933aecfc77231772e50b4a5a7705b65bae0
       arm64: dc039ea71eadc1e971139a626813670ef12555c5995e45f70277635c283a485d
+  2.40.0:
+    source_date_epoch: 1798686855
+    license_sha256: 7a2c197fc6bf5df1035db087764b94f78dede904b6a9e04d73d6a7bf849bbc60
+    checksums_sha256: a47a8138cddbe3388e532d6f30ac3a983d75837c5eeca0fdc5f0727c31c57f74
+    artifacts:
+      amd64: 535c9060ade70b37d707b51e3d399142b7a468a745e3a8c435e5beddf916ee98
+      arm64: d1f6b6ce4b2e2a6a0fdda3ed667e99f5c33b1be2a134a1cb016a42ea4da61bb2

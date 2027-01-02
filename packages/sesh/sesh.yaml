@@ -1,6 +1,6 @@
 schema: 1
 name: sesh
-version: 2.39.0
+version: 2.40.0
 revision: 1
 level: 1
 summary: smart session manager for tmux
