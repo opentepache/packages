@@ -1,6 +1,6 @@
 schema: 1
 name: zizmor
-version: 1.33.1
+version: 1.34.0
 revision: 1
 level: 1
 summary: static analysis tool for GitHub Actions
